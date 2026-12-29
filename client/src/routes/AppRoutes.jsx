@@ -19,6 +19,8 @@ import RecruiterProfile from "../pages/Recruiter/Profile";
 import MyProfile from "../pages/Dashboard/Profile";
 import ApplicationDetails from "../pages/Dashboard/ApplicationDetails";
 import StudentResumeAnalysis from "../pages/Dashboard/StudentResumeAnalysis";
+import TPODashboard from "../pages/TPO/Dashboard";
+import Recruiters from "../pages/TPO/Recruiters";
 function AppRoutes() {
   return (
     <BrowserRouter>
@@ -41,10 +43,13 @@ element={<ApplicationDetails/>}
   element={<StudentDashboard />}  
 />
 <Route
-path="/student/me"
-element={<MyProfile/>}
+  path="/student/me"
+  element={
+    <ProtectedRoute allowedRole="Student">
+      <MyProfile />
+    </ProtectedRoute>
+  }
 />
-
 
 <Route
 path="/student/my-applications"
@@ -130,6 +135,25 @@ element={<RecruiterProfile/>}
 <Route
   path="/student/analyze-resume"
   element={<StudentResumeAnalysis />}
+/>
+
+<Route
+  path="/tpo/dashboard"
+  element={
+    <ProtectedRoute allowedRole="TPO">
+      <TPODashboard />
+    </ProtectedRoute>
+  }
+/>
+
+
+<Route
+  path="/tpo/recruiters"
+  element={
+    <ProtectedRoute allowedRole="TPO">
+      <Recruiters />
+    </ProtectedRoute>
+  }
 />
       </Routes>
     </BrowserRouter>

@@ -45,9 +45,9 @@ export const getRecruiterJobs = async (req, res) => {
   }
 };
 
+
 export const createJob = async (req, res) => {
   try {
-    
     const {
       company,
       title,
@@ -57,7 +57,7 @@ export const createJob = async (req, res) => {
       salary,
       minCGPA,
       branches,
-      deadline,
+      deadline
     } = req.body;
 
     if (
@@ -65,13 +65,13 @@ export const createJob = async (req, res) => {
       !title ||
       !description ||
       !location ||
-      !jobType ||
-      !minCGPA ||
-      !branches ||
+      minCGPA === undefined ||
+      minCGPA === null ||
       !deadline
     ) {
       return res.status(400).json({
-        message: "Please fill all required fields",
+        success: false,
+        message: "Please provide all required job details"
       });
     }
 
@@ -83,25 +83,30 @@ export const createJob = async (req, res) => {
       location,
       jobType,
       salary,
-      minCGPA,
-      branches,
-
-      deadline,
+      eligibility: {
+        minCGPA: Number(minCGPA),
+        branches: branches || []
+      },
+      deadline
     });
 
     return res.status(201).json({
       success: true,
       message: "Job created successfully",
-      job,
+      job
     });
+
   } catch (error) {
-    console.log(error);
+    console.error("Create job error:", error);
 
     return res.status(500).json({
-      message: "Internal Server Error",
+      success: false,
+      message: "Failed to create job",
+      error: error.message
     });
   }
 };
+
 
 export const getJobs = async (req, res) => {
   try {

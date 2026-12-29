@@ -1,10 +1,12 @@
-import { useState, useEffect } from "react";
+
+import { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 
 function MyApplications() {
   const [applications, setApplications] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [search, setSearch] = useState("");
 
   const navigate = useNavigate();
 
@@ -29,7 +31,7 @@ function MyApplications() {
           return;
         }
 
-        setApplications(data.applications);
+        setApplications(data.applications || []);
       } catch (error) {
         console.error(error);
         setError("Unable to load applications");
@@ -48,232 +50,458 @@ function MyApplications() {
   };
 
   const getStatusStyle = (status) => {
-    switch (status) {
-      case "Applied":
-        return "bg-blue-500/10 text-blue-400 border-blue-500/20";
+    const value = String(status || "").toLowerCase();
 
-      case "Shortlisted":
-        return "bg-yellow-500/10 text-yellow-400 border-yellow-500/20";
-
-      case "Interview":
-        return "bg-purple-500/10 text-purple-400 border-purple-500/20";
-
-      case "Selected":
-        return "bg-green-500/10 text-green-400 border-green-500/20";
-
-      case "Rejected":
-        return "bg-red-500/10 text-red-400 border-red-500/20";
-
-      default:
-        return "bg-slate-500/10 text-slate-400 border-slate-500/20";
+    if (value.includes("shortlist")) {
+      return "bg-amber-50 text-amber-600 border-amber-100";
     }
+
+    if (value.includes("interview")) {
+      return "bg-purple-50 text-purple-600 border-purple-100";
+    }
+
+    if (value.includes("select")) {
+      return "bg-emerald-50 text-emerald-600 border-emerald-100";
+    }
+
+    if (value.includes("reject")) {
+      return "bg-red-50 text-red-600 border-red-100";
+    }
+
+    if (value.includes("applied")) {
+      return "bg-blue-50 text-blue-600 border-blue-100";
+    }
+
+    return "bg-slate-100 text-slate-500 border-slate-200";
+  };
+
+  const filteredApplications = useMemo(() => {
+    const query = search.toLowerCase().trim();
+
+    if (!query) return applications;
+
+    return applications.filter((application) =>
+      [
+        application.job?.title,
+        application.job?.company,
+        application.job?.location,
+        application.status,
+      ]
+        .filter(Boolean)
+        .some((value) =>
+          String(value).toLowerCase().includes(query)
+        )
+    );
+  }, [applications, search]);
+
+  const getCount = (status) =>
+    applications.filter((application) =>
+      String(application.status || "")
+        .toLowerCase()
+        .includes(status)
+    ).length;
+
+  const stats = [
+    {
+      label: "Total Applications",
+      value: applications.length,
+      icon: "▤",
+      color: "bg-blue-50 text-blue-600",
+    },
+    {
+      label: "Applied",
+      value: getCount("applied"),
+      icon: "◷",
+      color: "bg-cyan-50 text-cyan-600",
+    },
+    {
+      label: "Shortlisted",
+      value: getCount("shortlist"),
+      icon: "✧",
+      color: "bg-amber-50 text-amber-600",
+    },
+    {
+      label: "Selected",
+      value: getCount("select"),
+      icon: "✓",
+      color: "bg-emerald-50 text-emerald-600",
+    },
+  ];
+
+  const formatDate = (date) => {
+    if (!date || isNaN(new Date(date).getTime())) {
+      return "Not available";
+    }
+
+    return new Date(date).toLocaleDateString("en-IN", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
   };
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-950 p-10 text-white">
-        Loading your applications...
+      <div className="flex min-h-screen items-center justify-center bg-[#F6F8FF]">
+        <div className="text-center">
+          <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-blue-100 border-t-blue-600" />
+          <p className="text-sm font-medium text-slate-500">
+            Loading your applications...
+          </p>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen bg-[#F6F8FF] text-slate-800">
 
-      <aside className="fixed left-0 top-0 h-screen w-64 border-r border-slate-800 bg-slate-900 p-6">
-        <div className="mb-10">
-          <h1 className="text-2xl font-bold">
-            Place<span className="text-blue-500">Sync</span>
-          </h1>
+      {/* Sidebar */}
+     
+```jsx
+{/* Sidebar */}
+<aside className="fixed left-0 top-0 z-30 hidden h-screen w-64 flex-col border-r border-[#E9EDF7] bg-white/95 p-6 shadow-[4px_0_25px_rgba(31,54,100,0.03)] backdrop-blur-xl md:flex">
 
-          <div className="mt-1 text-sm text-slate-500">
-            Student Portal
-          </div>
-        </div>
+  <div className="mb-12">
+    <h1 className="text-2xl font-black tracking-tight text-[#17233D]">
+      Place<span className="text-blue-600">Sync</span>
+      <span className="ml-2 rounded bg-blue-50 px-2 py-1 align-top text-[9px] text-blue-600">
+        AI
+      </span>
+    </h1>
 
-        <nav className="space-y-2">
+    <p className="mt-2 text-xs uppercase tracking-widest text-slate-400">
+      Student workspace
+    </p>
+  </div>
 
-          <button
-            onClick={() => navigate("/student/dashboard")}
-            className="w-full rounded-lg px-4 py-3 text-left text-slate-400 hover:bg-slate-500 hover:text-white"
-          >
-            Dashboard
-          </button>
+  <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
+    Workspace
+  </p>
 
-          <button
-            onClick={() => navigate("/student/jobs")}
-            className="w-full rounded-lg px-4 py-3 text-left text-slate-400 hover:bg-slate-800 hover:text-white"
-          >
-            Jobs
-          </button>
+  <nav className="space-y-2">
+    {[
+      { name: "Dashboard", icon: "⌂", path: "/student/dashboard" },
+      { name: "Explore Jobs", icon: "⌕", path: "/student/jobs" },
+      { name: "Applications", icon: "▤", path: "/student/my-applications" },
+      { name: "My Profile", icon: "◉", path: "/student/me" },
+      { name: "Resume Intelligence", icon: "✦", path: "/student/analyze-resume" },
+    ].map((item) => {
+      const isActive = item.path === "/student/my-applications";
 
-          <button
-            onClick={() => navigate("/student/my-applications")}
-            className="w-full rounded-lg bg-blue-600 px-4 py-3 text-left text-white"
-          >
-            Applications
-          </button>
+      return (
+        <button
+          key={item.name}
+          onClick={() => navigate(item.path)}
+          className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm transition ${
+            isActive
+              ? "border border-blue-100 bg-gradient-to-r from-blue-50 to-purple-50 font-semibold text-blue-700 shadow-sm"
+              : "text-slate-500 hover:bg-blue-50 hover:text-blue-700"
+          }`}
+        >
+          <span className="text-xl">{item.icon}</span>
+          {item.name}
 
-          <button
-            onClick={() => navigate("/student/me")}
-            className="w-full rounded-lg px-4 py-3 text-left text-slate-400 hover:bg-slate-800 hover:text-white"
-          >
-            Profile
-          </button>
+          {isActive && (
+            <span className="ml-auto h-2 w-2 rounded-full bg-blue-500" />
+          )}
+        </button>
+      );
+    })}
+  </nav>
 
-        </nav>
+  <div className="mt-auto rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 to-purple-50 p-4">
+    <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-white text-blue-600 shadow-sm">
+      ✨
+    </div>
 
-        <div className="absolute bottom-6 left-6 right-8">
-          <button
-            onClick={handleLogout}
-            className="w-full rounded-lg px-4 py-3 text-left text-slate-400 hover:bg-slate-800 hover:text-white"
-          >
-            Logout
-          </button>
-        </div>
-      </aside>
+    <p className="text-sm font-semibold text-[#263858]">
+      Career growth starts here
+    </p>
 
-      <main className="ml-64 p-8">
-        <div className="mx-auto max-w-7xl">
+    <p className="mt-2 text-xs leading-5 text-slate-500">
+      Understand your strengths and improve your job readiness.
+    </p>
+  </div>
+</aside>
+```
 
-          <div className="mb-8">
-            <p className="text-sm text-slate-500">
-              Student Portal
+
+      {/* Main Content */}
+      <main className="min-h-screen lg:ml-64">
+
+        <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:px-10">
+
+          {/* Header */}
+          <header className="mb-9">
+
+            <p className="mb-3 text-sm font-semibold tracking-wider text-blue-600">
+              STUDENT PORTAL / MY APPLICATIONS
             </p>
 
-            <h2 className="mt-1 text-3xl font-bold">
-              My Applications
+            <h2 className="text-4xl font-extrabold tracking-tight">
+              Track Your{" "}
+              <span className="bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-600 bg-clip-text text-transparent">
+                Progress.
+              </span>
             </h2>
 
-            <p className="mt-2 text-slate-400">
-              Track the jobs you have applied to through PlaceSync.
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-500">
+              Keep track of your applications, monitor recruitment progress,
+              and stay updated on your career opportunities.
             </p>
-          </div>
 
+          </header>
+
+          {/* Statistics */}
+          {!error && (
+            <div className="mb-9 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+
+              {stats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-100/50"
+                >
+
+                  <div className="flex items-center justify-between">
+
+                    <div>
+                      <p className="text-sm font-medium text-slate-400">
+                        {stat.label}
+                      </p>
+
+                      <h3 className="mt-3 text-3xl font-extrabold text-slate-800">
+                        {stat.value}
+                      </h3>
+                    </div>
+
+                    <div className={`flex h-12 w-12 items-center justify-center rounded-2xl text-xl font-bold ${stat.color}`}>
+                      {stat.icon}
+                    </div>
+
+                  </div>
+
+                </div>
+              ))}
+
+            </div>
+          )}
+
+          {/* Error */}
           {error && (
-            <div className="mb-6 rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+            <div className="mb-6 rounded-2xl border border-red-100 bg-red-50 px-5 py-4 text-sm text-red-600">
               {error}
             </div>
           )}
 
+          {/* Empty State */}
           {!error && applications.length === 0 && (
-            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-10 text-center">
-              <h3 className="text-lg font-semibold">
-                You haven't applied for any jobs yet.
+            <div className="rounded-3xl border border-slate-100 bg-white px-6 py-16 text-center shadow-sm">
+
+              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-3xl text-blue-600">
+                ▤
+              </div>
+
+              <h3 className="text-xl font-bold text-slate-800">
+                Your journey starts here!
               </h3>
 
-              <p className="mt-2 text-sm text-slate-400">
-                Explore available opportunities and submit your first application.
+              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-400">
+                You haven't applied for any jobs yet. Explore available
+                opportunities and submit your first application.
               </p>
 
               <button
                 onClick={() => navigate("/student/jobs")}
-                className="mt-6 rounded-lg bg-blue-600 px-5 py-3 text-sm font-medium hover:bg-blue-500"
+                className="mt-6 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-blue-100 transition hover:-translate-y-0.5"
               >
-                Browse Jobs
+                Explore Jobs →
               </button>
+
             </div>
           )}
 
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {/* Applications Section */}
+          {!error && applications.length > 0 && (
+            <>
 
-            {applications.map((application) => (
-              <div
-                key={application._id}
-                className="rounded-2xl border border-slate-800 bg-slate-900 p-6 transition hover:border-slate-700"
-              >
+              <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
-                <div className="mb-5">
-                  <p className="text-sm text-blue-400">
-                    {application.job?.company}
-                  </p>
-
-                  <h3 className="mt-1 text-xl font-semibold">
-                    {application.job?.title}
+                <div>
+                  <h3 className="text-xl font-bold text-slate-800">
+                    Your Applications
                   </h3>
-                </div>
 
-                <div className="space-y-3 text-sm text-slate-400">
-
-                  <div className="flex justify-between gap-4">
-                    <span>Location</span>
-
-                    <span className="text-right text-slate-200">
-                      {application.job?.location}
-                    </span>
-                  </div>
-
-                  <div className="flex justify-between gap-4">
-                    <span>Job Type</span>
-
-                    <span className="text-slate-200">
-                      {application.job?.jobType}
-                    </span>
-                  </div>
-
-                  <div className="flex justify-between gap-4">
-                    <span>Salary</span>
-
-                    <span className="text-slate-200">
-                      {application.job?.salary || "Not specified"}
-                    </span>
-                  </div>
-
-                  <div className="flex justify-between gap-4">
-                    <span>Applied On</span>
-
-                    <span className="text-right text-slate-200">
-                      {new Date(
-                        application.createdAt
-                      ).toLocaleDateString()}
-                    </span>
-                  </div>
-
-                </div>
-
-                <div className="mt-6 border-t border-slate-800 pt-5">
-
-                  <p className="mb-2 text-xs text-slate-500">
-                    Application Status
+                  <p className="mt-1 text-sm text-slate-400">
+                    {applications.length} application{applications.length !== 1 ? "s" : ""} submitted
                   </p>
+                </div>
 
-                  <span
-                    className={`inline-flex rounded-full border px-3 py-1 text-xs font-medium ${getStatusStyle(
-                      application.status
-                    )}`}
-                  >
-                    {application.status}
+                {/* Search */}
+                <div className="relative w-full sm:max-w-sm">
+
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-lg text-slate-400">
+                    ⌕
                   </span>
 
+                  <input
+                    type="text"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Search company, role, status..."
+                    className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm text-slate-700 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-4 focus:ring-blue-50"
+                  />
+
                 </div>
 
-                {application.job?.deadline && (
-                  <div className="mt-5">
-                    <p className="text-xs text-slate-500">
-                      Application Deadline
-                    </p>
+              </div>
 
-                    <p className="mt-1 text-sm text-slate-300">
-                      {new Date(
-                        application.job.deadline
-                      ).toLocaleDateString()}
-                    </p>
+              {/* No Search Results */}
+              {filteredApplications.length === 0 && (
+                <div className="rounded-3xl border border-slate-100 bg-white px-6 py-14 text-center shadow-sm">
+
+                  <h3 className="text-lg font-bold text-slate-800">
+                    No matching applications
+                  </h3>
+
+                  <p className="mt-2 text-sm text-slate-400">
+                    Try a different company, role, or status.
+                  </p>
+
+                  <button
+                    onClick={() => setSearch("")}
+                    className="mt-5 rounded-xl bg-blue-50 px-5 py-2.5 text-sm font-semibold text-blue-600 hover:bg-blue-100"
+                  >
+                    Clear Search
+                  </button>
+
+                </div>
+              )}
+
+              {/* Application Cards */}
+              <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+
+                {filteredApplications.map((application) => (
+
+                  <div
+                    key={application._id}
+                    className="group flex flex-col rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-100 hover:shadow-xl hover:shadow-blue-100/50"
+                  >
+
+                    {/* Company */}
+                    <div className="mb-6 flex items-start justify-between gap-3">
+
+                      <div>
+                        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-50 to-purple-50 text-xl font-bold text-blue-600">
+                          {(application.job?.company || "J").charAt(0).toUpperCase()}
+                        </div>
+
+                        <p className="text-sm font-semibold text-blue-600">
+                          {application.job?.company || "Company"}
+                        </p>
+
+                        <h3 className="mt-1 text-xl font-bold text-slate-800 transition group-hover:text-blue-600">
+                          {application.job?.title || "Job Position"}
+                        </h3>
+                      </div>
+
+                      <span className="rounded-lg bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-400">
+                        #{String(application._id).slice(-5)}
+                      </span>
+
+                    </div>
+
+                    {/* Job Information */}
+                    <div className="space-y-4 rounded-2xl bg-slate-50/80 p-4">
+
+                      <div className="flex items-center justify-between gap-3 text-sm">
+                        <span className="text-slate-400">Location</span>
+
+                        <span className="text-right font-medium text-slate-700">
+                          {application.job?.location || "Not specified"}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-3 text-sm">
+                        <span className="text-slate-400">Job Type</span>
+
+                        <span className="text-right font-medium text-slate-700">
+                          {application.job?.jobType || "Not specified"}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-3 text-sm">
+                        <span className="text-slate-400">Salary</span>
+
+                        <span className="text-right font-medium text-slate-700">
+                          {application.job?.salary || "Not specified"}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-3 text-sm">
+                        <span className="text-slate-400">Applied On</span>
+
+                        <span className="text-right font-medium text-slate-700">
+                          {formatDate(application.createdAt)}
+                        </span>
+                      </div>
+
+                    </div>
+
+                    {/* Status */}
+                    <div className="mt-6">
+
+                      <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-400">
+                        Application Status
+                      </p>
+
+                      <span
+                        className={`inline-flex rounded-full border px-4 py-2 text-xs font-semibold ${getStatusStyle(application.status)}`}
+                      >
+                        {application.status || "Pending"}
+                      </span>
+
+                    </div>
+
+                    {/* Deadline */}
+                    <div className="mt-5 border-t border-slate-100 pt-5">
+
+                      <p className="text-xs font-medium text-slate-400">
+                        Application Deadline
+                      </p>
+
+                      <p className="mt-1 text-sm font-semibold text-slate-700">
+                        {formatDate(application.job?.deadline)}
+                      </p>
+
+                    </div>
+
+                    {/* View Details */}
+                    <button
+                      onClick={() =>
+                        navigate(`/applications/${application._id}`)
+                      }
+                      className="mt-6 w-full rounded-xl border border-blue-100 bg-blue-50 px-4 py-3.5 text-sm font-semibold text-blue-600 transition hover:border-transparent hover:bg-gradient-to-r hover:from-blue-600 hover:to-purple-600 hover:text-white"
+                    >
+                      View Application Details →
+                    </button>
+
                   </div>
-                )}
 
-                <button
-                  onClick={() =>
-                    navigate(`/applications/${application._id}`)
-                  }
-                  className="mt-6 w-full rounded-lg border border-slate-700 px-4 py-3 text-sm font-medium text-slate-200 hover:bg-slate-800"
-                >
-                  View Job
-                </button>
+                ))}
 
               </div>
-            ))}
 
-          </div>
+            </>
+          )}
+
+          {/* Footer */}
+          <footer className="mt-14 border-t border-slate-200 py-6 text-center">
+            <p className="text-xs text-slate-400">
+              © {new Date().getFullYear()} PlaceSync. All rights reserved.
+            </p>
+          </footer>
+
         </div>
       </main>
     </div>

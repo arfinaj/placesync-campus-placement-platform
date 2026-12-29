@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 function Jobs() {
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [search, setSearch] = useState("");
 
   const navigate = useNavigate();
 
@@ -29,10 +30,10 @@ function Jobs() {
           return;
         }
 
-        setJobs(data.jobs);
+        setJobs(data.jobs || []);
       } catch (error) {
         console.error(error);
-        setError("Something went wrong");
+        setError("Something went wrong. Please try again.");
       } finally {
         setLoading(false);
       }
@@ -47,213 +48,372 @@ function Jobs() {
     navigate("/login");
   };
 
+  const filteredJobs = useMemo(() => {
+    const query = search.toLowerCase().trim();
+
+    if (!query) return jobs;
+
+    return jobs.filter((job) =>
+      [
+        job.title,
+        job.company,
+        job.location,
+        job.jobType,
+      ]
+        .filter(Boolean)
+        .some((value) =>
+          String(value).toLowerCase().includes(query)
+        )
+    );
+  }, [jobs, search]);
+
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-950 p-10 text-white">
-        Loading available jobs...
+      <div className="min-h-screen bg-[#F6F8FF] flex items-center justify-center">
+        <div className="text-center">
+          <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-blue-100 border-t-blue-600" />
+          <p className="text-sm font-medium text-slate-500">
+            Loading available opportunities...
+          </p>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen bg-[#F6F8FF] text-slate-800">
 
-      {/* Sidebar */}
-      <aside className="fixed left-0 top-0 h-screen w-64 border-r border-slate-800 bg-slate-900 p-6">
+      
+```jsx
+{/* Sidebar */}
+<aside className="fixed left-0 top-0 z-30 hidden h-screen w-64 flex-col border-r border-[#E9EDF7] bg-white/95 p-6 shadow-[4px_0_25px_rgba(31,54,100,0.03)] backdrop-blur-xl md:flex">
 
-        <div className="mb-10">
-          <h1 className="text-2xl font-bold">
-            Place<span className="text-blue-500">Sync</span>
-          </h1>
+  <div className="mb-12">
+    <h1 className="text-2xl font-black tracking-tight text-[#17233D]">
+      Place<span className="text-blue-600">Sync</span>
+      <span className="ml-2 rounded bg-blue-50 px-2 py-1 align-top text-[9px] text-blue-600">
+        AI
+      </span>
+    </h1>
 
-          <div className="mt-1 text-sm text-slate-500">
-            Student Portal
-          </div>
-        </div>
+    <p className="mt-2 text-xs uppercase tracking-widest text-slate-400">
+      Student workspace
+    </p>
+  </div>
 
-        <nav className="space-y-2">
+  <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
+    Workspace
+  </p>
 
-          <button
-            onClick={() => navigate("/student/dashboard")}
-            className="w-full rounded-lg px-4 py-3 text-left text-slate-400 hover:bg-slate-800 hover:text-white"
-          >
-            Dashboard
-          </button>
+  <nav className="space-y-2">
+    {[
+      { name: "Dashboard", icon: "⌂", path: "/student/dashboard" },
+      { name: "Explore Jobs", icon: "⌕", path: "/student/jobs" },
+      { name: "Applications", icon: "▤", path: "/student/my-applications" },
+      { name: "My Profile", icon: "◉", path: "/student/me" },
+      { name: "Resume Intelligence", icon: "✦", path: "/student/analyze-resume" },
+    ].map((item) => {
+      const isActive = item.path === "/student/jobs";
 
-          {/* Active */}
-          <button
-            onClick={() => navigate("/student/jobs")}
-            className="w-full rounded-lg bg-blue-600 px-4 py-3 text-left text-white"
-          >
-            Jobs
-          </button>
+      return (
+        <button
+          key={item.name}
+          onClick={() => navigate(item.path)}
+          className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm transition ${
+            isActive
+              ? "border border-blue-100 bg-gradient-to-r from-blue-50 to-purple-50 font-semibold text-blue-700 shadow-sm"
+              : "text-slate-500 hover:bg-blue-50 hover:text-blue-700"
+          }`}
+        >
+          <span className="text-xl">{item.icon}</span>
+          {item.name}
 
-          <button
-            onClick={() => navigate("/student/my-applications")}
-            className="w-full rounded-lg px-4 py-3 text-left text-slate-400 hover:bg-slate-800 hover:text-white"
-          >
-            Applications
-          </button>
+          {isActive && (
+            <span className="ml-auto h-2 w-2 rounded-full bg-blue-500" />
+          )}
+        </button>
+      );
+    })}
+  </nav>
 
-          <button
-            onClick={() => navigate("/student/dashboard")}
-            className="w-full rounded-lg px-4 py-3 text-left text-slate-400 hover:bg-slate-800 hover:text-white"
-          >
-            Profile
-          </button>
+  <div className="mt-auto rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 to-purple-50 p-4">
+    <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-white text-blue-600 shadow-sm">
+      ✨
+    </div>
 
-        </nav>
+    <p className="text-sm font-semibold text-[#263858]">
+      Career growth starts here
+    </p>
 
-        <div className="absolute bottom-6 left-6 right-8">
-          <button
-            onClick={handleLogout}
-            className="w-full rounded-lg px-4 py-3 text-left text-slate-400 hover:bg-slate-800 hover:text-white"
-          >
-            Logout
-          </button>
-        </div>
+    <p className="mt-2 text-xs leading-5 text-slate-500">
+      Understand your strengths and improve your job readiness.
+    </p>
+  </div>
+</aside>
+```
 
-      </aside>
 
-      {/* Main content */}
-      <main className="ml-64 p-8">
+      {/* Main Content */}
+      <main className="min-h-screen lg:ml-64">
 
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:px-10">
 
           {/* Header */}
-          <div className="mb-8">
-            <p className="text-sm text-slate-500">
-              Student Portal
+          <header className="mb-10">
+
+            <p className="mb-3 text-sm font-semibold tracking-wider text-blue-600">
+              STUDENT PORTAL / OPPORTUNITIES
             </p>
 
-            <h2 className="mt-1 text-3xl font-bold">
-              Available Jobs
+            <h2 className="text-4xl font-extrabold tracking-tight">
+              Explore{" "}
+              <span className="bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-600 bg-clip-text text-transparent">
+                Opportunities.
+              </span>
             </h2>
 
-            <p className="mt-2 text-slate-400">
-              Explore job opportunities available through PlaceSync.
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-500">
+              Discover exciting career opportunities, find the right role,
+              and take the next step towards your professional journey.
             </p>
+
+          </header>
+
+          {/* Overview Card */}
+          <div className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-r from-blue-600 via-blue-500 to-purple-600 p-7 text-white shadow-xl shadow-blue-100">
+
+            <div className="relative z-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+
+              <div>
+                <p className="text-sm font-medium text-blue-100">
+                  Opportunities waiting for you
+                </p>
+
+                <h3 className="mt-2 text-3xl font-bold">
+                  {jobs.length} Jobs Available
+                </h3>
+
+                <p className="mt-2 text-sm text-blue-100">
+                  Find opportunities that match your career goals.
+                </p>
+              </div>
+
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/20 bg-white/15 text-3xl backdrop-blur-sm">
+                ✧
+              </div>
+
+            </div>
+
+            <div className="absolute -right-12 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
+            <div className="absolute -bottom-24 right-40 h-48 w-48 rounded-full bg-cyan-300/20 blur-3xl" />
+
+          </div>
+
+          {/* Search */}
+          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+
+            <div>
+              <h3 className="text-xl font-bold text-slate-800">
+                Available Positions
+              </h3>
+
+              <p className="mt-1 text-sm text-slate-400">
+                Browse and discover your next opportunity.
+              </p>
+            </div>
+
+            <div className="relative w-full sm:max-w-sm">
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-lg text-slate-400">
+                ⌕
+              </span>
+
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search company, role, location..."
+                className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm text-slate-700 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-4 focus:ring-blue-50"
+              />
+            </div>
+
           </div>
 
           {/* Error */}
           {error && (
-            <div className="mb-6 rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+            <div className="mb-6 rounded-2xl border border-red-100 bg-red-50 px-5 py-4 text-sm text-red-600">
               {error}
             </div>
           )}
 
-          {/* No jobs */}
+          {/* Empty State */}
           {!error && jobs.length === 0 && (
-            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-10 text-center">
-              <h3 className="text-lg font-semibold">
-                No jobs available
+            <div className="rounded-3xl border border-slate-100 bg-white px-6 py-16 text-center shadow-sm">
+
+              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-3xl text-blue-500">
+                ▦
+              </div>
+
+              <h3 className="text-xl font-bold text-slate-800">
+                No jobs available yet
               </h3>
 
               <p className="mt-2 text-sm text-slate-400">
                 There are currently no open job opportunities.
+                Please check back later.
               </p>
+
             </div>
           )}
 
-          {/* Jobs */}
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {/* No Search Results */}
+          {!error && jobs.length > 0 && filteredJobs.length === 0 && (
+            <div className="rounded-3xl border border-slate-100 bg-white px-6 py-16 text-center shadow-sm">
 
-            {jobs.map((job) => (
-              <div
-                key={job._id}
-                className="rounded-2xl border border-slate-800 bg-slate-900 p-6 transition hover:border-slate-700"
+              <h3 className="text-lg font-bold text-slate-800">
+                No matching jobs found
+              </h3>
+
+              <p className="mt-2 text-sm text-slate-400">
+                Try searching with a different company, role, or location.
+              </p>
+
+              <button
+                onClick={() => setSearch("")}
+                className="mt-5 rounded-xl bg-blue-50 px-5 py-2.5 text-sm font-semibold text-blue-600 transition hover:bg-blue-100"
               >
+                Clear Search
+              </button>
 
-                {/* Company */}
-                <div className="mb-5">
-                  <p className="text-sm text-blue-400">
-                    {job.company}
-                  </p>
+            </div>
+          )}
 
-                  <h3 className="mt-1 text-xl font-semibold">
-                    {job.title}
-                  </h3>
-                </div>
+          {/* Job Cards */}
+          {!error && filteredJobs.length > 0 && (
+            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
 
-                {/* Job information */}
-                <div className="space-y-3 text-sm text-slate-400">
-
-                  <div className="flex justify-between">
-                    <span>Location</span>
-                    <span className="text-slate-200">
-                      {job.location}
-                    </span>
-                  </div>
-
-                  <div className="flex justify-between">
-                    <span>Job Type</span>
-                    <span className="text-slate-200">
-                      {job.jobType}
-                    </span>
-                  </div>
-
-                  <div className="flex justify-between">
-                    <span>Salary</span>
-                    <span className="text-slate-200">
-                      {job.salary || "Not specified"}
-                    </span>
-                  </div>
-
-                  <div className="flex justify-between">
-                    <span>Minimum CGPA</span>
-                    <span className="text-slate-200">
-                      {job.eligibility?.minCGPA}
-                    </span>
-                  </div>
-
-                </div>
-
-                {/* Branches */}
-                <div className="mt-5">
-                  <p className="mb-2 text-xs text-slate-500">
-                    Eligible Branches
-                  </p>
-
-                  <div className="flex flex-wrap gap-2">
-                    {job.eligibility?.branches?.map((branch) => (
-                      <span
-                        key={branch}
-                        className="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-300"
-                      >
-                        {branch}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Deadline */}
-                <div className="mt-5 border-t border-slate-800 pt-4">
-                  <p className="text-xs text-slate-500">
-                    Application Deadline
-                  </p>
-
-                  <p className="mt-1 text-sm text-slate-300">
-                    {new Date(job.deadline).toLocaleString()}
-                  </p>
-                </div>
-
-                {/* Apply */}
-                <button
-                  onClick={() => navigate(`/apply/${job._id}`)}
-                  className="mt-6 w-full rounded-lg bg-blue-600 px-4 py-3 text-sm font-medium hover:bg-blue-500"
+              {filteredJobs.map((job) => (
+                <div
+                  key={job._id}
+                  className="group flex flex-col rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-100 hover:shadow-xl hover:shadow-blue-100/50"
                 >
-                  View & Apply
-                </button>
 
-              </div>
-            ))}
+                  {/* Company and Role */}
+                  <div className="mb-6">
 
-          </div>
+                    <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-50 to-purple-50 text-xl font-bold text-blue-600">
+                      {(job.company || "J").charAt(0).toUpperCase()}
+                    </div>
+
+                    <p className="text-sm font-semibold text-blue-600">
+                      {job.company || "Company"}
+                    </p>
+
+                    <h3 className="mt-1 text-xl font-bold text-slate-800 transition group-hover:text-blue-600">
+                      {job.title || "Untitled Position"}
+                    </h3>
+
+                  </div>
+
+                  {/* Job Information */}
+                  <div className="space-y-4 rounded-2xl bg-slate-50/80 p-4">
+
+                    <div className="flex items-center justify-between gap-3 text-sm">
+                      <span className="text-slate-400">Location</span>
+                      <span className="text-right font-medium text-slate-700">
+                        {job.location || "Not specified"}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3 text-sm">
+                      <span className="text-slate-400">Job Type</span>
+                      <span className="text-right font-medium text-slate-700">
+                        {job.jobType || "Not specified"}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3 text-sm">
+                      <span className="text-slate-400">Salary</span>
+                      <span className="text-right font-medium text-slate-700">
+                        {job.salary || "Not specified"}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3 text-sm">
+                      <span className="text-slate-400">Minimum CGPA</span>
+                      <span className="text-right font-medium text-slate-700">
+                        {job.eligibility?.minCGPA ?? "Not specified"}
+                      </span>
+                    </div>
+
+                  </div>
+
+                  {/* Eligible Branches */}
+                  <div className="mt-6">
+
+                    <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-400">
+                      Eligible Branches
+                    </p>
+
+                    <div className="flex flex-wrap gap-2">
+
+                      {job.eligibility?.branches?.length > 0 ? (
+                        job.eligibility.branches.map((branch) => (
+                          <span
+                            key={branch}
+                            className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-600"
+                          >
+                            {branch}
+                          </span>
+                        ))
+                      ) : (
+                        <span className="text-xs text-slate-400">
+                          Not specified
+                        </span>
+                      )}
+
+                    </div>
+
+                  </div>
+
+                  {/* Deadline */}
+                  <div className="mt-6 border-t border-slate-100 pt-5">
+
+                    <p className="text-xs font-medium text-slate-400">
+                      Application Deadline
+                    </p>
+
+                    <p className="mt-1 text-sm font-semibold text-slate-700">
+                      {job.deadline && !isNaN(new Date(job.deadline).getTime())
+                        ? new Date(job.deadline).toLocaleDateString()
+                        : "Not specified"}
+                    </p>
+
+                  </div>
+
+                  {/* Apply Button */}
+                  <button
+                    onClick={() => navigate(`/apply/${job._id}`)}
+                    className="mt-6 w-full rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-3.5 text-sm font-semibold text-white shadow-md shadow-blue-100 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-200"
+                  >
+                    View & Apply
+                    <span className="ml-2">→</span>
+                  </button>
+
+                </div>
+              ))}
+
+            </div>
+          )}
+
+          {/* Footer */}
+          <footer className="mt-14 border-t border-slate-200 py-6 text-center">
+            <p className="text-xs text-slate-400">
+              © {new Date().getFullYear()} PlaceSync. All rights reserved.
+            </p>
+          </footer>
 
         </div>
-
       </main>
-
     </div>
   );
 }
