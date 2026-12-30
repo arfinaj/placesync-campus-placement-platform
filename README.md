@@ -1,23 +1,48 @@
-PlaceSync - A Placement Management System
+## Engineering Smarter Campus Recruitment
 
-An AI-powered Placement Management System built using the MERN Stack.
+PlaceSync connects students, recruiters, and Training and Placement Officers (TPOs) through a centralized platform for managing campus recruitment.
 
-Overview
+### Why This Project?
 
-This project is designed to streamline the campus placement process by providing a centralized platform for Students, Recruiters, and Placement Officers (TPOs).
+**Who is it for?**
 
-<img width="1901" height="902" alt="image" src="https://github.com/user-attachments/assets/2abe9953-5a30-4502-8abd-acaae352865d" />
+Students, recruiters, and placement officers involved in campus hiring.
+
+**What problem does it solve?**
+
+Addresses fragmented placement processes, disconnected information, and the challenges of coordinating recruitment across multiple stakeholders.
+
+**Why does it matter?**
+
+Creates a more organized hiring process, improves candidate visibility, and supports informed placement decisions.
+
+### Key Features
+
+- **Role-Based Portals:** Dedicated workspaces for students, recruiters, and TPOs.
+- **AI Resume Analysis:** Evaluates resume relevance against job descriptions using Gemini.
+- **Job & Application Management:** Handles job postings, applications, and candidate tracking.
+- **Interview Coordination:** Supports interview scheduling and recruitment updates.
+- **Placement Analytics:** Provides insights into application progress and placement activities.
+
+<img width="1812" height="995" alt="image" src="https://github.com/user-attachments/assets/0e89b112-db53-4e78-89a4-696977749edf" />
 
 
-<img width="1917" height="907" alt="image" src="https://github.com/user-attachments/assets/c2c678c8-f764-425d-b681-f220dfce589a" />
-
-<img width="1896" height="902" alt="image" src="https://github.com/user-attachments/assets/cd987079-87ce-4cf5-a30b-7732c54961b7" />
 
 
+<img width="1641" height="987" alt="image" src="https://github.com/user-attachments/assets/e17f5dfc-54f8-47f4-b78a-7832b48a6457" />
 
-## 🚀 Getting Started
 
-Clone the repository:
+
+<img width="1883" height="991" alt="image" src="https://github.com/user-attachments/assets/152706da-8bf7-4739-bc90-d11b6d041384" />
+
+<img width="1866" height="985" alt="image" src="https://github.com/user-attachments/assets/af3bfc4b-8aab-4fe6-90e3-0a04105f3b64" />
+
+
+
+
+
+
+<h4>Clone the repository:</h4>
 
 ```bash
 git clone https://github.com/arfinaj/placesync.git
@@ -47,25 +72,22 @@ Build for production:
 npm run build
 ```
 
-If you'd like to collaborate or connect, feel free to reach out!
 
 
-#Tech Stack
+<h3>Tech Stack</h3>
 
-- MongoDB
-- Express.js
-- React.js
-- Node.js
-- Tailwind CSS
+Frontend: React.js, Tailwind CSS
 
-## Planned Features
+Backend: Node.js, Express.js
 
-- Student Portal
-- Recruiter Portal
-- Placement Officer Dashboard
-- Resume Builder
-- AI Resume Analysis
-- Job Applications
-- Faculty Recommendation System
-- WhatsApp Notifications
-- Placement Analytics
+Database: MongoDB
+
+Machine Learning: Python, scikit-learn, TF-IDF, Logistic Regression
+
+ML API: FastAPI
+
+For the ML resume analysis service, install the Python dependencies and start the FastAPI server separately, following the project setup instructions.
+
+---------------------------------------------------------------------------------------
+
+<em>Beyond the usual coursework, this was my engineering major project.</em>
