@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { BriefcaseBusiness } from "lucide-react";
 
 function StudentDashboard() {
   const [user, setUser] = useState(null);
@@ -149,12 +150,19 @@ function StudentDashboard() {
 
         {/* Branding */}
         <div className="mb-12">
-          <h1 className="text-2xl font-black tracking-tight text-[#17233D]">
-            Place<span className="text-blue-600">Sync</span>
-            <span className="ml-2 rounded bg-blue-50 px-2 py-1 align-top text-[9px] text-blue-600">
-              AI
-            </span>
-          </h1>
+           <div className="flex items-center gap-2">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-500 text-white shadow-lg shadow-indigo-200">
+              <BriefcaseBusiness size={21} />
+            </div>
+
+            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
+              Place
+              <span className="bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-600 bg-clip-text text-transparent">
+                Sync
+              </span>
+            </h1>
+          </div>
+
 
           <p className="mt-2 text-xs uppercase tracking-widest text-slate-400">
             Student workspace
