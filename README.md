@@ -1,29 +1,28 @@
-<h2>Engineering smarter recruitment through full-stack architecture, machine learning, and unified hiring workflows.</h2>
+## Engineering Smarter Campus Recruitment
 
-The platform streamlines the placement process by connecting students, recruiters, and Training and Placement Officers (TPOs) through a centralized system for job postings, applications, and placement activities.
+PlaceSync connects students, recruiters, and Training and Placement Officers (TPOs) through a centralized platform for managing campus recruitment.
 
-<h3>Why This Project?</h3>
+### Why This Project?
 
-<em><h4>Who is it for?</h4></em>
-Students navigating campus recruitment, recruiters managing candidate pipelines, and placement officers orchestrating hiring across departments.
+**Who is it for?**
 
-<em><h4>What problem does it solve?</h4></em>
-Consolidates fragmented recruitment workflows into a unified system with cross-portal data synchronization, centralized application tracking, and ML-based resume–job relevance classification.
+Students, recruiters, and placement officers involved in campus hiring.
 
-<em><h4>Why does it matter?</h4></em>
-Reduces administrative overhead, accelerates candidate discovery, and enables data-driven recruitment decisions through structured candidate pipelines and consolidated placement insights.
+**What problem does it solve?**
 
-<h3>Key Features</h3>
+Addresses fragmented placement processes, disconnected information, and the challenges of coordinating recruitment across multiple stakeholders.
 
-Role-Based Portals: Dedicated interfaces for students, recruiters, and placement officers.
+**Why does it matter?**
 
-ML-Based Resume Analysis: Uses TF-IDF vectorization and Logistic Regression to classify resume–job description relevance.
+Creates a more organized hiring process, improves candidate visibility, and supports informed placement decisions.
 
-Job Management: Browse job opportunities and manage recruitment-related information.
+### Key Features
 
-Application Tracking: Manage and track student job applications.
-
-Centralized Placement Workflow: Facilitates coordination between students and placement stakeholders.
+- **Role-Based Portals:** Dedicated workspaces for students, recruiters, and TPOs.
+- **AI Resume Analysis:** Evaluates resume relevance against job descriptions using Gemini.
+- **Job & Application Management:** Handles job postings, applications, and candidate tracking.
+- **Interview Coordination:** Supports interview scheduling and recruitment updates.
+- **Placement Analytics:** Provides insights into application progress and placement activities.
 
 <img width="1812" height="995" alt="image" src="https://github.com/user-attachments/assets/0e89b112-db53-4e78-89a4-696977749edf" />
 
@@ -91,4 +90,4 @@ For the ML resume analysis service, install the Python dependencies and start th
 
 ---------------------------------------------------------------------------------------
 
-<em>Beyond the usual coursework, this was my final year engineering project.</em>
+<em>Beyond the usual coursework, this was my engineering major project.</em>
