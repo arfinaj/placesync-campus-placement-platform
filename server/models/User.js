@@ -1,66 +1,78 @@
 import mongoose from "mongoose";
 
-const userSchema= new mongoose.Schema({
-    name:{
-        type: String,
-        required: true,
-        trim: true,
+const userSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: true,
+      trim: true,
     },
-    email:{
-        type:String,
-        required:true,
-        unique:true,
-        trim:true,
-        lowercase:true,
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+      lowercase: true,
     },
-    password:{
-        type:String,
-        required:true,
+    password: {
+      type: String,
+      required: true,
     },
-    role:{
-        type:String,
-        enum:["Student", "Recruiter", "TPO"],
-        default:"Student",
+    role: {
+      type: String,
+      enum: ["Student", "Recruiter", "TPO"],
+      default: "Student",
     },
-    phone:{
-        type:String,
-        trim:true,
+    phone: {
+      type: String,
+      trim: true,
     },
-    college:{
-        type:String,
-        trim:true,
+    college: {
+      type: String,
+      trim: true,
     },
-    branch:{
-        type:String,
-        trim:true,
+    designation: {
+      type: String,
+      trim: true,
     },
-    cgpa:{
-        type:Number,
-        min:0,
-        max:10,
-        trim:true,
+    company: {
+      type: String,
+      trim: true,
     },
-    graduationYear:{
-        type:Number,
+    website: {
+      type: String,
+      trim: true,
     },
-    skills:{
-        type:[String],
-        default:[],
+    branch: {
+      type: String,
+      trim: true,
     },
-    github:{
-        type:String,
-        trim:true,
+    cgpa: {
+      type: Number,
+      min: 0,
+      max: 10,
     },
-    linkedin:{
-        type:String,
-        trim:true,
+    graduationYear: {
+      type: Number,
     },
-},
- {
-        timestamps:true,
+    skills: {
+      type: [String],
+      default: [],
     },
+    github: {
+      type: String,
+      trim: true,
+    },
+    linkedin: {
+      type: String,
+      trim: true,
+    },
+  },
+  {
+    timestamps: true,
+  }
 );
 
-const User=mongoose.model("User",userSchema);
+const User = mongoose.model("User", userSchema);
 
 export default User;

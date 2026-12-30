@@ -23,6 +23,9 @@ console.log("SERVER FILE:", import.meta.url);
 app.use(cors());
 app.use(express.json());
 app.use("/api/auth", authRoutes);
+app.put("/api/auth/test-update", (req, res) => {
+  res.json({ message: "PUT route is working" });
+});
 app.use("/api/test", testRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/jobs", jobRoutes);
@@ -30,6 +33,7 @@ app.use("/api/applications", applicationRoutes);
 app.use("/api/interviews", interviewRoutes);
 app.use("/api/resumes", resumeRoutes);
 app.use("/api/tpo", tpoRoutes);
+
 
 app.get("/", (req, res) => {
   res.send("🚀 PlaceSync Backend Running");

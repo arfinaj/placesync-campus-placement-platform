@@ -4,12 +4,14 @@ import {
   registerUser,
   loginUser,
   getCurrentUser,
+  updateCurrentUser,
 } from "../controllers/authController.js";
 
-const router=express.Router();
+const router = express.Router();
 
-router.post("/register",registerUser);
+router.post("/register", registerUser);
 router.post("/login", loginUser);
-router.get("/me",authMiddleware, getCurrentUser);
+router.get("/me", authMiddleware, getCurrentUser);
+router.put("/me", authMiddleware, updateCurrentUser);
 
 export default router;

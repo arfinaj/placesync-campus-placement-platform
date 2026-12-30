@@ -352,6 +352,7 @@ function MyProfile() {
 
             </div>
           </section>
+          
 
           {/* Bottom CTA */}
           <section className="mt-8 flex flex-col items-start justify-between gap-5 rounded-[26px] border border-indigo-100 bg-gradient-to-r from-indigo-50 via-blue-50 to-purple-50 p-7 sm:flex-row sm:items-center">

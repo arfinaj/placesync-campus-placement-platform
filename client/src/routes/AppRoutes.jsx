@@ -21,12 +21,20 @@ import ApplicationDetails from "../pages/Dashboard/ApplicationDetails";
 import StudentResumeAnalysis from "../pages/Dashboard/StudentResumeAnalysis";
 import TPODashboard from "../pages/TPO/Dashboard";
 import Recruiters from "../pages/TPO/Recruiters";
+import EditRecruiterProfile from "../pages/Recruiter/EditProfile";
+import Features from "../pages/Landing/features";
+import Companies from "../pages/Landing/Companies";
+import About from "../pages/Landing/About";
+
 function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Landing/>}/>
         <Route path="/login" element={<Login/>}/>
+        <Route path="/features" element={<Features/>}/>
+        <Route path="/companies" element={<Companies/>}/>
+        <Route path="/about" element={<About/>}/>
         <Route path="/register" element={<Register/>}/>
         <Route path="/jobs" element={<Jobs />} />
         <Route path="/apply/:jobId" element={<ApplyJob />} />
@@ -152,6 +160,14 @@ element={<RecruiterProfile/>}
   element={
     <ProtectedRoute allowedRole="TPO">
       <Recruiters />
+    </ProtectedRoute>
+  }
+/>
+<Route
+  path="/recruiter/edit-profile"
+  element={
+    <ProtectedRoute allowedRole="Recruiter">
+      <EditRecruiterProfile />
     </ProtectedRoute>
   }
 />

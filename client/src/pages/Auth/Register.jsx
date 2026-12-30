@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import {
   GraduationCap,
   BriefcaseBusiness,
@@ -10,8 +11,11 @@ import {
   User,
   Mail,
   Lock,
-  ArrowRight
+  ArrowRight,
+  Sparkles,
+  Puzzle
 } from "lucide-react";
+import Navbar from "../../layouts/Navbar";
 
 function Register() {
   const navigate = useNavigate();
@@ -114,7 +118,6 @@ function Register() {
       } else if (formData.role === "TPO") {
         navigate("/tpo/dashboard");
       }
-
     } catch (err) {
       setError(err.message);
     } finally {
@@ -126,133 +129,153 @@ function Register() {
     {
       value: "Student",
       title: "Student",
-      description: "Explore jobs and grow your career",
-      icon: GraduationCap,
-      color: "blue"
+      description: "Explore opportunities",
+      icon: GraduationCap
     },
     {
       value: "Recruiter",
       title: "Recruiter",
-      description: "Find and hire talented candidates",
-      icon: BriefcaseBusiness,
-      color: "purple"
+      description: "Discover talent",
+      icon: BriefcaseBusiness
     },
     {
       value: "TPO",
       title: "Placement Coordinator",
-      description: "Manage campus placement activities",
-      icon: Users,
-      color: "cyan"
+      description: "Oversee placements",
+      icon: Users
     }
   ];
 
+  const inputClass =
+    "w-full rounded-xl border border-[#E7EAF5] bg-[#F8F9FF] py-3.5 pl-12 pr-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-indigo-300 focus:bg-white focus:ring-4 focus:ring-indigo-50";
+
   return (
-    <div className="min-h-screen bg-[#f7f8ff] flex items-center justify-center px-5 py-12 relative overflow-hidden">
+    <>
+    <Navbar/>
+    <div className="relative min-h-screen overflow-hidden bg-[#F6F8FF] px-5 py-10 sm:px-8 lg:py-14">
+      <div className="pointer-events-none absolute -left-40 -top-40 h-[450px] w-[450px] rounded-full bg-blue-200/25 blur-[120px]" />
+      <div className="pointer-events-none absolute -bottom-40 -right-32 h-[500px] w-[500px] rounded-full bg-purple-200/25 blur-[130px]" />
+      <div className="pointer-events-none absolute left-1/2 top-1/3 h-72 w-72 -translate-x-1/2 rounded-full bg-indigo-100/30 blur-[110px]" />
 
-      {/* Background decoration */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-blue-200/30 rounded-full blur-[110px]" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-purple-200/30 rounded-full blur-[110px]" />
+      <div className="relative z-10 mx-auto grid min-h-[calc(100vh-5rem)] w-full max-w-7xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
 
-      <div className="relative z-10 w-full max-w-7xl grid lg:grid-cols-2 gap-12 items-center">
-
-        {/* Left section */}
-        <div className="hidden lg:flex flex-col justify-center px-8">
-
-          <div className="inline-flex items-center gap-2 mb-10">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 via-cyan-500 to-purple-500 flex items-center justify-center shadow-lg shadow-blue-200">
-              <GraduationCap className="text-white" size={27} />
-            </div>
-
-            <span className="text-3xl font-extrabold tracking-tight text-gray-900">
-              Place<span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-cyan-500 to-purple-500">Sync</span>
-            </span>
-          </div>
-
-          <p className="text-sm font-bold tracking-[0.2em] text-blue-600 uppercase mb-5">
-            Your career journey starts here
-          </p>
-
-          <h1 className="text-5xl xl:text-6xl font-extrabold leading-tight text-gray-900">
-            Connect.
-            <br />
-            Discover.
-            <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-cyan-500 to-purple-500">
-              Get Placed.
-            </span>
-          </h1>
-
-          <p className="text-gray-500 text-lg leading-8 mt-7 max-w-lg">
-            One platform bringing students, recruiters and placement
-            coordinators together to make campus placements smarter.
-          </p>
-
-          <div className="mt-12 space-y-5">
-
-            {[
-              "Discover opportunities that match your skills",
-              "Connect students with leading recruiters",
-              "Simplify and manage campus placements"
-            ].map((item, index) => (
-              <div key={index} className="flex items-center gap-4">
-                <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
-                  <CheckCircle2 size={18} className="text-blue-600" />
-                </div>
-                <span className="text-gray-600 font-medium">{item}</span>
+        <motion.div
+          initial={{ opacity: 0, x: -25 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6 }}
+          className="hidden flex-col justify-center lg:flex"
+        >
+          <div className="mb-12">
+            <div className="flex items-center gap-3">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 text-white shadow-lg shadow-indigo-200">
+                <BriefcaseBusiness size={24} />
               </div>
+
+              <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
+                Place<span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">Sync</span>
+              </h1>
+            </div>
+          </div>
+
+          <div className="mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-indigo-100 bg-white/80 px-4 py-2 shadow-sm">
+            <Sparkles size={15} className="text-indigo-500" />
+            <span className="text-xs font-bold tracking-wide text-indigo-600">
+              CAMPUS RECRUITMENT, CONNECTED
+            </span>
+          </div>
+
+          <h2 className="max-w-xl text-5xl font-extrabold leading-[1.15] tracking-tight text-slate-900 xl:text-6xl">
+            Your next chapter starts{" "}
+            <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
+              here.
+            </span>
+          </h2>
+
+          <p className="mt-6 max-w-lg text-base leading-8 text-slate-500">
+            A shared space for students, recruiters and placement coordinators
+            to stay connected throughout the campus recruitment journey.
+          </p>
+
+          <div className="mt-10 space-y-5">
+            {[
+              "Find opportunities that fit your profile",
+              "Bring recruitment activities into one workspace",
+              "Stay connected at every stage of placement"
+            ].map((item, index) => (
+              <motion.div
+                key={item}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 + index * 0.12 }}
+                className="flex items-center gap-4"
+              >
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-indigo-100 bg-white text-indigo-600 shadow-sm">
+                  <CheckCircle2 size={18} />
+                </div>
+                <span className="text-sm font-medium text-slate-600">
+                  {item}
+                </span>
+              </motion.div>
             ))}
-
           </div>
 
-          <div className="mt-14 p-6 rounded-3xl bg-white/80 border border-white shadow-xl shadow-blue-100/50 max-w-md">
-            <p className="text-gray-700 font-semibold text-lg">
-              "Your next opportunity begins with one step."
+          <div className="mt-14 max-w-md rounded-3xl border border-indigo-100/80 bg-gradient-to-br from-white via-white to-indigo-50/80 p-6 shadow-[0_15px_45px_rgba(79,70,229,0.07)]">
+            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-50 to-purple-100 text-indigo-600">
+              <Puzzle size={21} />
+            </div>
+            <p className="text-lg font-bold tracking-tight text-slate-800">
+              One campus. One connected experience.
             </p>
-            <p className="text-sm text-gray-400 mt-2">
-              Welcome to a smarter placement experience.
+            <p className="mt-2 text-sm leading-6 text-slate-500">
+              Bringing the people and processes behind campus placements
+              together.
             </p>
           </div>
+        </motion.div>
 
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="mx-auto w-full max-w-[620px]"
+        >
+          <div className="rounded-[2rem] border border-white/90 bg-white/95 p-7 shadow-[0_25px_80px_rgba(51,65,125,0.10)] backdrop-blur-xl sm:p-10">
 
-        {/* Right section - Registration form */}
-        <div className="w-full max-w-xl mx-auto">
-
-          <div className="bg-white rounded-[32px] shadow-2xl shadow-indigo-100/70 border border-gray-100 p-7 sm:p-10">
-
-            {/* Mobile logo */}
-            <div className="lg:hidden flex justify-center items-center gap-2 mb-8">
-              <GraduationCap className="text-blue-600" size={30} />
-              <span className="text-2xl font-extrabold text-gray-900">
-                Place<span className="text-blue-600">Sync</span>
-              </span>
+            <div className="mb-9 flex items-center gap-3 lg:hidden">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 text-white shadow-md shadow-indigo-200">
+                <BriefcaseBusiness size={22} />
+              </div>
+              <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
+                Place<span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">Sync</span>
+              </h1>
             </div>
 
             <div className="mb-8">
-              <p className="text-sm font-bold uppercase tracking-widest text-blue-600 mb-3">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-indigo-600">
                 Create your account
               </p>
 
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900">
-                Get started today
+              <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                Get started.
               </h2>
 
-              <p className="text-gray-500 mt-3">
-                Join PlaceSync and be part of a smarter placement ecosystem.
+              <p className="mt-3 text-sm leading-6 text-slate-500">
+                Set up your profile and find your place in the PlaceSync
+                ecosystem.
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-5">
 
-              {/* Full name */}
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label className="mb-2 block text-sm font-semibold text-slate-700">
                   Full Name
                 </label>
-
                 <div className="relative">
-                  <User className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={19} />
-
+                  <User
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                    size={18}
+                  />
                   <input
                     type="text"
                     name="fullName"
@@ -260,20 +283,20 @@ function Register() {
                     onChange={handleChange}
                     placeholder="Enter your full name"
                     required
-                    className="w-full pl-12 pr-4 py-3.5 rounded-xl bg-gray-50 border border-gray-200 text-gray-800 outline-none transition focus:bg-white focus:border-blue-400 focus:ring-4 focus:ring-blue-50"
+                    className={inputClass}
                   />
                 </div>
               </div>
 
-              {/* Email */}
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label className="mb-2 block text-sm font-semibold text-slate-700">
                   Email Address
                 </label>
-
                 <div className="relative">
-                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={19} />
-
+                  <Mail
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                    size={18}
+                  />
                   <input
                     type="email"
                     name="email"
@@ -281,50 +304,59 @@ function Register() {
                     onChange={handleChange}
                     placeholder="you@example.com"
                     required
-                    className="w-full pl-12 pr-4 py-3.5 rounded-xl bg-gray-50 border border-gray-200 text-gray-800 outline-none transition focus:bg-white focus:border-blue-400 focus:ring-4 focus:ring-blue-50"
+                    className={inputClass}
                   />
                 </div>
               </div>
 
-              {/* College dropdown */}
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label className="mb-2 block text-sm font-semibold text-slate-700">
                   Your College
                 </label>
-
                 <div className="relative">
-                  <Building2 className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" size={19} />
-
+                  <Building2
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                    size={18}
+                  />
                   <select
                     name="college"
                     value={formData.college}
                     onChange={handleChange}
                     required
-                    className="w-full pl-12 pr-4 py-3.5 rounded-xl bg-gray-50 border border-gray-200 text-gray-700 outline-none transition focus:bg-white focus:border-blue-400 focus:ring-4 focus:ring-blue-50 appearance-none cursor-pointer"
+                    className={`${inputClass} cursor-pointer appearance-none pr-10 ${
+                      formData.college ? "text-slate-700" : "text-slate-400"
+                    }`}
                   >
                     <option value="">Select your college</option>
-
                     {colleges.map((college) => (
                       <option key={college} value={college}>
                         {college}
                       </option>
                     ))}
                   </select>
+                  <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-400">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </span>
                 </div>
-
-                <p className="text-xs text-gray-400 mt-2">
-                  Select the institution associated with your account.
-                </p>
               </div>
 
-              {/* Role selection */}
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-3">
-                  I am registering as
+                <label className="mb-3 block text-sm font-semibold text-slate-700">
+                  Registering as
                 </label>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   {roles.map((role) => {
                     const Icon = role.icon;
                     const selected = formData.role === role.value;
@@ -334,124 +366,133 @@ function Register() {
                         type="button"
                         key={role.value}
                         onClick={() => handleRoleChange(role.value)}
-                        className={`relative text-left p-4 rounded-2xl border-2 transition-all duration-200 ${
+                        className={`relative rounded-2xl border p-4 text-left transition-all duration-200 ${
                           selected
-                            ? "border-blue-500 bg-blue-50 shadow-md shadow-blue-100"
-                            : "border-gray-100 bg-gray-50 hover:border-blue-200 hover:bg-blue-50/50"
+                            ? "border-indigo-300 bg-gradient-to-br from-indigo-50 to-purple-50 shadow-[0_5px_20px_rgba(99,102,241,0.10)]"
+                            : "border-slate-200 bg-[#FAFBFF] hover:border-indigo-200 hover:bg-indigo-50/40"
                         }`}
                       >
                         {selected && (
                           <CheckCircle2
                             size={17}
-                            className="absolute top-3 right-3 text-blue-600"
+                            className="absolute right-3 top-3 text-indigo-600"
                           />
                         )}
 
-                        <Icon
-                          size={25}
-                          className={selected ? "text-blue-600" : "text-gray-400"}
-                        />
+                        <div
+                          className={`mb-3 flex h-10 w-10 items-center justify-center rounded-xl ${
+                            selected
+                              ? "bg-white text-indigo-600 shadow-sm"
+                              : "bg-slate-100 text-slate-400"
+                          }`}
+                        >
+                          <Icon size={21} />
+                        </div>
 
-                        <p className={`font-bold text-sm mt-3 ${
-                          selected ? "text-blue-700" : "text-gray-800"
-                        }`}>
+                        <p
+                          className={`text-sm font-bold ${
+                            selected ? "text-indigo-700" : "text-slate-700"
+                          }`}
+                        >
                           {role.title}
                         </p>
 
-                        <p className="text-xs text-gray-500 mt-1 leading-5">
+                        <p className="mt-1 text-xs leading-5 text-slate-500">
                           {role.description}
                         </p>
                       </button>
                     );
                   })}
-
                 </div>
               </div>
 
-              {/* Password */}
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  Password
-                </label>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label className="mb-2 block text-sm font-semibold text-slate-700">
+                    Password
+                  </label>
+                  <div className="relative">
+                    <Lock
+                      className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                      size={18}
+                    />
+                    <input
+                      type="password"
+                      name="password"
+                      value={formData.password}
+                      onChange={handleChange}
+                      placeholder="Create password"
+                      required
+                      minLength={6}
+                      className={inputClass}
+                    />
+                  </div>
+                </div>
 
-                <div className="relative">
-                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={19} />
-
-                  <input
-                    type="password"
-                    name="password"
-                    value={formData.password}
-                    onChange={handleChange}
-                    placeholder="Create a password"
-                    required
-                    minLength={6}
-                    className="w-full pl-12 pr-4 py-3.5 rounded-xl bg-gray-50 border border-gray-200 text-gray-800 outline-none transition focus:bg-white focus:border-blue-400 focus:ring-4 focus:ring-blue-50"
-                  />
+                <div>
+                  <label className="mb-2 block text-sm font-semibold text-slate-700">
+                    Confirm Password
+                  </label>
+                  <div className="relative">
+                    <Lock
+                      className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                      size={18}
+                    />
+                    <input
+                      type="password"
+                      name="confirmPassword"
+                      value={formData.confirmPassword}
+                      onChange={handleChange}
+                      placeholder="Re-enter password"
+                      required
+                      minLength={6}
+                      className={inputClass}
+                    />
+                  </div>
                 </div>
               </div>
 
-              {/* Confirm password */}
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  Confirm Password
-                </label>
-
-                <div className="relative">
-                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={19} />
-
-                  <input
-                    type="password"
-                    name="confirmPassword"
-                    value={formData.confirmPassword}
-                    onChange={handleChange}
-                    placeholder="Re-enter your password"
-                    required
-                    minLength={6}
-                    className="w-full pl-12 pr-4 py-3.5 rounded-xl bg-gray-50 border border-gray-200 text-gray-800 outline-none transition focus:bg-white focus:border-blue-400 focus:ring-4 focus:ring-blue-50"
-                  />
-                </div>
-              </div>
-
-              {/* Error message */}
               {error && (
-                <div className="p-4 rounded-xl bg-red-50 border border-red-100 text-red-600 text-sm font-medium">
+                <div className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm font-medium text-red-600">
                   {error}
                 </div>
               )}
 
-              {/* Submit */}
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full flex items-center justify-center gap-3 py-4 rounded-xl text-white font-bold text-base bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-600 hover:shadow-xl hover:shadow-blue-200 transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none"
+                className="group flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 py-4 text-sm font-bold text-white shadow-lg shadow-indigo-200/70 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-indigo-200 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
               >
                 {loading ? "Creating Account..." : "Create Account"}
-                {!loading && <ArrowRight size={19} />}
+                {!loading && (
+                  <ArrowRight
+                    size={18}
+                    className="transition-transform group-hover:translate-x-1"
+                  />
+                )}
               </button>
-
             </form>
 
-            <div className="mt-8 pt-6 border-t border-gray-100 text-center">
-              <p className="text-gray-500 text-sm">
+            <div className="mt-8 border-t border-slate-100 pt-6 text-center">
+              <p className="text-sm text-slate-500">
                 Already have an account?{" "}
                 <Link
                   to="/login"
-                  className="font-bold text-blue-600 hover:text-purple-600 transition"
+                  className="font-bold text-indigo-600 transition hover:text-purple-600"
                 >
                   Sign in
                 </Link>
               </p>
             </div>
-
           </div>
 
-          <p className="text-center text-xs text-gray-400 mt-6">
+          <p className="mt-6 text-center text-xs font-medium text-slate-400">
             © 2026 PlaceSync. All rights reserved.
           </p>
-
-        </div>
+        </motion.div>
       </div>
     </div>
+    </>
   );
 }
 

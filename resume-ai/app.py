@@ -1,9 +1,8 @@
-
 import os
 import json
 import fitz
+import time
 
-from io import BytesIO
 from dotenv import load_dotenv
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from google import genai
@@ -21,22 +20,16 @@ if not api_key:
 client = genai.Client(api_key=api_key)
 
 
-# Extract text from PDF
 def read_resume(pdf_bytes):
     text = ""
 
-    with fitz.open(
-        stream=pdf_bytes,
-        filetype="pdf"
-    ) as document:
-
+    with fitz.open(stream=pdf_bytes, filetype="pdf") as document:
         for page in document:
             text += page.get_text() + "\n"
 
     return text.strip()
 
 
-# Analyze resume using Gemini
 def analyze_resume(resume_text, job_description):
 
     prompt = f"""
@@ -80,18 +73,36 @@ def analyze_resume(resume_text, job_description):
     - Return only JSON.
     """
 
-    response = client.models.generate_content(
-    model="gemini-3.5-flash-lite",
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json"
-        )
-    )
+    for attempt in range(3):
+        try:
+            response = client.models.generate_content(
+                model="gemini-3.5-flash-lite",
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json"
+                )
+            )
 
-    return json.loads(response.text)
+            return json.loads(response.text)
+
+        except Exception as error:
+            error_message = str(error)
+
+            if "503" in error_message or "429" in error_message or "UNAVAILABLE" in error_message or "RESOURCE_EXHAUSTED" in error_message:
+                if attempt < 2:
+                    wait_time = 2 ** (attempt + 1)
+                    print(f"Gemini temporarily unavailable. Retrying in {wait_time} seconds...")
+                    time.sleep(wait_time)
+                    continue
+
+                raise HTTPException(
+                    status_code=503,
+                    detail="Resume analysis service is temporarily busy. Please try again in a minute."
+                )
+
+            raise
 
 
-# API endpoint
 @app.post("/analyze")
 async def analyze(
     resume: UploadFile = File(...),

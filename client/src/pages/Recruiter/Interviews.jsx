@@ -37,34 +37,15 @@ function Interviews() {
   const [applicationError, setApplicationError] = useState("");
 
   const navigate = useNavigate();
+  const user = JSON.parse(localStorage.getItem("user") || "{}");
 
-  const navItems = [
-    {
-      label: "Dashboard",
-      icon: LayoutDashboard,
-      path: "/recruiter/dashboard",
-    },
-    {
-      label: "My Jobs",
-      icon: BriefcaseBusiness,
-      path: "/recruiter/my-jobs",
-    },
-    {
-      label: "Post Jobs",
-      icon: PlusCircle,
-      path: "/recruiter/createjob",
-    },
-    {
-      label: "Interviews",
-      icon: CalendarDays,
-      path: "/recruiter/interviews",
-    },
-    {
-      label: "Profile",
-      icon: UserRound,
-      path: "/recruiter/my",
-    },
-  ];
+const navItems = [
+  { name: "Dashboard", icon: "⌂", path: "/recruiter/dashboard" },
+  { name: "My Jobs", icon: "▤", path: "/recruiter/my-jobs" },
+  { name: "Post Jobs", icon: "＋", path: "/recruiter/createjob" },
+  { name: "Interviews", icon: "◷", path: "/recruiter/interviews" },
+  { name: "Profile", icon: "◉", path: "/recruiter/my" },
+];
 
   useEffect(() => {
     const fetchJobs = async () => {
@@ -224,91 +205,85 @@ function Interviews() {
       </div>
 
       {/* Sidebar */}
-      <aside className="fixed left-0 top-0 z-30 hidden h-screen w-64 flex-col border-r border-slate-200/70 bg-white/90 px-5 py-7 shadow-[4px_0_25px_rgba(30,41,59,0.03)] backdrop-blur-xl md:flex">
 
-        <div className="mb-10 px-2">
-          <div className="flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-500 text-white shadow-lg shadow-indigo-200">
-              <BriefcaseBusiness size={21} />
-            </div>
+<aside className="fixed left-0 top-0 z-30 hidden h-screen w-64 flex-col border-r border-slate-200/70 bg-white/90 px-5 py-7 shadow-[4px_0_25px_rgba(30,41,59,0.03)] backdrop-blur-xl md:flex">
+  <div className="mb-12 px-2">
+    <div className="flex items-center gap-2">
+      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-500 text-white shadow-lg shadow-indigo-200">
+        <BriefcaseBusiness size={21} />
+      </div>
+      <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
+        Place<span className="bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-600 bg-clip-text text-transparent">Sync</span>
+      </h1>
+    </div>
+    <div className="mt-3 flex items-center gap-2">
+      <span className="rounded-md border border-purple-100 bg-purple-50 px-2.5 py-1 text-[9px] font-black tracking-[0.15em] text-purple-700">
+        RECRUITER
+      </span>
+      <span className="text-[10px] font-medium text-slate-400">
+        Hiring workspace
+      </span>
+    </div>
+  </div>
 
-            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
-              Place<span className="bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-600 bg-clip-text text-transparent">Sync</span>
-            </h1>
-          </div>
+  <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
+    Recruiter workspace
+  </p>
 
-          <div className="mt-4 flex items-center gap-2">
-            <span className="rounded-md bg-purple-100 px-2.5 py-1 text-[10px] font-extrabold tracking-widest text-purple-700">
-              RECRUITER
-            </span>
-            <span className="text-xs text-slate-400">
-              Hiring workspace
-            </span>
-          </div>
-        </div>
+  <nav className="space-y-2">
+    {navItems.map((item) => {
+      const isActive = item.path === "/recruiter/interviews";
 
-        <div className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">
-          Workspace
-        </div>
+      return (
+        <button
+          key={item.name}
+          onClick={() => navigate(item.path)}
+          className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm transition ${
+            isActive
+              ? "border border-blue-100 bg-gradient-to-r from-blue-50 to-purple-50 font-semibold text-blue-700 shadow-sm"
+              : "text-slate-500 hover:bg-blue-50 hover:text-blue-700"
+          }`}
+        >
+          <span className="text-xl">{item.icon}</span>
+          {item.name}
+          {isActive && (
+            <span className="ml-auto h-2 w-2 rounded-full bg-purple-500" />
+          )}
+        </button>
+      );
+    })}
+  </nav>
 
-        <nav className="space-y-2">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active = item.label === "Interviews";
+  <div className="mt-auto rounded-2xl border border-purple-100 bg-gradient-to-br from-blue-50 to-purple-50 p-4">
+    <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-white text-purple-600 shadow-sm">
+      ✦
+    </div>
 
-            return (
-              <button
-                key={item.label}
-                onClick={() => navigate(item.path)}
-                className={`group flex w-full items-center gap-3 rounded-xl px-4 py-3.5 text-left text-sm font-semibold transition-all ${
-                  active
-                    ? "border border-blue-100 bg-gradient-to-r from-blue-50 to-purple-50 text-blue-700 shadow-sm"
-                    : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
-                }`}
-              >
-                <Icon
-                  size={19}
-                  className={
-                    active
-                      ? "text-blue-600"
-                      : "text-slate-400 group-hover:text-blue-500"
-                  }
-                />
+    <p className="text-sm font-semibold text-[#263858]">
+      Find your next great hire
+    </p>
 
-                {item.label}
+    <p className="mt-2 text-xs leading-5 text-slate-500">
+      Manage interviews, connect with candidates and build your dream team.
+    </p>
 
-                {active && (
-                  <span className="ml-auto h-2 w-2 rounded-full bg-gradient-to-r from-blue-500 to-purple-500" />
-                )}
-              </button>
-            );
-          })}
-        </nav>
+    <div className="mt-4 border-t border-purple-100 pt-3">
+      <p className="text-[9px] font-bold uppercase tracking-[0.15em] text-slate-400">
+        Your Institution
+      </p>
+      <p className="mt-1 text-sm font-semibold text-slate-700">
+        {user?.college || "Your Institution"}
+      </p>
+    </div>
 
-        <div className="mt-auto">
-          <div className="mb-4 rounded-2xl border border-purple-100 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 p-4">
-            <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-white text-purple-600 shadow-sm">
-              <Sparkles size={18} />
-            </div>
-
-            <h3 className="text-sm font-bold text-slate-800">
-              Build your dream team
-            </h3>
-
-            <p className="mt-1 text-xs leading-relaxed text-slate-500">
-              Discover talented students and find your next great hire.
-            </p>
-          </div>
-
-          <button
-            onClick={handleLogout}
-            className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-slate-500 transition hover:bg-red-50 hover:text-red-600"
-          >
-            <LogOut size={19} />
-            Sign Out
-          </button>
-        </div>
-      </aside>
+    <button
+      onClick={handleLogout}
+      className="mt-5 w-full rounded-xl border border-white bg-white/80 px-3 py-2.5 text-left text-xs font-semibold text-slate-500 transition hover:bg-red-50 hover:text-red-600"
+    >
+      ↗ Sign out
+    </button>
+  </div>
+</aside>
 
       {/* Main */}
       <main className="relative min-h-screen md:ml-64">

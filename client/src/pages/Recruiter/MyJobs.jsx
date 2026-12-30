@@ -2,6 +2,24 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import {
+  LayoutDashboard,
+  BriefcaseBusiness,
+  PlusCircle,
+  CalendarDays,
+  UserRound,
+  LogOut,
+  Sparkles,
+  Building2,
+  MapPin,
+  FileText,
+  IndianRupee,
+  GraduationCap,
+  Clock,
+  ArrowLeft,
+  CheckCircle2,
+  Users,
+} from "lucide-react";
 
 function MyJobs() {
   const [jobs, setJobs] = useState([]);
@@ -9,6 +27,7 @@ function MyJobs() {
   const [error, setError] = useState("");
 
   const navigate = useNavigate();
+  const user = JSON.parse(localStorage.getItem("user") || "{}");
 
   useEffect(() => {
     const fetchJobs = async () => {
@@ -101,84 +120,85 @@ function MyJobs() {
       </div>
 
       {/* Recruiter Sidebar */}
-      <aside className="fixed left-0 top-0 z-30 hidden h-screen w-64 flex-col border-r border-[#E9EDF7] bg-white/95 p-6 shadow-[4px_0_25px_rgba(31,54,100,0.03)] backdrop-blur-xl md:flex">
+    
+<aside className="fixed left-0 top-0 z-30 hidden h-screen w-64 flex-col border-r border-slate-200/70 bg-white/90 px-5 py-7 shadow-[4px_0_25px_rgba(30,41,59,0.03)] backdrop-blur-xl md:flex">
+  <div className="mb-12 px-2">
+    <div className="flex items-center gap-2">
+      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-500 text-white shadow-lg shadow-indigo-200">
+        <BriefcaseBusiness size={21} />
+      </div>
+      <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
+        Place<span className="bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-600 bg-clip-text text-transparent">Sync</span>
+      </h1>
+    </div>
+    <div className="mt-3 flex items-center gap-2">
+      <span className="rounded-md border border-purple-100 bg-purple-50 px-2.5 py-1 text-[9px] font-black tracking-[0.15em] text-purple-700">
+        RECRUITER
+      </span>
+      <span className="text-[10px] font-medium text-slate-400">
+        Hiring workspace
+      </span>
+    </div>
+  </div>
 
-        {/* Branding */}
-        <div className="mb-10">
-          <h1 className="text-2xl font-black tracking-tight text-[#17233D]">
-            Place<span className="text-blue-600">Sync</span>
-            <span className="ml-2 rounded bg-blue-50 px-2 py-1 align-top text-[9px] text-blue-600">
-              AI
-            </span>
-          </h1>
+  <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
+    Recruiter workspace
+  </p>
 
-          <div className="mt-3 flex items-center gap-2">
-            <span className="rounded-md border border-purple-100 bg-purple-50 px-2.5 py-1 text-[9px] font-black tracking-widest text-purple-700">
-              RECRUITER
-            </span>
+  <nav className="space-y-2">
+    {navItems.map((item) => {
+      const isActive = item.path === "/recruiter/my-jobs";
 
-            <span className="text-xs text-slate-400">
-              Workspace
-            </span>
-          </div>
-        </div>
+      return (
+        <button
+          key={item.name}
+          onClick={() => navigate(item.path)}
+          className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm transition ${
+            isActive
+              ? "border border-blue-100 bg-gradient-to-r from-blue-50 to-purple-50 font-semibold text-blue-700 shadow-sm"
+              : "text-slate-500 hover:bg-blue-50 hover:text-blue-700"
+          }`}
+        >
+          <span className="text-xl">{item.icon}</span>
+          {item.name}
+          {isActive && (
+            <span className="ml-auto h-2 w-2 rounded-full bg-purple-500" />
+          )}
+        </button>
+      );
+    })}
+  </nav>
 
-        <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
-          Hiring workspace
-        </p>
+  <div className="mt-auto rounded-2xl border border-purple-100 bg-gradient-to-br from-blue-50 to-purple-50 p-4">
+    <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-white text-purple-600 shadow-sm">
+      ✦
+    </div>
 
-        {/* Navigation */}
-        <nav className="space-y-2">
-          {navItems.map((item) => {
-            const isActive = item.path === "/recruiter/my-jobs";
+    <p className="text-sm font-semibold text-[#263858]">
+      Build your dream team
+    </p>
 
-            return (
-              <button
-                key={item.name}
-                onClick={() => navigate(item.path)}
-                className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm transition ${
-                  isActive
-                    ? "border border-blue-100 bg-gradient-to-r from-blue-50 to-purple-50 font-semibold text-blue-700 shadow-sm"
-                    : "text-slate-500 hover:bg-blue-50 hover:text-blue-700"
-                }`}
-              >
-                <span className="text-xl">{item.icon}</span>
+    <p className="mt-2 text-xs leading-5 text-slate-500">
+      Discover talent, manage opportunities and connect with future professionals.
+    </p>
 
-                {item.name}
+    <div className="mt-4 border-t border-purple-100 pt-3">
+      <p className="text-[9px] font-bold uppercase tracking-[0.15em] text-slate-400">
+        Your Institution
+      </p>
+      <p className="mt-1 text-sm font-semibold text-slate-700">
+        {user?.college || "Your Institution"}
+      </p>
+    </div>
 
-                {isActive && (
-                  <span className="ml-auto h-2 w-2 rounded-full bg-purple-500" />
-                )}
-              </button>
-            );
-          })}
-        </nav>
-
-        {/* Bottom sidebar section */}
-        <div className="mt-auto rounded-2xl border border-purple-100 bg-gradient-to-br from-blue-50 to-purple-50 p-4">
-
-          <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-white text-purple-600 shadow-sm">
-            ✨
-          </div>
-
-          <p className="text-sm font-semibold text-[#263858]">
-            Build your dream team
-          </p>
-
-          <p className="mt-2 text-xs leading-5 text-slate-500">
-            Discover talent and connect with the right candidates.
-          </p>
-
-          <button
-            onClick={handleLogout}
-            className="mt-5 flex w-full items-center gap-3 rounded-xl border border-white bg-white/80 px-4 py-3 text-sm font-semibold text-slate-500 shadow-sm transition hover:border-red-100 hover:bg-red-50 hover:text-red-600"
-          >
-            <span className="text-lg">↗</span>
-            Logout
-          </button>
-
-        </div>
-      </aside>
+    <button
+      onClick={handleLogout}
+      className="mt-5 w-full rounded-xl border border-white bg-white/80 px-3 py-2.5 text-left text-xs font-semibold text-slate-500 transition hover:bg-red-50 hover:text-red-600"
+    >
+      ↗ Sign out
+    </button>
+  </div>
+</aside>
 
       {/* Main Content */}
       <main className="relative z-10 p-5 md:ml-64 md:p-9 lg:p-12">

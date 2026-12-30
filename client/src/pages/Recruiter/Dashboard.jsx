@@ -1,7 +1,6 @@
-
-
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { BriefcaseBusiness } from "lucide-react";
 
 function RecruiterDashboard() {
   const [user, setUser] = useState(null);
@@ -11,7 +10,6 @@ function RecruiterDashboard() {
 
   const navigate = useNavigate();
 
-  // Navigation items
   const navItems = [
     { name: "Dashboard", icon: "⌂", path: "/recruiter/dashboard" },
     { name: "My Jobs", icon: "▤", path: "/recruiter/my-jobs" },
@@ -20,14 +18,12 @@ function RecruiterDashboard() {
     { name: "Profile", icon: "◉", path: "/recruiter/my" },
   ];
 
-  // Logout
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     navigate("/login");
   };
 
-  // Fetch dashboard data
   useEffect(() => {
     const fetchDashboard = async () => {
       try {
@@ -38,14 +34,11 @@ function RecruiterDashboard() {
           setUser(JSON.parse(storedUser));
         }
 
-        const response = await fetch(
-          "http://localhost:5000/api/jobs/my",
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
+        const response = await fetch("http://localhost:5000/api/jobs/my", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
 
         const data = await response.json();
 
@@ -85,42 +78,41 @@ function RecruiterDashboard() {
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#F6F8FF] text-[#17233D]">
-
-      {/* Background accents */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
         <div className="absolute -left-40 -top-40 h-96 w-96 rounded-full bg-blue-200/40 blur-[120px]" />
         <div className="absolute right-0 top-1/3 h-96 w-96 rounded-full bg-purple-200/30 blur-[120px]" />
         <div className="absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-cyan-100/40 blur-[120px]" />
       </div>
 
-      {/* Recruiter Sidebar */}
-      <aside className="fixed left-0 top-0 z-30 hidden h-screen w-64 flex-col border-r border-[#E9EDF7] bg-white/95 p-6 shadow-[4px_0_25px_rgba(31,54,100,0.03)] backdrop-blur-xl md:flex">
+      <aside className="fixed left-0 top-0 z-30 hidden h-screen w-64 flex-col border-r border-slate-200/70 bg-white/90 px-5 py-7 shadow-[4px_0_25px_rgba(30,41,59,0.03)] backdrop-blur-xl md:flex">
+        <div className="mb-12 px-2">
+          <div className="flex items-center gap-2">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-500 text-white shadow-lg shadow-indigo-200">
+              <BriefcaseBusiness size={21} />
+            </div>
 
-        {/* Branding */}
-        <div className="mb-10">
-          <h1 className="text-2xl font-black tracking-tight text-[#17233D]">
-            Place<span className="text-blue-600">Sync</span>
-            <span className="ml-2 rounded bg-blue-50 px-2 py-1 align-top text-[9px] text-blue-600">
-              AI
-            </span>
-          </h1>
+            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
+              Place
+              <span className="bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-600 bg-clip-text text-transparent">
+                Sync
+              </span>
+            </h1>
+          </div>
 
           <div className="mt-3 flex items-center gap-2">
-            <span className="rounded-md border border-purple-100 bg-purple-50 px-2.5 py-1 text-[9px] font-black tracking-widest text-purple-700">
+            <span className="rounded-md border border-purple-100 bg-purple-50 px-2.5 py-1 text-[9px] font-black tracking-[0.15em] text-purple-700">
               RECRUITER
             </span>
-
-            <span className="text-xs text-slate-400">
-              Workspace
+            <span className="text-[10px] font-medium text-slate-400">
+              Hiring workspace
             </span>
           </div>
         </div>
 
         <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
-          Hiring workspace
+          Recruiter workspace
         </p>
 
-        {/* Navigation */}
         <nav className="space-y-2">
           {navItems.map((item) => {
             const isActive = item.path === "/recruiter/dashboard";
@@ -136,9 +128,7 @@ function RecruiterDashboard() {
                 }`}
               >
                 <span className="text-xl">{item.icon}</span>
-
                 {item.name}
-
                 {isActive && (
                   <span className="ml-auto h-2 w-2 rounded-full bg-purple-500" />
                 )}
@@ -147,11 +137,9 @@ function RecruiterDashboard() {
           })}
         </nav>
 
-        {/* Bottom Section */}
         <div className="mt-auto rounded-2xl border border-purple-100 bg-gradient-to-br from-blue-50 to-purple-50 p-4">
-
           <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-white text-purple-600 shadow-sm">
-            ✨
+            ✦
           </div>
 
           <p className="text-sm font-semibold text-[#263858]">
@@ -159,28 +147,31 @@ function RecruiterDashboard() {
           </p>
 
           <p className="mt-2 text-xs leading-5 text-slate-500">
-            Discover talent and connect with the right candidates.
+            Discover talent, manage opportunities and connect with future
+            professionals.
           </p>
+
+          <div className="mt-4 border-t border-purple-100 pt-3">
+            <p className="text-[9px] font-bold uppercase tracking-[0.15em] text-slate-400">
+              Your Institution
+            </p>
+            <p className="mt-1 text-sm font-semibold text-slate-700">
+              {user?.college || "Your Institution"}
+            </p>
+          </div>
 
           <button
             onClick={handleLogout}
-            className="mt-5 flex w-full items-center gap-3 rounded-xl border border-white bg-white/80 px-4 py-3 text-sm font-semibold text-slate-500 shadow-sm transition hover:border-red-100 hover:bg-red-50 hover:text-red-600"
+            className="mt-5 w-full rounded-xl border border-white bg-white/80 px-3 py-2.5 text-left text-xs font-semibold text-slate-500 transition hover:bg-red-50 hover:text-red-600"
           >
-            <span className="text-lg">↗</span>
-            Logout
+            ↗ Sign out
           </button>
-
         </div>
       </aside>
 
-      {/* Main Content */}
       <main className="relative z-10 p-5 md:ml-64 md:p-9 lg:p-12">
-
         <div className="mx-auto max-w-7xl">
-
-          {/* Header */}
           <header className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <p className="text-xs font-medium text-slate-400">
@@ -210,24 +201,19 @@ function RecruiterDashboard() {
             >
               {user?.name?.charAt(0).toUpperCase() || "?"}
             </button>
-
           </header>
 
-          {/* Error */}
           {error && (
             <div className="mb-6 rounded-2xl border border-red-100 bg-red-50 p-5 text-sm font-medium text-red-600">
               {error}
             </div>
           )}
 
-          {/* Welcome Banner */}
           <section className="relative mb-8 overflow-hidden rounded-3xl border border-purple-100 bg-gradient-to-br from-[#EFF5FF] via-[#F5F3FF] to-[#F8F4FF] p-7 shadow-[0_15px_45px_rgba(74,105,170,0.07)] md:p-9">
-
             <div className="absolute -right-10 -top-20 h-64 w-64 rounded-full border border-blue-200/60" />
             <div className="absolute -right-2 -top-12 h-48 w-48 rounded-full border border-purple-200/60" />
 
             <div className="relative z-10 max-w-2xl">
-
               <span className="inline-flex items-center gap-2 rounded-full border border-purple-200 bg-white/80 px-3 py-1.5 text-xs font-semibold tracking-wide text-purple-700 shadow-sm">
                 ✦ RECRUITER WORKSPACE
               </span>
@@ -251,20 +237,15 @@ function RecruiterDashboard() {
               >
                 + Post a New Job
               </button>
-
             </div>
           </section>
 
-          {/* Stats */}
           <section className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-
-            {/* Active Jobs */}
             <div className="group rounded-2xl border border-blue-100 bg-white p-6 shadow-[0_8px_30px_rgba(31,54,100,0.04)] transition hover:-translate-y-1 hover:shadow-lg">
               <div className="flex items-center justify-between">
                 <p className="text-sm font-medium text-slate-500">
                   Active Jobs
                 </p>
-
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-xl text-blue-600">
                   ▤
                 </span>
@@ -279,13 +260,11 @@ function RecruiterDashboard() {
               </p>
             </div>
 
-            {/* Total Jobs */}
             <div className="group rounded-2xl border border-purple-100 bg-white p-6 shadow-[0_8px_30px_rgba(31,54,100,0.04)] transition hover:-translate-y-1 hover:shadow-lg">
               <div className="flex items-center justify-between">
                 <p className="text-sm font-medium text-slate-500">
                   Total Jobs
                 </p>
-
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-50 text-xl text-purple-600">
                   ◈
                 </span>
@@ -300,70 +279,54 @@ function RecruiterDashboard() {
               </p>
             </div>
 
-            {/* Total Applicants */}
             <div className="group rounded-2xl border border-emerald-100 bg-white p-6 shadow-[0_8px_30px_rgba(31,54,100,0.04)] transition hover:-translate-y-1 hover:shadow-lg">
               <div className="flex items-center justify-between">
                 <p className="text-sm font-medium text-slate-500">
                   Total Applicants
                 </p>
-
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-xl text-emerald-600">
                   👥
                 </span>
               </div>
 
-              <h3 className="mt-5 text-4xl font-black text-[#17233D]">
-                —
-              </h3>
+              <h3 className="mt-5 text-4xl font-black text-[#17233D]">—</h3>
 
               <p className="mt-2 text-xs text-slate-400">
                 Applicant data not loaded
               </p>
             </div>
 
-            {/* Interviews */}
             <div className="group rounded-2xl border border-amber-100 bg-white p-6 shadow-[0_8px_30px_rgba(31,54,100,0.04)] transition hover:-translate-y-1 hover:shadow-lg">
               <div className="flex items-center justify-between">
                 <p className="text-sm font-medium text-slate-500">
                   Interviews
                 </p>
-
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-xl text-amber-600">
                   ◷
                 </span>
               </div>
 
-              <h3 className="mt-5 text-4xl font-black text-[#17233D]">
-                —
-              </h3>
+              <h3 className="mt-5 text-4xl font-black text-[#17233D]">—</h3>
 
               <p className="mt-2 text-xs text-slate-400">
                 Interview data not loaded
               </p>
             </div>
-
           </section>
 
-          {/* Recruitment Activity */}
           <section className="mt-8">
-
             <div className="rounded-3xl border border-[#E8EDF7] bg-white p-6 shadow-[0_10px_40px_rgba(31,54,100,0.05)] md:p-8">
-
               <div>
                 <h3 className="text-xl font-bold text-[#17233D]">
                   Recruitment Activity
                 </h3>
-
                 <p className="mt-1 text-sm text-slate-500">
                   Manage applicants, interviews and hiring.
                 </p>
               </div>
 
               <div className="mt-6 grid gap-5 md:grid-cols-3">
-
-                {/* Applicants */}
                 <div className="rounded-2xl border border-blue-100 bg-[#FAFBFF] p-5 transition hover:border-blue-200 hover:shadow-sm">
-
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-xl text-blue-600">
                     👥
                   </div>
@@ -378,7 +341,6 @@ function RecruiterDashboard() {
 
                   {jobs.length > 0 ? (
                     <div className="mt-5 space-y-3">
-
                       {jobs.slice(0, 2).map((job) => (
                         <button
                           key={job._id}
@@ -400,19 +362,15 @@ function RecruiterDashboard() {
                           </p>
                         </button>
                       ))}
-
                     </div>
                   ) : (
                     <p className="mt-5 text-sm text-slate-400">
                       No jobs posted yet.
                     </p>
                   )}
-
                 </div>
 
-                {/* Interviews */}
                 <div className="rounded-2xl border border-purple-100 bg-[#FAFBFF] p-5 transition hover:border-purple-200 hover:shadow-sm">
-
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-purple-50 text-xl text-purple-600">
                     📅
                   </div>
@@ -431,12 +389,9 @@ function RecruiterDashboard() {
                   >
                     View interviews →
                   </button>
-
                 </div>
 
-                {/* Hiring */}
                 <div className="rounded-2xl border border-emerald-100 bg-[#FAFBFF] p-5 transition hover:border-emerald-200 hover:shadow-sm">
-
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-xl text-emerald-600">
                     ✓
                   </div>
@@ -455,22 +410,17 @@ function RecruiterDashboard() {
                   >
                     Manage your jobs →
                   </button>
-
                 </div>
-
               </div>
             </div>
           </section>
 
-          {/* Recent Jobs */}
           <section className="mt-8 rounded-3xl border border-[#E8EDF7] bg-white p-6 shadow-[0_10px_40px_rgba(31,54,100,0.05)] md:p-8">
-
             <div className="flex items-center justify-between gap-3">
               <div>
                 <h3 className="text-xl font-bold text-[#17233D]">
                   Recent Job Postings
                 </h3>
-
                 <p className="mt-1 text-sm text-slate-500">
                   A quick look at your latest opportunities.
                 </p>
@@ -485,21 +435,20 @@ function RecruiterDashboard() {
             </div>
 
             <div className="mt-6 space-y-3">
-
               {jobs.length > 0 ? (
                 jobs.slice(0, 4).map((job) => (
                   <div
                     key={job._id}
                     className="flex flex-col gap-3 rounded-2xl border border-slate-100 bg-[#FAFBFF] p-4 transition hover:border-blue-200 sm:flex-row sm:items-center sm:justify-between"
                   >
-
                     <div>
                       <h4 className="font-bold text-[#263858]">
                         {job.title}
                       </h4>
 
                       <p className="mt-1 text-sm text-slate-500">
-                        {job.company} · {job.location || "Location not specified"}
+                        {job.company} ·{" "}
+                        {job.location || "Location not specified"}
                       </p>
                     </div>
 
@@ -523,7 +472,6 @@ function RecruiterDashboard() {
                         Applicants →
                       </button>
                     </div>
-
                   </div>
                 ))
               ) : (
@@ -546,16 +494,13 @@ function RecruiterDashboard() {
                   </button>
                 </div>
               )}
-
             </div>
           </section>
 
-          {/* Footer */}
           <footer className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-6 text-xs text-slate-400 sm:flex-row">
             <p>© PlaceSync · Recruiter Workspace</p>
             <p>Connecting talent with opportunity ✦</p>
           </footer>
-
         </div>
       </main>
     </div>
@@ -563,4 +508,3 @@ function RecruiterDashboard() {
 }
 
 export default RecruiterDashboard;
-
