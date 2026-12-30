@@ -25,14 +25,18 @@ Application Tracking: Manage and track student job applications.
 
 Centralized Placement Workflow: Facilitates coordination between students and placement stakeholders.
 
-<img width="1901" height="932" alt="image" src="https://github.com/user-attachments/assets/fe1e0468-845c-4389-b59c-7920e0bdeb72" />
+<img width="1812" height="995" alt="image" src="https://github.com/user-attachments/assets/0e89b112-db53-4e78-89a4-696977749edf" />
 
 
 
-<img width="1900" height="935" alt="image" src="https://github.com/user-attachments/assets/890a3bae-7a3b-4fd9-a186-fbc07e4767ff" />
+
+<img width="1641" height="987" alt="image" src="https://github.com/user-attachments/assets/e17f5dfc-54f8-47f4-b78a-7832b48a6457" />
 
 
-<img width="1907" height="934" alt="image" src="https://github.com/user-attachments/assets/304bac7d-7516-492b-abfc-f79dd014acc0" />
+
+<img width="1883" height="991" alt="image" src="https://github.com/user-attachments/assets/152706da-8bf7-4739-bc90-d11b6d041384" />
+
+<img width="1866" height="985" alt="image" src="https://github.com/user-attachments/assets/af3bfc4b-8aab-4fe6-90e3-0a04105f3b64" />
 
 
 
