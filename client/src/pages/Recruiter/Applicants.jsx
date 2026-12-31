@@ -26,7 +26,7 @@ import {
   X,
   LogOut,
 } from "lucide-react";
-
+import API_URL from "../../config/api";
 const navItems = [
   { name: "Dashboard", icon: "⌂", path: "/recruiter/dashboard" },
   { name: "My Jobs", icon: "▤", path: "/recruiter/my-jobs" },
@@ -62,7 +62,7 @@ function Applicants() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          `http://localhost:5000/api/applications/job/${jobId}`,
+          `${API_URL}/api/applications/job/${jobId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

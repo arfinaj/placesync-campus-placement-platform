@@ -8,7 +8,7 @@ import {
   LogOut,
   Sparkles,
 } from "lucide-react";
-
+import API_URL from "../../config/api";
 function RecruiterDashboard() {
   const [user, setUser] = useState(null);
   const [jobs, setJobs] = useState([]);
@@ -43,7 +43,7 @@ function RecruiterDashboard() {
           setUser(JSON.parse(storedUser));
         }
 
-        const response = await fetch("http://localhost:5000/api/jobs/my", {
+        const response = await fetch(`${API_URL}/api/jobs/my`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },

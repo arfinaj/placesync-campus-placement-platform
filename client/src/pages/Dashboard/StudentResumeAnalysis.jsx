@@ -22,7 +22,7 @@ import {
   TrendingUp,
   AlertCircle,
 } from "lucide-react";
-
+import API_URL from "../../config/api";
 function StudentResumeAnalysis() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -47,7 +47,7 @@ function StudentResumeAnalysis() {
           return;
         }
 
-        const response = await fetch("http://localhost:5000/api/jobs", {
+      const response = await fetch(`${API_URL}/api/jobs`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -148,8 +148,8 @@ function StudentResumeAnalysis() {
       formData.append("resume", resumeFile);
       formData.append("job_description", jobDescription);
 
-      const response = await fetch(
-        "http://localhost:5000/api/resumes/analyze",
+   const response = await fetch(
+  `${API_URL}/api/resumes/analyze`,
         {
           method: "POST",
           headers: {

@@ -10,7 +10,7 @@ import {
   CheckCircle2,
   AlertCircle,
 } from "lucide-react";
-
+import API_URL from "../../config/api";
 const navItems = [
   { name: "Dashboard", icon: "⌂", path: "/recruiter/dashboard" },
   { name: "My Jobs", icon: "▤", path: "/recruiter/my-jobs" },
@@ -63,7 +63,7 @@ function EditJob() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          `http://localhost:5000/api/jobs/${jobId}`,
+          `${API_URL}/api/jobs/${jobId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -124,7 +124,7 @@ function EditJob() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/jobs/${jobId}`,
+        `${API_URL}/api/jobs/${jobId}`,
         {
           method: "PUT",
           headers: {

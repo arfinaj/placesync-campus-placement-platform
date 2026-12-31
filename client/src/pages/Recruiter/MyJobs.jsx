@@ -16,7 +16,7 @@ import {
   FileText,
   ArrowRight,
 } from "lucide-react";
-
+import API_URL from "../../config/api";
 function MyJobs() {
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -40,7 +40,7 @@ function MyJobs() {
       try {
         const token = localStorage.getItem("token");
 
-        const response = await fetch("http://localhost:5000/api/jobs/my", {
+       const response = await fetch(`${API_URL}/api/jobs/my`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },

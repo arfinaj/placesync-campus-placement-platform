@@ -12,7 +12,7 @@ import {
   GraduationCap,
   Pencil,
 } from "lucide-react";
-
+import API_URL from "../../config/api";
 function RecruiterProfile() {
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -29,7 +29,7 @@ function RecruiterProfile() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:5000/api/auth/me",
+         `${API_URL}/api/auth/me`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

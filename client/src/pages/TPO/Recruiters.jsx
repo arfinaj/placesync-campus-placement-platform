@@ -16,7 +16,7 @@ import {
   AlertCircle,
   X,
 } from "lucide-react";
-
+import API_URL from "../../config/api";
 function Recruiters() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -55,7 +55,7 @@ function Recruiters() {
       }
 
       const response = await fetch(
-        "http://localhost:5000/api/tpo/recruiters",
+       `${API_URL}/api/tpo/recruiters`,
         {
           method: "GET",
           headers: {

@@ -16,7 +16,7 @@ import {
   Clock3,
   Link2,
 } from "lucide-react";
-
+import API_URL from "../../config/api";
 function ScheduleInterview() {
   const { jobId, studentId } = useParams();
   const navigate = useNavigate();
@@ -54,7 +54,7 @@ function ScheduleInterview() {
         const token = localStorage.getItem("token");
 
         const jobResponse = await fetch(
-          `http://localhost:5000/api/jobs/${jobId}`,
+          `${API_URL}/api/jobs/${jobId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -71,7 +71,7 @@ function ScheduleInterview() {
         setJob(jobData.job);
 
         const applicantsResponse = await fetch(
-          `http://localhost:5000/api/applications/job/${jobId}`,
+        `${API_URL}/api/applications/job/${jobId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -136,7 +136,7 @@ function ScheduleInterview() {
     try {
       const token = localStorage.getItem("token");
 
-      const response = await fetch("http://localhost:5000/api/interviews", {
+      const response = await fetch(`${API_URL}/api/interviews`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

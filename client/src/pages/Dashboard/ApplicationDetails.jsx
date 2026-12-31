@@ -19,6 +19,7 @@ import {
   GraduationCap,
   ExternalLink,
 } from "lucide-react";
+import API_URL from "../../config/api";
 
 function ApplicationDetails() {
   const [application, setApplication] = useState(null);
@@ -64,7 +65,7 @@ function ApplicationDetails() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          `http://localhost:5000/api/applications/${applicationId}`,
+          `${API_URL}/api/applications/${applicationId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

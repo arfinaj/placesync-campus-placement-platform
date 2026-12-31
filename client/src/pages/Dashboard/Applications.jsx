@@ -9,7 +9,7 @@ import {
   Sparkles,
   Search,
 } from "lucide-react";
-
+import API_URL from "../../config/api";
 function MyApplications() {
   const [applications, setApplications] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -38,7 +38,7 @@ function MyApplications() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:5000/api/applications/my-applications",
+      `${API_URL}/api/applications/my-applications`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

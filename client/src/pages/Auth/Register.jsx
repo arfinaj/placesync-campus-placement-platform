@@ -16,6 +16,7 @@ import {
   Puzzle
 } from "lucide-react";
 import Navbar from "../../layouts/Navbar";
+import API_URL from "../../config/api";
 
 function Register() {
   const navigate = useNavigate();
@@ -82,7 +83,7 @@ function Register() {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/register",
+  `${API_URL}/api/auth/register`,
         {
           method: "POST",
           headers: {

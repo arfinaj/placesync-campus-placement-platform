@@ -16,7 +16,7 @@ import {
   RefreshCw,
   LoaderCircle,
 } from "lucide-react";
-
+import API_URL from "../../config/api";
 function Dashboard() {
   const navigate = useNavigate();
 
@@ -48,7 +48,7 @@ function Dashboard() {
       }
 
       const response = await fetch(
-        "http://localhost:5000/api/tpo/dashboard",
+        `${API_URL}/api/tpo/dashboard`,
         {
           method: "GET",
           headers: {

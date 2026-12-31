@@ -18,7 +18,7 @@ import {
   CheckCircle2,
   Pencil,
 } from "lucide-react";
-
+import API_URL from "../../config/api";
 function EditRecruiterProfile() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -46,7 +46,7 @@ function EditRecruiterProfile() {
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/auth/me", {
+       const response = await fetch(`${API_URL}/api/auth/me`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -103,7 +103,7 @@ function EditRecruiterProfile() {
     setSuccess("");
 
     try {
-      const response = await fetch("http://localhost:5000/api/auth/me", {
+      const response = await fetch(`${API_URL}/api/auth/me`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

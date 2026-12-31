@@ -7,7 +7,7 @@ import {
   X,
   LogOut,
 } from "lucide-react";
-
+import API_URL from "../../config/api";
 function StudentDashboard() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -43,7 +43,7 @@ function StudentDashboard() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:5000/api/applications/my-applications",
+          `${API_URL}/api/applications/my-applications`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -76,7 +76,7 @@ function StudentDashboard() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:5000/api/jobs",
+          `${API_URL}/api/jobs`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -107,7 +107,7 @@ function StudentDashboard() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:5000/api/users/me",
+          `${API_URL}/api/users/me`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

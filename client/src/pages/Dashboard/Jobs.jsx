@@ -9,7 +9,7 @@ import {
   Search,
   Sparkles,
 } from "lucide-react";
-
+import API_URL from "../../config/api";
 function Jobs() {
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -38,7 +38,7 @@ function Jobs() {
     const fetchJobs = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/jobs",
+          `${API_URL}/api/jobs`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

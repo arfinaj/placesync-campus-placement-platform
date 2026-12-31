@@ -23,7 +23,7 @@ import {
   GraduationCap,
   CalendarDays,
 } from "lucide-react";
-
+import API_URL from "../../config/api";
 function Interviews() {
   const [jobs, setJobs] = useState([]);
   const [selectedJob, setSelectedJob] = useState("");
@@ -53,7 +53,7 @@ function Interviews() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:5000/api/jobs/my",
+         `${API_URL}/api/jobs/my`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -99,7 +99,7 @@ function Interviews() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          `http://localhost:5000/api/applications/job/${selectedJob}`,
+          `${API_URL}/api/applications/job/${selectedJob}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

@@ -15,7 +15,7 @@ import {
   Code2,
   ArrowUpRight,
 } from "lucide-react";
-
+import API_URL from "../../config/api";
 function MyProfile() {
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -36,7 +36,7 @@ function MyProfile() {
 
       try {
         const response = await fetch(
-          "http://localhost:5000/api/auth/me",
+          `${API_URL}/api/auth/me`,
           {
             method: "GET",
             headers: {

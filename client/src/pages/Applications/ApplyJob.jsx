@@ -24,6 +24,7 @@ import {
   Menu,
   X,
 } from "lucide-react";
+import API_URL from "../../config/api";
 
 // Reusable form field - declared outside ApplyJob to prevent remounting
 const inputClass =
@@ -107,7 +108,7 @@ function ApplyJob() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          `http://localhost:5000/api/jobs/${jobId}`,
+          `${API_URL}/api/applications`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -165,7 +166,7 @@ function ApplyJob() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        "http://localhost:5000/api/applications",
+       `${API_URL}/api/jobs/${jobId}`,
         {
           method: "POST",
           headers: {
