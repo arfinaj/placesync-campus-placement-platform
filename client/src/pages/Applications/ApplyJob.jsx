@@ -102,68 +102,69 @@ function ApplyJob() {
   ];
 
   // Fetch job details
- useEffect(() => {
+ 
+useEffect(() => {
+  const controller = new AbortController();
+
   const fetchJob = async () => {
+    setLoading(true);
+    setError("");
+    setJob(null);
+
     try {
-      const token = localStorage.getItem("token");
-
-      console.log("Fetching job ID:", jobId);
-      console.log("API URL:", API_URL);
-
       if (!jobId) {
-        setError("Job ID is missing. Please go back and select a job.");
-        return;
+        throw new Error("Job ID is missing.");
       }
 
+      const baseURL = (API_URL || "").replace(/\/+$/, "");
+
+      if (!baseURL) {
+        throw new Error("API URL is not configured.");
+      }
+
+      console.log("Fetching job:", `${baseURL}/api/jobs/${jobId}`);
+
       const response = await fetch(
-        `${API_URL}/api/jobs/${jobId}`,
+        `${baseURL}/api/jobs/${jobId}`,
         {
           method: "GET",
           headers: {
-            Authorization: `Bearer ${token}`,
+            Accept: "application/json",
           },
+          signal: controller.signal,
         }
       );
 
-      console.log("Job response status:", response.status);
-
-      const contentType = response.headers.get("content-type") || "";
-
-      if (!contentType.includes("application/json")) {
-        const text = await response.text();
-
-        console.error("Unexpected server response:", text);
-
-        setError(`Server error while loading job (${response.status}).`);
-        return;
-      }
-
       const data = await response.json();
 
-      console.log("Job response data:", data);
+      console.log("Job API response:", response.status, data);
 
       if (!response.ok) {
-        setError(data.message || "Failed to load job details.");
-        return;
+        throw new Error(data.message || `Server error: ${response.status}`);
       }
 
-      if (!data.job) {
-        setError("Job details were not found in the server response.");
-        return;
+      if (!data.success || !data.job) {
+        throw new Error("Job details were not returned by the server.");
       }
 
       setJob(data.job);
+    } catch (err) {
+      if (err.name === "AbortError") return;
 
-    } catch (error) {
-      console.error("Fetch job error:", error);
-      setError("Unable to connect to the server. Please try again.");
+      console.error("Fetch job error:", err);
+      setError(err.message || "Unable to load job details.");
     } finally {
-      setLoading(false);
+      if (!controller.signal.aborted) {
+        setLoading(false);
+      }
     }
   };
 
   fetchJob();
+
+  return () => controller.abort();
 }, [jobId]);
+
 
   const handleLogout = () => {
     localStorage.removeItem("token");
