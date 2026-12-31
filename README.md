@@ -42,52 +42,68 @@ Creates a more organized hiring process, improves candidate visibility, and supp
 
 
 
-<h4>Clone the repository:</h4>
+### Clone the repository:
 
 ```bash
-git clone https://github.com/arfinaj/placesync.git
+git clone https://github.com/arfinaj/placesync-campus-placement-platform.git
 ```
 
-Navigate into the project:
+### Navigate into the project:
 
 ```bash
-cd placesync
+cd placesync-campus-placement-platform
 ```
 
-Install dependencies:
+### Install dependencies:
 
 ```bash
 npm install
 ```
 
-Run the development server:
+### Run the development server:
 
 ```bash
 npm run dev
 ```
 
-Build for production:
+### Build for production:
 
 ```bash
 npm run build
 ```
 
+---
 
+### Tech Stack
 
-<h3>Tech Stack</h3>
+- **Frontend:** React.js, Tailwind CSS
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB
+- **AI Resume Analysis:** Python, Google Gemini API
+- **ML Concepts:** TF-IDF, Logistic Regression, scikit-learn
+- **ML API:** FastAPI
 
-Frontend: React.js, Tailwind CSS
+### Resume Analysis Service
 
-Backend: Node.js, Express.js
+The resume analysis service runs separately from the main application.
 
-Database: MongoDB
+Navigate to the `resume-ai` directory, activate the Python virtual environment, install the required dependencies, and start the FastAPI server:
 
-Machine Learning: Python, scikit-learn, TF-IDF, Logistic Regression
+```bash
+cd resume-ai
+pip install -r requirements.txt
+```
 
-ML API: FastAPI
+```bash
+.\venv\Scripts\activate
+```
 
-For the ML resume analysis service, install the Python dependencies and start the FastAPI server separately, following the project setup instructions.
+```bash
+uvicorn main:app --reload --port 8000
+```
 
----------------------------------------------------------------------------------------
+Configure the required environment variables in the respective `.env` files before running the application.
 
-<em>Beyond the usual coursework, this was my engineering major project.</em>
+---
+
+*Beyond the usual coursework, PlaceSync was developed as my engineering major project, bringing together full-stack development and AI-driven resume analysis.*
