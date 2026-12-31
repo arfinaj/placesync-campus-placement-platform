@@ -2,6 +2,7 @@ import Job from "../models/Job.js";
 export const getJobById = async (req, res) => {
   try {
     const { jobId } = req.params;
+    console.log("Job ID from URL:", jobId);
 
     const job = await Job.findById(jobId)
       .populate("recruiter", "name email");
