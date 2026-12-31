@@ -1,3 +1,4 @@
+
 import {
   ArrowRight,
   Briefcase,
@@ -138,6 +139,7 @@ function Hero() {
 
   return (
     <div className="overflow-hidden bg-[#F8F9FF] text-slate-800">
+      {/* HERO SECTION */}
       <section className="relative flex min-h-screen items-center">
         <motion.div
           initial={{ opacity: 0, scale: 0.7 }}
@@ -167,7 +169,8 @@ function Hero() {
           className="pointer-events-none absolute bottom-24 left-[8%] hidden h-12 w-12 rounded-full border border-purple-200/70 bg-purple-100/30 lg:block"
         />
 
-        <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-16 px-6 py-24 lg:grid-cols-2 lg:px-10">
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-20 sm:gap-16 sm:px-6 sm:py-24 lg:grid-cols-2 lg:px-10">
+
           <motion.div
             initial="hidden"
             animate="visible"
@@ -176,19 +179,21 @@ function Hero() {
             <motion.div
               variants={reveal}
               transition={{ duration: 0.7 }}
-              className="mb-7 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2 shadow-sm"
+              className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-3 py-2 shadow-sm sm:mb-7 sm:px-4"
             >
-              <Sparkles size={16} className="text-blue-600" />
-              <span className="text-sm font-semibold text-slate-600">
+              <Sparkles size={15} className="shrink-0 text-blue-600" />
+
+              <span className="text-xs font-semibold text-slate-600 sm:text-sm">
                 The Future of Campus Recruitment Is Digital
               </span>
-              <span className="h-2 w-2 animate-pulse rounded-full bg-green-500" />
+
+              <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-green-500" />
             </motion.div>
 
             <motion.p
               variants={reveal}
               transition={{ duration: 0.7 }}
-              className="mb-5 text-sm font-bold uppercase tracking-[0.25em] text-blue-600"
+              className="mb-4 text-xs font-bold uppercase tracking-[0.22em] text-blue-600 sm:mb-5 sm:text-sm sm:tracking-[0.25em]"
             >
               Welcome to PlaceSync
             </motion.p>
@@ -196,7 +201,7 @@ function Hero() {
             <motion.h1
               variants={reveal}
               transition={{ duration: 0.8 }}
-              className="text-5xl font-extrabold leading-[1.15] tracking-tight sm:text-6xl xl:text-7xl"
+              className="text-4xl font-extrabold leading-[1.15] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl"
             >
               Your Campus.
               <span className="mt-2 block bg-gradient-to-r from-blue-600 via-purple-600 to-cyan-500 bg-clip-text text-transparent">
@@ -207,7 +212,7 @@ function Hero() {
             <motion.p
               variants={reveal}
               transition={{ duration: 0.8 }}
-              className="mt-8 max-w-xl text-lg leading-8 text-slate-500"
+              className="mt-6 max-w-xl text-base leading-7 text-slate-500 sm:mt-8 sm:text-lg sm:leading-8"
             >
               A smarter digital ecosystem for campus placements. Bring
               students, recruiters and placement officers together to
@@ -218,15 +223,16 @@ function Hero() {
             <motion.div
               variants={reveal}
               transition={{ duration: 0.8 }}
-              className="mt-10 flex flex-wrap items-center gap-4"
+              className="mt-8 flex flex-wrap items-center gap-3 sm:mt-10 sm:gap-4"
             >
               <Link
                 to="/register"
-                className="group inline-flex items-center gap-3 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-8 py-4 font-semibold text-white shadow-lg shadow-blue-200 transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-200 transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:gap-3 sm:px-8 sm:py-4 sm:text-base"
               >
                 Get Started
+
                 <ArrowRight
-                  size={19}
+                  size={18}
                   className="transition-transform group-hover:translate-x-1"
                 />
               </Link>
@@ -237,7 +243,7 @@ function Hero() {
                     behavior: "smooth",
                   })
                 }
-                className="rounded-xl border border-slate-200 bg-white px-8 py-4 font-semibold text-slate-700 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:text-blue-600"
+                className="rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:text-blue-600 sm:px-8 sm:py-4 sm:text-base"
               >
                 Explore Features
               </button>
@@ -246,25 +252,26 @@ function Hero() {
             <motion.div
               variants={reveal}
               transition={{ duration: 0.8 }}
-              className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-500"
+              className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs text-slate-500 sm:mt-8 sm:gap-x-6 sm:text-sm"
             >
               <span className="flex items-center gap-2">
-                <CheckCircle2 size={17} className="text-green-500" />
+                <CheckCircle2 size={16} className="shrink-0 text-green-500" />
                 AI-powered insights
               </span>
 
               <span className="flex items-center gap-2">
-                <CheckCircle2 size={17} className="text-green-500" />
+                <CheckCircle2 size={16} className="shrink-0 text-green-500" />
                 Virtual recruitment
               </span>
 
               <span className="flex items-center gap-2">
-                <CheckCircle2 size={17} className="text-green-500" />
+                <CheckCircle2 size={16} className="shrink-0 text-green-500" />
                 One connected platform
               </span>
             </motion.div>
           </motion.div>
 
+          {/* PLACEMENT DASHBOARD PREVIEW */}
           <motion.div
             initial={{ opacity: 0, x: 65, scale: 0.92 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
@@ -277,18 +284,20 @@ function Hero() {
           >
             <div className="absolute -inset-5 rounded-[35px] bg-gradient-to-r from-blue-200/60 via-purple-200/60 to-cyan-200/60 blur-2xl" />
 
-            <div className="relative rounded-3xl border border-white bg-white/95 p-6 shadow-[0_25px_80px_rgba(79,70,229,0.14)] backdrop-blur-xl sm:p-8">
-              <div className="mb-8 flex items-center justify-between">
+            <div className="relative rounded-3xl border border-white bg-white/95 p-5 shadow-[0_25px_80px_rgba(79,70,229,0.14)] backdrop-blur-xl sm:p-8">
+
+              <div className="mb-6 flex items-center justify-between sm:mb-8">
                 <div>
-                  <p className="text-sm font-medium text-slate-400">
+                  <p className="text-xs font-medium text-slate-400 sm:text-sm">
                     Your placement workspace
                   </p>
-                  <h2 className="mt-1 text-2xl font-extrabold text-slate-800">
+
+                  <h2 className="mt-1 text-xl font-extrabold text-slate-800 sm:text-2xl">
                     PlaceSync
                   </h2>
                 </div>
 
-                <div className="flex items-center gap-2 rounded-full bg-green-50 px-3 py-2 text-xs font-bold text-green-600">
+                <div className="flex items-center gap-2 rounded-full bg-green-50 px-3 py-2 text-[10px] font-bold text-green-600 sm:text-xs">
                   <span className="h-2 w-2 animate-pulse rounded-full bg-green-500" />
                   Connected
                 </div>
@@ -298,7 +307,7 @@ function Hero() {
                 initial="hidden"
                 animate="visible"
                 variants={staggerContainer}
-                className="grid grid-cols-3 gap-3"
+                className="grid grid-cols-3 gap-2 sm:gap-3"
               >
                 {[
                   {
@@ -328,13 +337,15 @@ function Hero() {
                       variants={reveal}
                       transition={{ duration: 0.55 }}
                       whileHover={{ y: -5, scale: 1.03 }}
-                      className={`rounded-2xl ${item.color} p-4`}
+                      className={`rounded-2xl ${item.color} p-3 sm:p-4`}
                     >
-                      <div className={`mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white ${item.iconColor}`}>
-                        <Icon size={20} />
+                      <div
+                        className={`mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-white sm:h-10 sm:w-10 ${item.iconColor}`}
+                      >
+                        <Icon size={19} />
                       </div>
 
-                      <p className="text-xs font-bold leading-5 text-slate-600">
+                      <p className="text-[11px] font-bold leading-4 text-slate-600 sm:text-xs sm:leading-5">
                         {item.label}
                       </p>
                     </motion.div>
@@ -342,18 +353,20 @@ function Hero() {
                 })}
               </motion.div>
 
-              <div className="mt-7 rounded-2xl border border-slate-100 bg-slate-50 p-5">
+              <div className="mt-6 rounded-2xl border border-slate-100 bg-slate-50 p-4 sm:mt-7 sm:p-5">
+
                 <div className="mb-5 flex items-center justify-between">
                   <div>
-                    <h3 className="font-bold text-slate-800">
+                    <h3 className="text-sm font-bold text-slate-800 sm:text-base">
                       Recruitment Workflow
                     </h3>
-                    <p className="mt-1 text-xs text-slate-400">
+
+                    <p className="mt-1 text-[10px] text-slate-400 sm:text-xs">
                       From application to final selection
                     </p>
                   </div>
 
-                  <Workflow className="text-blue-600" size={23} />
+                  <Workflow className="text-blue-600" size={21} />
                 </div>
 
                 <div className="space-y-4">
@@ -375,20 +388,23 @@ function Hero() {
                           <div className="absolute left-5 top-12 h-7 w-px bg-slate-200" />
                         )}
 
-                        <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${step.color}`}>
-                          <Icon size={19} />
+                        <div
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${step.color}`}
+                        >
+                          <Icon size={18} />
                         </div>
 
                         <div className="min-w-0 flex-1">
-                          <p className="text-sm font-bold text-slate-700">
+                          <p className="text-xs font-bold text-slate-700 sm:text-sm">
                             {step.title}
                           </p>
-                          <p className="mt-0.5 text-xs text-slate-400">
+
+                          <p className="mt-0.5 text-[10px] text-slate-400 sm:text-xs">
                             {step.description}
                           </p>
                         </div>
 
-                        <span className="text-xs font-bold text-slate-300">
+                        <span className="text-[10px] font-bold text-slate-300 sm:text-xs">
                           {step.number}
                         </span>
                       </motion.div>
@@ -401,20 +417,23 @@ function Hero() {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.6, duration: 0.6 }}
-                className="mt-5 flex items-center gap-4 rounded-2xl bg-gradient-to-r from-blue-600 to-purple-600 p-4 text-white"
+                className="mt-5 flex items-center gap-3 rounded-2xl bg-gradient-to-r from-blue-600 to-purple-600 p-3.5 text-white sm:gap-4 sm:p-4"
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/20">
-                  <Sparkles size={22} />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/20 sm:h-11 sm:w-11">
+                  <Sparkles size={21} />
                 </div>
 
                 <div>
-                  <p className="font-bold">AI Resume Intelligence</p>
-                  <p className="mt-1 text-xs text-blue-100">
+                  <p className="text-sm font-bold sm:text-base">
+                    AI Resume Intelligence
+                  </p>
+
+                  <p className="mt-1 text-[10px] text-blue-100 sm:text-xs">
                     Discover potential. Match the right talent.
                   </p>
                 </div>
 
-                <ArrowRight className="ml-auto shrink-0" size={20} />
+                <ArrowRight className="ml-auto shrink-0" size={19} />
               </motion.div>
 
               <motion.div
@@ -432,42 +451,46 @@ function Hero() {
                   <p className="text-xs font-bold text-slate-800">
                     Application Updated
                   </p>
+
                   <p className="text-[10px] text-slate-400">
                     Status updated successfully
                   </p>
                 </div>
               </motion.div>
+
             </div>
           </motion.div>
         </div>
       </section>
 
+      {/* FEATURES SECTION */}
       <section
         id="features"
-        className="relative scroll-mt-10 bg-white px-6 py-24 lg:px-10"
+        className="relative scroll-mt-10 bg-white px-5 py-16 sm:px-6 sm:py-24 lg:px-10"
       >
         <div className="mx-auto max-w-7xl">
+
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.3 }}
             variants={reveal}
             transition={{ duration: 0.7 }}
-            className="mx-auto mb-16 max-w-3xl text-center"
+            className="mx-auto mb-12 max-w-3xl text-center sm:mb-16"
           >
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-purple-50 px-4 py-2 text-sm font-semibold text-purple-600">
-              <Zap size={16} />
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-purple-50 px-4 py-2 text-xs font-semibold text-purple-600 sm:text-sm">
+              <Zap size={15} />
               Everything. Connected.
             </div>
 
-            <h2 className="text-4xl font-extrabold tracking-tight text-slate-800 sm:text-5xl">
+            <h2 className="text-3xl font-extrabold tracking-tight text-slate-800 sm:text-4xl lg:text-5xl">
               Recruitment, Reimagined.
               <span className="mt-2 block bg-gradient-to-r from-blue-600 via-purple-600 to-cyan-500 bg-clip-text text-transparent">
                 From Start to Selection.
               </span>
             </h2>
 
-            <p className="mt-6 text-lg leading-8 text-slate-500">
+            <p className="mt-5 text-sm leading-7 text-slate-500 sm:mt-6 sm:text-lg sm:leading-8">
               Every stage of campus hiring deserves a smarter approach.
               PlaceSync brings recruitment, student management and
               placement operations into one seamless digital experience.
@@ -479,7 +502,7 @@ function Hero() {
             whileInView="visible"
             viewport={{ once: true, amount: 0.15 }}
             variants={staggerContainer}
-            className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3"
+            className="grid gap-5 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3"
           >
             {features.map((feature) => {
               const Icon = feature.icon;
@@ -493,29 +516,30 @@ function Hero() {
                     y: -9,
                     transition: { duration: 0.25 },
                   }}
-                  className="group relative overflow-hidden rounded-3xl border border-slate-100 bg-[#FAFBFF] p-8 shadow-sm transition-all duration-300 hover:border-blue-100 hover:bg-white hover:shadow-xl hover:shadow-blue-100/50"
+                  className="group relative overflow-hidden rounded-3xl border border-slate-100 bg-[#FAFBFF] p-6 shadow-sm transition-all duration-300 hover:border-blue-100 hover:bg-white hover:shadow-xl hover:shadow-blue-100/50 sm:p-8"
                 >
                   <div className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-blue-100/0 transition-all duration-500 group-hover:bg-blue-100/70" />
 
                   <motion.div
                     whileHover={{ rotate: 8, scale: 1.1 }}
-                    className={`relative mb-6 flex h-14 w-14 items-center justify-center rounded-2xl ${feature.color}`}
+                    className={`relative mb-5 flex h-12 w-12 items-center justify-center rounded-2xl sm:mb-6 sm:h-14 sm:w-14 ${feature.color}`}
                   >
-                    <Icon size={27} />
+                    <Icon size={25} />
                   </motion.div>
 
-                  <h3 className="relative text-xl font-bold text-slate-800 transition-colors group-hover:text-blue-600">
+                  <h3 className="relative text-lg font-bold text-slate-800 transition-colors group-hover:text-blue-600 sm:text-xl">
                     {feature.title}
                   </h3>
 
-                  <p className="relative mt-4 leading-7 text-slate-500">
+                  <p className="relative mt-3 text-sm leading-6 text-slate-500 sm:mt-4 sm:text-base sm:leading-7">
                     {feature.description}
                   </p>
 
-                  <div className="relative mt-6 flex items-center gap-2 text-sm font-semibold text-blue-600">
+                  <div className="relative mt-5 flex items-center gap-2 text-xs font-semibold text-blue-600 sm:mt-6 sm:text-sm">
                     Built for smarter hiring
+
                     <ArrowRight
-                      size={16}
+                      size={15}
                       className="transition-transform duration-300 group-hover:translate-x-2"
                     />
                   </div>
@@ -526,28 +550,31 @@ function Hero() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-[#F5F7FF] px-6 py-24 lg:px-10">
+      {/* STAKEHOLDERS SECTION */}
+      <section className="relative overflow-hidden bg-[#F5F7FF] px-5 py-16 sm:px-6 sm:py-24 lg:px-10">
+
         <div className="pointer-events-none absolute -right-32 top-0 h-96 w-96 rounded-full bg-purple-200/30 blur-[100px]" />
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+
           <motion.div
             initial={{ opacity: 0, x: -35 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-blue-600">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-blue-600 sm:text-sm">
               One connected ecosystem
             </p>
 
-            <h2 className="text-4xl font-extrabold leading-tight text-slate-800 sm:text-5xl">
+            <h2 className="text-3xl font-extrabold leading-tight text-slate-800 sm:text-4xl lg:text-5xl">
               Three Stakeholders.
               <span className="mt-2 block bg-gradient-to-r from-blue-600 via-purple-600 to-cyan-500 bg-clip-text text-transparent">
                 One Powerful Platform.
               </span>
             </h2>
 
-            <p className="mt-6 text-lg leading-8 text-slate-500">
+            <p className="mt-5 text-sm leading-7 text-slate-500 sm:mt-6 sm:text-lg sm:leading-8">
               No disconnected workflows. No scattered information.
               PlaceSync creates a shared digital environment where
               students, recruiters and placement officers work together
@@ -556,10 +583,10 @@ function Hero() {
 
             <Link
               to="/register"
-              className="mt-8 inline-flex items-center gap-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-7 py-4 font-semibold text-white shadow-lg shadow-blue-200 transition hover:-translate-y-1 hover:shadow-xl"
+              className="mt-7 inline-flex items-center gap-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-200 transition hover:-translate-y-1 hover:shadow-xl sm:mt-8 sm:px-7 sm:py-4 sm:text-base"
             >
               Become a Part of PlaceSync
-              <ArrowRight size={19} />
+              <ArrowRight size={18} />
             </Link>
           </motion.div>
 
@@ -568,7 +595,7 @@ function Hero() {
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
             variants={staggerContainer}
-            className="grid gap-5 sm:grid-cols-2"
+            className="grid gap-4 sm:grid-cols-2 sm:gap-5"
           >
             {stakeholders.map((item) => {
               const Icon = item.icon;
@@ -579,17 +606,17 @@ function Hero() {
                   variants={reveal}
                   transition={{ duration: 0.55 }}
                   whileHover={{ y: -6 }}
-                  className="rounded-2xl border border-white bg-white p-6 shadow-sm transition-shadow hover:shadow-xl hover:shadow-blue-100/50"
+                  className="rounded-2xl border border-white bg-white p-5 shadow-sm transition-shadow hover:shadow-xl hover:shadow-blue-100/50 sm:p-6"
                 >
-                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                    <Icon size={23} />
+                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 sm:h-11 sm:w-11">
+                    <Icon size={22} />
                   </div>
 
-                  <h3 className="font-bold text-slate-800">
+                  <h3 className="text-sm font-bold text-slate-800 sm:text-base">
                     {item.title}
                   </h3>
 
-                  <p className="mt-2 text-sm leading-6 text-slate-500">
+                  <p className="mt-2 text-xs leading-6 text-slate-500 sm:text-sm">
                     {item.text}
                   </p>
                 </motion.div>
@@ -599,19 +626,21 @@ function Hero() {
         </div>
       </section>
 
-      <section className="bg-white px-6 py-24 lg:px-10">
+      {/* CONNECTED ECOSYSTEM SECTION */}
+      <section className="bg-white px-5 py-16 sm:px-6 sm:py-24 lg:px-10">
         <div className="mx-auto max-w-7xl">
+
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-14 text-center"
+            className="mb-12 text-center sm:mb-14"
           >
-            <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-blue-600">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-blue-600 sm:text-sm">
               A smarter way forward
             </p>
 
-            <h2 className="text-4xl font-extrabold tracking-tight text-slate-800 sm:text-5xl">
+            <h2 className="text-3xl font-extrabold tracking-tight text-slate-800 sm:text-4xl lg:text-5xl">
               Everything Works Better
               <span className="mt-2 block bg-gradient-to-r from-blue-600 via-purple-600 to-cyan-500 bg-clip-text text-transparent">
                 When It's Connected.
@@ -624,7 +653,7 @@ function Hero() {
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
             variants={staggerContainer}
-            className="grid gap-6 md:grid-cols-3"
+            className="grid gap-5 md:grid-cols-3 sm:gap-6"
           >
             {[
               {
@@ -651,17 +680,17 @@ function Hero() {
                   variants={reveal}
                   transition={{ duration: 0.55 }}
                   whileHover={{ y: -7 }}
-                  className="rounded-3xl border border-slate-100 bg-[#FAFBFF] p-8 text-center transition-shadow hover:shadow-xl hover:shadow-indigo-100/50"
+                  className="rounded-3xl border border-slate-100 bg-[#FAFBFF] p-6 text-center transition-shadow hover:shadow-xl hover:shadow-indigo-100/50 sm:p-8"
                 >
-                  <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-100 to-purple-100 text-blue-600">
-                    <Icon size={27} />
+                  <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-100 to-purple-100 text-blue-600 sm:h-14 sm:w-14">
+                    <Icon size={25} />
                   </div>
 
-                  <h3 className="text-xl font-bold text-slate-800">
+                  <h3 className="text-lg font-bold text-slate-800 sm:text-xl">
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 leading-7 text-slate-500">
+                  <p className="mt-3 text-sm leading-6 text-slate-500 sm:text-base sm:leading-7">
                     {item.text}
                   </p>
                 </motion.div>
@@ -671,14 +700,17 @@ function Hero() {
         </div>
       </section>
 
-      <section className="px-6 py-20 lg:px-10">
+      {/* FINAL CTA SECTION */}
+      <section className="px-5 py-16 sm:px-6 sm:py-20 lg:px-10">
+
         <motion.div
           initial={{ opacity: 0, y: 35, scale: 0.98 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-8 py-16 text-center shadow-2xl shadow-indigo-200 sm:px-16"
+          className="relative mx-auto max-w-7xl overflow-hidden rounded-[28px] bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-6 py-12 text-center shadow-2xl shadow-indigo-200 sm:rounded-[32px] sm:px-16 sm:py-16"
         >
+
           <motion.div
             initial={{ opacity: 0, scale: 0.5 }}
             whileInView={{ opacity: [0.1, 0.25, 0.1], scale: [1, 1.15, 1] }}
@@ -696,39 +728,42 @@ function Hero() {
           />
 
           <div className="relative z-10">
+
             <motion.div
               initial={{ opacity: 0, scale: 0.5 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ type: "spring", stiffness: 180, damping: 12 }}
             >
-              <Sparkles className="mx-auto mb-6 text-cyan-200" size={38} />
+              <Sparkles className="mx-auto mb-5 text-cyan-200 sm:mb-6" size={34} />
             </motion.div>
 
-            <h2 className="text-3xl font-extrabold text-white sm:text-5xl">
+            <h2 className="text-2xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">
               The Future of Placements Starts Here.
             </h2>
 
-            <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-blue-100">
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-blue-100 sm:mt-5 sm:text-lg sm:leading-8">
               Connect with opportunities, discover talent and experience
               a smarter approach to campus recruitment with PlaceSync.
             </p>
 
-            <div className="mt-9 flex flex-wrap justify-center gap-4">
+            <div className="mt-7 flex flex-wrap justify-center gap-3 sm:mt-9 sm:gap-4">
+
               <Link
                 to="/register"
-                className="group inline-flex items-center gap-3 rounded-xl bg-white px-8 py-4 font-bold text-blue-700 shadow-lg transition hover:-translate-y-1 hover:bg-blue-50"
+                className="group inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-blue-700 shadow-lg transition hover:-translate-y-1 hover:bg-blue-50 sm:gap-3 sm:px-8 sm:py-4 sm:text-base"
               >
                 Get Started
+
                 <ArrowRight
-                  size={19}
+                  size={18}
                   className="transition-transform group-hover:translate-x-1"
                 />
               </Link>
 
               <Link
                 to="/login"
-                className="rounded-xl border border-white/40 px-8 py-4 font-semibold text-white transition hover:bg-white/10"
+                className="rounded-xl border border-white/40 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10 sm:px-8 sm:py-4 sm:text-base"
               >
                 Login
               </Link>
@@ -737,8 +772,10 @@ function Hero() {
         </motion.div>
       </section>
 
-      <footer className="border-t border-slate-200 bg-white px-6 py-8">
+      {/* FOOTER */}
+      <footer className="border-t border-slate-200 bg-white px-5 py-7 sm:px-6 sm:py-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
+
           <div className="flex items-center gap-2">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 text-white">
               <Briefcase size={18} />
@@ -749,7 +786,7 @@ function Hero() {
             </span>
           </div>
 
-          <p className="text-center text-sm text-slate-400">
+          <p className="text-center text-xs text-slate-400 sm:text-sm">
             Connecting talent with opportunity. © {new Date().getFullYear()} PlaceSync.
           </p>
         </div>

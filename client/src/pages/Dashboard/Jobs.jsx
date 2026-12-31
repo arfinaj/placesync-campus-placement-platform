@@ -1,14 +1,36 @@
+
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { BriefcaseBusiness } from "lucide-react";
+import { useNavigate, useLocation } from "react-router-dom";
+import {
+  BriefcaseBusiness,
+  Menu,
+  X,
+  LogOut,
+  Search,
+  Sparkles,
+} from "lucide-react";
 
 function Jobs() {
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const navigationItems = [
+    { name: "Dashboard", icon: "⌂", path: "/student/dashboard" },
+    { name: "Explore Jobs", icon: "⌕", path: "/student/jobs" },
+    { name: "Applications", icon: "▤", path: "/student/my-applications" },
+    { name: "My Profile", icon: "◉", path: "/student/me" },
+    {
+      name: "Resume Intelligence",
+      icon: "✦",
+      path: "/student/analyze-resume",
+    },
+  ];
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -49,6 +71,11 @@ function Jobs() {
     navigate("/login");
   };
 
+  const handleNavigation = (path) => {
+    setIsSidebarOpen(false);
+    navigate(path);
+  };
+
   const filteredJobs = useMemo(() => {
     const query = search.toLowerCase().trim();
 
@@ -70,7 +97,7 @@ function Jobs() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F6F8FF] flex items-center justify-center">
+      <div className="flex min-h-screen items-center justify-center bg-[#F6F8FF]">
         <div className="text-center">
           <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-blue-100 border-t-blue-600" />
           <p className="text-sm font-medium text-slate-500">
@@ -84,19 +111,128 @@ function Jobs() {
   return (
     <div className="min-h-screen bg-[#F6F8FF] text-slate-800">
 
-      
-```jsx
-{/* Sidebar */}
- <aside className="fixed left-0 top-0 z-30 hidden h-screen w-64 flex-col border-r border-[#E9EDF7] bg-white/95 p-6 shadow-[4px_0_25px_rgba(31,54,100,0.03)] backdrop-blur-xl md:flex">
+      {/* Mobile Sidebar Backdrop */}
+      {isSidebarOpen && (
+        <button
+          type="button"
+          aria-label="Close navigation menu"
+          onClick={() => setIsSidebarOpen(false)}
+          className="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-[2px] md:hidden"
+        />
+      )}
 
+      {/* Responsive Sidebar */}
+      <aside
+        className={`fixed inset-y-0 left-0 z-50 flex h-[100dvh] w-[210px] flex-col overflow-hidden border-r border-[#E9EDF7] bg-white px-3 py-2 shadow-[4px_0_25px_rgba(31,54,100,0.08)] transition-transform duration-300 ease-in-out min-[380px]:w-[230px] sm:w-64 sm:px-5 sm:py-4 md:z-30 md:translate-x-0 md:shadow-[4px_0_25px_rgba(31,54,100,0.03)] ${
+          isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
         {/* Branding */}
-        <div className="mb-12">
-           <div className="flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-500 text-white shadow-lg shadow-indigo-200">
-              <BriefcaseBusiness size={21} />
+        <div className="mb-3 flex shrink-0 items-center justify-between min-[380px]:mb-4 sm:mb-7">
+          <div>
+            <div className="flex items-center gap-2">
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-500 text-white shadow-sm min-[380px]:h-8 min-[380px]:w-8 sm:h-9 sm:w-9 sm:rounded-xl">
+                <BriefcaseBusiness size={15} />
+              </div>
+
+              <h1 className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">
+                Place
+                <span className="bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-600 bg-clip-text text-transparent">
+                  Sync
+                </span>
+              </h1>
             </div>
 
-            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
+            <p className="mt-1 pl-1 text-[8px] uppercase tracking-[0.13em] text-slate-400 sm:text-[10px] sm:tracking-[0.16em]">
+              Student workspace
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsSidebarOpen(false)}
+            className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 md:hidden"
+            aria-label="Close sidebar"
+          >
+            <X size={17} />
+          </button>
+        </div>
+
+        {/* Navigation */}
+        <div className="shrink-0">
+          <p className="mb-1.5 px-2 text-[9px] font-bold uppercase tracking-[0.15em] text-slate-400 sm:mb-3 sm:text-[10px]">
+            Workspace
+          </p>
+
+          <nav className="space-y-1 sm:space-y-1.5">
+            {navigationItems.map((item) => {
+              const isActive = item.path === location.pathname;
+
+              return (
+                <button
+                  key={item.name}
+                  type="button"
+                  onClick={() => handleNavigation(item.path)}
+                  className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[11px] transition min-[380px]:py-2.5 min-[380px]:text-xs sm:gap-3 sm:rounded-xl sm:px-3 sm:py-2.5 sm:text-[13px] ${
+                    isActive
+                      ? "border border-blue-100 bg-gradient-to-r from-blue-50 to-purple-50 font-semibold text-blue-700 shadow-sm"
+                      : "text-slate-500 hover:bg-blue-50 hover:text-blue-700"
+                  }`}
+                >
+                  <span className="w-4 text-center text-sm sm:w-5 sm:text-lg">
+                    {item.icon}
+                  </span>
+
+                  <span className="flex-1">{item.name}</span>
+
+                  {isActive && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* Bottom Section */}
+        <div className="mt-auto shrink-0 pt-2 sm:pt-4">
+          <div className="rounded-lg border border-blue-100 bg-gradient-to-br from-blue-50 to-purple-50 p-2 min-[380px]:p-2.5 sm:rounded-xl sm:p-3">
+            <div className="mb-1 flex h-6 w-6 items-center justify-center rounded-md bg-white text-blue-600 shadow-sm sm:mb-2 sm:h-8 sm:w-8 sm:rounded-lg">
+              <Sparkles size={14} />
+            </div>
+
+            <p className="text-[10px] font-bold text-[#263858] min-[380px]:text-[11px] sm:text-xs">
+              Career growth starts here
+            </p>
+
+            <p className="mt-0.5 text-[9px] leading-3 text-slate-500 sm:mt-1 sm:text-[11px] sm:leading-4">
+              Understand your strengths and improve your job readiness.
+            </p>
+          </div>
+
+          {/* Logout */}
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="mt-2 flex w-full items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-[11px] font-semibold text-slate-600 transition hover:border-red-100 hover:bg-red-50 hover:text-red-600 min-[380px]:text-xs sm:mt-3 sm:gap-3 sm:rounded-xl sm:px-3 sm:py-2.5 sm:text-[13px]"
+          >
+            <LogOut size={15} />
+            Logout
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Content */}
+      <main className="min-h-screen md:ml-64">
+
+        {/* Mobile Header */}
+        <div className="sticky top-0 z-30 flex items-center justify-between border-b border-[#E9EDF7] bg-white/95 px-4 py-3 backdrop-blur-xl md:hidden">
+          <div className="flex items-center gap-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-500 text-white">
+              <BriefcaseBusiness size={16} />
+            </div>
+
+            <h1 className="text-lg font-extrabold tracking-tight text-slate-900">
               Place
               <span className="bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-600 bg-clip-text text-transparent">
                 Sync
@@ -104,97 +240,33 @@ function Jobs() {
             </h1>
           </div>
 
-
-          <p className="mt-2 text-xs uppercase tracking-widest text-slate-400">
-            Student workspace
-          </p>
-        </div>
-
-        <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
-          Workspace
-        </p>
-
-        {/* Navigation */}
-        <nav className="space-y-2">
-          {[
-            { name: "Dashboard", icon: "⌂", path: "/student/dashboard" },
-            { name: "Explore Jobs", icon: "⌕", path: "/student/jobs" },
-            { name: "Applications", icon: "▤", path: "/student/my-applications" },
-            { name: "My Profile", icon: "◉", path: "/student/me" },
-            { name: "Resume Intelligence", icon: "✦", path: "/student/analyze-resume" },
-          ].map((item) => {
-            const isActive = item.path === "/student/jobs";
-
-            return (
-              <button
-                key={item.name}
-                onClick={() => navigate(item.path)}
-                className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm transition ${
-                  isActive
-                    ? "border border-blue-100 bg-gradient-to-r from-blue-50 to-purple-50 font-semibold text-blue-700 shadow-sm"
-                    : "text-slate-500 hover:bg-blue-50 hover:text-blue-700"
-                }`}
-              >
-                <span className="text-xl">{item.icon}</span>
-                {item.name}
-
-                {isActive && (
-                  <span className="ml-auto h-2 w-2 rounded-full bg-blue-500" />
-                )}
-              </button>
-            );
-          })}
-        </nav>
-
-        {/* Bottom section */}
-        <div className="mt-auto rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 to-purple-50 p-4">
-
-          <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-white text-blue-600 shadow-sm">
-            ✨
-          </div>
-
-          <p className="text-sm font-semibold text-[#263858]">
-            Career growth starts here
-          </p>
-
-          <p className="mt-2 text-xs leading-5 text-slate-500">
-            Understand your strengths and improve your job readiness.
-          </p>
-
-          {/* Logout button */}
           <button
-            onClick={handleLogout}
-            className="mt-5 flex w-full items-center gap-3 rounded-xl border border-white bg-white/80 px-4 py-3 text-sm font-semibold text-slate-500 shadow-sm transition hover:border-red-100 hover:bg-red-50 hover:text-red-600"
+            type="button"
+            onClick={() => setIsSidebarOpen(true)}
+            aria-label="Open navigation menu"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:bg-blue-50 hover:text-blue-600"
           >
-            <span className="text-lg">↗</span>
-            Logout
+            <Menu size={19} />
           </button>
-
         </div>
-      </aside>
-```
 
-
-      {/* Main Content */}
-      <main className="min-h-screen lg:ml-64">
-
-        <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:px-10">
+        <div className="mx-auto max-w-7xl px-4 py-5 sm:px-8 sm:py-8 lg:px-10">
 
           {/* Header */}
-          <header className="mb-10">
+          <header className="mb-6 sm:mb-10">
 
-            <p className="mb-3 text-sm font-semibold tracking-wider text-blue-600">
+            <p className="mb-2 text-[10px] font-semibold tracking-wider text-blue-600 sm:mb-3 sm:text-sm">
               STUDENT PORTAL / OPPORTUNITIES
             </p>
 
-            <h2 className="text-4xl font-extrabold tracking-tight">
+            <h2 className="text-2xl font-extrabold tracking-tight sm:text-4xl">
               Explore{" "}
               <span className="bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-600 bg-clip-text text-transparent">
                 Opportunities.
               </span>
             </h2>
 
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-500">
+            <p className="mt-2 max-w-2xl text-xs leading-5 text-slate-500 sm:mt-3 sm:text-sm sm:leading-7">
               Discover exciting career opportunities, find the right role,
               and take the next step towards your professional journey.
             </p>
@@ -202,25 +274,25 @@ function Jobs() {
           </header>
 
           {/* Overview Card */}
-          <div className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-r from-blue-600 via-blue-500 to-purple-600 p-7 text-white shadow-xl shadow-blue-100">
+          <div className="relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-purple-600 p-4 text-white shadow-xl shadow-blue-100 sm:mb-8 sm:rounded-3xl sm:p-7">
 
-            <div className="relative z-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+            <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center sm:gap-5">
 
               <div>
-                <p className="text-sm font-medium text-blue-100">
+                <p className="text-xs font-medium text-blue-100 sm:text-sm">
                   Opportunities waiting for you
                 </p>
 
-                <h3 className="mt-2 text-3xl font-bold">
+                <h3 className="mt-1.5 text-2xl font-bold sm:mt-2 sm:text-3xl">
                   {jobs.length} Jobs Available
                 </h3>
 
-                <p className="mt-2 text-sm text-blue-100">
+                <p className="mt-1.5 text-xs text-blue-100 sm:mt-2 sm:text-sm">
                   Find opportunities that match your career goals.
                 </p>
               </div>
 
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/20 bg-white/15 text-3xl backdrop-blur-sm">
+              <div className="hidden h-16 w-16 items-center justify-center rounded-2xl border border-white/20 bg-white/15 text-3xl backdrop-blur-sm sm:flex">
                 ✧
               </div>
 
@@ -232,29 +304,30 @@ function Jobs() {
           </div>
 
           {/* Search */}
-          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-center sm:justify-between">
 
             <div>
-              <h3 className="text-xl font-bold text-slate-800">
+              <h3 className="text-lg font-bold text-slate-800 sm:text-xl">
                 Available Positions
               </h3>
 
-              <p className="mt-1 text-sm text-slate-400">
+              <p className="mt-1 text-xs text-slate-400 sm:text-sm">
                 Browse and discover your next opportunity.
               </p>
             </div>
 
             <div className="relative w-full sm:max-w-sm">
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-lg text-slate-400">
-                ⌕
-              </span>
+              <Search
+                size={17}
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+              />
 
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search company, role, location..."
-                className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm text-slate-700 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-4 focus:ring-blue-50"
+                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-3 text-xs text-slate-700 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-4 focus:ring-blue-50 sm:py-3 sm:pl-11 sm:pr-4 sm:text-sm"
               />
             </div>
 
@@ -262,24 +335,24 @@ function Jobs() {
 
           {/* Error */}
           {error && (
-            <div className="mb-6 rounded-2xl border border-red-100 bg-red-50 px-5 py-4 text-sm text-red-600">
+            <div className="mb-6 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-xs text-red-600 sm:rounded-2xl sm:px-5 sm:py-4 sm:text-sm">
               {error}
             </div>
           )}
 
           {/* Empty State */}
           {!error && jobs.length === 0 && (
-            <div className="rounded-3xl border border-slate-100 bg-white px-6 py-16 text-center shadow-sm">
+            <div className="rounded-2xl border border-slate-100 bg-white px-5 py-10 text-center shadow-sm sm:rounded-3xl sm:px-6 sm:py-16">
 
-              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-3xl text-blue-500">
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-blue-50 text-2xl text-blue-500 sm:mb-5 sm:h-16 sm:w-16 sm:rounded-2xl sm:text-3xl">
                 ▦
               </div>
 
-              <h3 className="text-xl font-bold text-slate-800">
+              <h3 className="text-lg font-bold text-slate-800 sm:text-xl">
                 No jobs available yet
               </h3>
 
-              <p className="mt-2 text-sm text-slate-400">
+              <p className="mt-2 text-xs text-slate-400 sm:text-sm">
                 There are currently no open job opportunities.
                 Please check back later.
               </p>
@@ -289,19 +362,19 @@ function Jobs() {
 
           {/* No Search Results */}
           {!error && jobs.length > 0 && filteredJobs.length === 0 && (
-            <div className="rounded-3xl border border-slate-100 bg-white px-6 py-16 text-center shadow-sm">
+            <div className="rounded-2xl border border-slate-100 bg-white px-5 py-10 text-center shadow-sm sm:rounded-3xl sm:px-6 sm:py-16">
 
               <h3 className="text-lg font-bold text-slate-800">
                 No matching jobs found
               </h3>
 
-              <p className="mt-2 text-sm text-slate-400">
+              <p className="mt-2 text-xs text-slate-400 sm:text-sm">
                 Try searching with a different company, role, or location.
               </p>
 
               <button
                 onClick={() => setSearch("")}
-                className="mt-5 rounded-xl bg-blue-50 px-5 py-2.5 text-sm font-semibold text-blue-600 transition hover:bg-blue-100"
+                className="mt-5 rounded-xl bg-blue-50 px-5 py-2.5 text-xs font-semibold text-blue-600 transition hover:bg-blue-100 sm:text-sm"
               >
                 Clear Search
               </button>
@@ -311,57 +384,57 @@ function Jobs() {
 
           {/* Job Cards */}
           {!error && filteredJobs.length > 0 && (
-            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-4 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
 
               {filteredJobs.map((job) => (
                 <div
                   key={job._id}
-                  className="group flex flex-col rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-100 hover:shadow-xl hover:shadow-blue-100/50"
+                  className="group flex min-w-0 flex-col rounded-2xl border border-slate-100 bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-100 hover:shadow-xl hover:shadow-blue-100/50 sm:rounded-3xl sm:p-6"
                 >
 
                   {/* Company and Role */}
-                  <div className="mb-6">
+                  <div className="mb-4 sm:mb-6">
 
-                    <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-50 to-purple-50 text-xl font-bold text-blue-600">
+                    <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-50 to-purple-50 text-lg font-bold text-blue-600 sm:mb-4 sm:h-12 sm:w-12 sm:rounded-2xl sm:text-xl">
                       {(job.company || "J").charAt(0).toUpperCase()}
                     </div>
 
-                    <p className="text-sm font-semibold text-blue-600">
+                    <p className="text-xs font-semibold text-blue-600 sm:text-sm">
                       {job.company || "Company"}
                     </p>
 
-                    <h3 className="mt-1 text-xl font-bold text-slate-800 transition group-hover:text-blue-600">
+                    <h3 className="mt-1 break-words text-lg font-bold text-slate-800 transition group-hover:text-blue-600 sm:text-xl">
                       {job.title || "Untitled Position"}
                     </h3>
 
                   </div>
 
                   {/* Job Information */}
-                  <div className="space-y-4 rounded-2xl bg-slate-50/80 p-4">
+                  <div className="space-y-3 rounded-xl bg-slate-50/80 p-3 sm:space-y-4 sm:rounded-2xl sm:p-4">
 
-                    <div className="flex items-center justify-between gap-3 text-sm">
-                      <span className="text-slate-400">Location</span>
-                      <span className="text-right font-medium text-slate-700">
+                    <div className="flex items-start justify-between gap-3 text-xs sm:text-sm">
+                      <span className="shrink-0 text-slate-400">Location</span>
+                      <span className="break-words text-right font-medium text-slate-700">
                         {job.location || "Not specified"}
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between gap-3 text-sm">
-                      <span className="text-slate-400">Job Type</span>
-                      <span className="text-right font-medium text-slate-700">
+                    <div className="flex items-start justify-between gap-3 text-xs sm:text-sm">
+                      <span className="shrink-0 text-slate-400">Job Type</span>
+                      <span className="break-words text-right font-medium text-slate-700">
                         {job.jobType || "Not specified"}
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between gap-3 text-sm">
-                      <span className="text-slate-400">Salary</span>
-                      <span className="text-right font-medium text-slate-700">
+                    <div className="flex items-start justify-between gap-3 text-xs sm:text-sm">
+                      <span className="shrink-0 text-slate-400">Salary</span>
+                      <span className="break-words text-right font-medium text-slate-700">
                         {job.salary || "Not specified"}
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between gap-3 text-sm">
-                      <span className="text-slate-400">Minimum CGPA</span>
+                    <div className="flex items-start justify-between gap-3 text-xs sm:text-sm">
+                      <span className="shrink-0 text-slate-400">Minimum CGPA</span>
                       <span className="text-right font-medium text-slate-700">
                         {job.eligibility?.minCGPA ?? "Not specified"}
                       </span>
@@ -370,19 +443,19 @@ function Jobs() {
                   </div>
 
                   {/* Eligible Branches */}
-                  <div className="mt-6">
+                  <div className="mt-4 sm:mt-6">
 
-                    <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-400">
+                    <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400 sm:mb-3 sm:text-xs">
                       Eligible Branches
                     </p>
 
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
 
                       {job.eligibility?.branches?.length > 0 ? (
                         job.eligibility.branches.map((branch) => (
                           <span
                             key={branch}
-                            className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-600"
+                            className="break-words rounded-full border border-blue-100 bg-blue-50 px-2.5 py-1 text-[10px] font-medium text-blue-600 sm:px-3 sm:py-1.5 sm:text-xs"
                           >
                             {branch}
                           </span>
@@ -398,13 +471,13 @@ function Jobs() {
                   </div>
 
                   {/* Deadline */}
-                  <div className="mt-6 border-t border-slate-100 pt-5">
+                  <div className="mt-4 border-t border-slate-100 pt-4 sm:mt-6 sm:pt-5">
 
-                    <p className="text-xs font-medium text-slate-400">
+                    <p className="text-[10px] font-medium text-slate-400 sm:text-xs">
                       Application Deadline
                     </p>
 
-                    <p className="mt-1 text-sm font-semibold text-slate-700">
+                    <p className="mt-1 text-xs font-semibold text-slate-700 sm:text-sm">
                       {job.deadline && !isNaN(new Date(job.deadline).getTime())
                         ? new Date(job.deadline).toLocaleDateString()
                         : "Not specified"}
@@ -415,7 +488,7 @@ function Jobs() {
                   {/* Apply Button */}
                   <button
                     onClick={() => navigate(`/apply/${job._id}`)}
-                    className="mt-6 w-full rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-3.5 text-sm font-semibold text-white shadow-md shadow-blue-100 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-200"
+                    className="mt-4 w-full rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-3 py-3 text-xs font-semibold text-white shadow-md shadow-blue-100 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-200 sm:mt-6 sm:px-4 sm:py-3.5 sm:text-sm"
                   >
                     View & Apply
                     <span className="ml-2">→</span>
@@ -428,8 +501,8 @@ function Jobs() {
           )}
 
           {/* Footer */}
-          <footer className="mt-14 border-t border-slate-200 py-6 text-center">
-            <p className="text-xs text-slate-400">
+          <footer className="mt-8 border-t border-slate-200 py-5 text-center sm:mt-14 sm:py-6">
+            <p className="text-[10px] text-slate-400 sm:text-xs">
               © {new Date().getFullYear()} PlaceSync. All rights reserved.
             </p>
           </footer>

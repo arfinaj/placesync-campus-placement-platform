@@ -2,26 +2,19 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  GraduationCap,
-  LayoutDashboard,
-  Users,
   BriefcaseBusiness,
+  Building2,
+  Users,
   FileText,
   CalendarDays,
   TrendingUp,
-  ArrowUpRight,
-  Building2,
   Clock,
   CheckCircle2,
-  XCircle,
   Menu,
+  X,
   LogOut,
   RefreshCw,
-  Bell,
-  Search,
-  ChevronRight,
-  UserRound,
-  LoaderCircle
+  LoaderCircle,
 } from "lucide-react";
 
 function Dashboard() {
@@ -59,21 +52,18 @@ function Dashboard() {
         {
           method: "GET",
           headers: {
-            Authorization: `Bearer ${token}`
-          }
+            Authorization: `Bearer ${token}`,
+          },
         }
       );
 
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.message || "Unable to load dashboard"
-        );
+        throw new Error(data.message || "Unable to load dashboard");
       }
 
       setDashboard(data);
-
     } catch (err) {
       setError(err.message);
     } finally {
@@ -91,6 +81,11 @@ function Dashboard() {
     navigate("/login");
   };
 
+  const handleNavigation = (path) => {
+    setMobileMenu(false);
+    navigate(path);
+  };
+
   const stats = dashboard?.stats || {};
   const pipeline = dashboard?.applicationPipeline || {};
   const interviewStats = dashboard?.interviewStats || {};
@@ -100,63 +95,62 @@ function Dashboard() {
       title: "Total Students",
       value: stats.totalStudents ?? 0,
       subtitle: "Registered students",
-      icon: GraduationCap,
-      color: "blue"
+      icon: Users,
+      color: "blue",
     },
     {
       title: "Recruiters",
       value: stats.totalRecruiters ?? 0,
       subtitle: "Registered recruiters",
       icon: BriefcaseBusiness,
-      color: "purple"
+      color: "purple",
     },
     {
       title: "Total Jobs",
       value: stats.totalJobs ?? 0,
       subtitle: `${stats.openJobs ?? 0} currently open`,
       icon: Building2,
-      color: "cyan"
+      color: "cyan",
     },
     {
       title: "Applications",
       value: stats.totalApplications ?? 0,
       subtitle: "Total applications received",
       icon: FileText,
-      color: "orange"
-    }
+      color: "orange",
+    },
   ];
 
   const pipelineItems = [
     {
       label: "Applied",
       value: pipeline.applied ?? 0,
-      color: "bg-blue-500"
+      color: "bg-blue-500",
     },
     {
       label: "Shortlisted",
       value: pipeline.shortlisted ?? 0,
-      color: "bg-purple-500"
+      color: "bg-purple-500",
     },
     {
       label: "Interview",
       value: pipeline.interview ?? 0,
-      color: "bg-amber-500"
+      color: "bg-amber-500",
     },
     {
       label: "Selected",
       value: pipeline.selected ?? 0,
-      color: "bg-emerald-500"
+      color: "bg-emerald-500",
     },
     {
       label: "Rejected",
       value: pipeline.rejected ?? 0,
-      color: "bg-rose-500"
-    }
+      color: "bg-rose-500",
+    },
   ];
 
   const monthlyData = (() => {
     const records = dashboard?.monthlyApplications || [];
-
     const months = [];
 
     for (let i = 5; i >= 0; i--) {
@@ -175,9 +169,9 @@ function Dashboard() {
 
       months.push({
         label: date.toLocaleString("en-IN", {
-          month: "short"
+          month: "short",
         }),
-        count: record?.count || 0
+        count: record?.count || 0,
       });
     }
 
@@ -195,7 +189,7 @@ function Dashboard() {
     return new Date(date).toLocaleDateString("en-IN", {
       day: "numeric",
       month: "short",
-      year: "numeric"
+      year: "numeric",
     });
   };
 
@@ -210,7 +204,7 @@ function Dashboard() {
       Closed: "bg-gray-100 text-gray-600",
       Scheduled: "bg-blue-50 text-blue-700",
       Completed: "bg-emerald-50 text-emerald-700",
-      Cancelled: "bg-rose-50 text-rose-700"
+      Cancelled: "bg-rose-50 text-rose-700",
     };
 
     return styles[status] || "bg-gray-100 text-gray-600";
@@ -227,266 +221,252 @@ function Dashboard() {
       .toUpperCase();
   };
 
-  return (
-    <div className="min-h-screen bg-[#f7f8ff] text-gray-800">
+  const sidebarItems = [
+    {
+      name: "Dashboard",
+      icon: "⌂",
+      path: "/tpo/dashboard",
+    },
+    {
+      name: "Recruiters",
+      icon: "▤",
+      path: "/tpo/recruiters",
+    },
+  ];
 
-      {/* Mobile overlay */}
+  return (
+    <div className="min-h-screen bg-[#F7F9FE] text-slate-800">
+
+      {/* Mobile backdrop */}
       {mobileMenu && (
         <div
-          className="fixed inset-0 bg-gray-900/30 z-40 md:hidden"
+          className="fixed inset-0 z-40 bg-slate-950/30 backdrop-blur-[2px] md:hidden"
           onClick={() => setMobileMenu(false)}
         />
       )}
 
-      {/* Sidebar */}
+      {/* LEFT SIDEBAR */}
       <aside
-        className={`fixed top-0 left-0 z-50 h-screen w-72 bg-white border-r border-gray-100 shadow-sm flex flex-col transition-transform duration-300 ${
+        className={`fixed inset-y-0 left-0 z-50 flex h-[100dvh] w-[190px] flex-col overflow-hidden border-r border-[#E9EDF7] bg-white px-2.5 py-2 shadow-[4px_0_25px_rgba(31,54,100,0.08)] transition-transform duration-300 ease-in-out min-[380px]:w-[205px] sm:w-64 sm:px-5 sm:py-4 md:z-30 md:translate-x-0 md:shadow-[4px_0_25px_rgba(31,54,100,0.03)] ${
           mobileMenu ? "translate-x-0" : "-translate-x-full"
-        } md:translate-x-0`}
+        }`}
       >
-
-        {/* Brand */}
-        <div className="px-7 pt-8 pb-7">
-          <div className="flex items-center gap-3">
-
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 via-cyan-500 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-200">
-              <GraduationCap size={27} className="text-white" />
-            </div>
-
-            <div>
-              <h1 className="text-2xl font-extrabold text-gray-900 tracking-tight">
-                Place<span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-cyan-500 to-purple-600">Sync</span>
-              </h1>
-
-              <p className="text-[10px] font-bold tracking-[0.2em] text-gray-400 uppercase">
-                Placement Platform
-              </p>
-            </div>
-
+        {/* Branding */}
+        <div className="mb-5 flex shrink-0 items-center gap-2 sm:mb-8 sm:gap-3">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 shadow-md shadow-blue-200 sm:h-10 sm:w-10">
+            <BriefcaseBusiness
+              size={17}
+              className="text-white sm:hidden"
+            />
+            <BriefcaseBusiness
+              size={21}
+              className="hidden text-white sm:block"
+            />
           </div>
-        </div>
 
-        <div className="px-6 mb-8">
-          <div className="p-4 rounded-2xl bg-gradient-to-br from-blue-50 via-cyan-50 to-purple-50 border border-blue-100">
-
-            <div className="flex items-center gap-2 mb-2">
-              <Users size={17} className="text-blue-600" />
-              <span className="text-xs font-extrabold tracking-wider text-blue-700">
-                TPO PORTAL
-              </span>
-            </div>
-
-            <p className="text-sm font-semibold text-gray-800">
-              Placement Coordinator
+          <div className="min-w-0">
+            <h1 className="text-xl font-extrabold tracking-tight text-slate-800 sm:text-2xl">
+              Place<span className="text-blue-600">Sync</span>
+            </h1>
+            <p className="text-[9px] text-slate-400 sm:text-[10px]">
+              Placement Platform
             </p>
-
-            <p className="text-xs text-gray-500 mt-1 leading-5">
-              Manage your institution's placement activities.
-            </p>
-
           </div>
         </div>
 
         {/* Navigation */}
-   
-{/* Navigation */}
-<div className="px-5">
-  <p className="text-[10px] font-bold tracking-[0.18em] text-gray-400 uppercase px-3 mb-4">
-    WORKSPACE
-  </p>
+        <nav className="shrink-0">
+          <p className="mb-2 px-2 text-[9px] font-bold tracking-[0.16em] text-slate-400 sm:mb-3 sm:px-3 sm:text-[10px]">
+            WORKSPACE
+          </p>
 
-  {/* Dashboard */}
-  <button
-    onClick={() => {
-      navigate("/tpo/dashboard");
-      setMobileMenu(false);
-    }}
-    className="w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-semibold transition-all duration-200 mb-2 bg-gradient-to-r from-blue-50 to-purple-50 text-blue-700 border border-blue-100 shadow-sm"
-  >
-    <LayoutDashboard size={19} />
-    Dashboard
-  </button>
+          <div className="space-y-1 sm:space-y-2">
+            {sidebarItems.map((item) => {
+              const active =
+                window.location.pathname === item.path;
 
-  {/* Recruiters */}
-  <button
-    onClick={() => {
-      navigate("/tpo/recruiters");
-      setMobileMenu(false);
-    }}
-    className="w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-semibold text-gray-500 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 hover:text-blue-700 border border-transparent hover:border-blue-100 transition-all duration-200"
-  >
-    <Users size={19} />
-    Recruiters
-  </button>
-</div>
+              return (
+                <button
+                  key={item.name}
+                  onClick={() => handleNavigation(item.path)}
+                  className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[11px] font-semibold transition-all sm:gap-3 sm:rounded-xl sm:px-4 sm:py-3 sm:text-sm ${
+                    active
+                      ? "border border-blue-100 bg-gradient-to-r from-blue-50 to-purple-50 text-blue-700 shadow-sm"
+                      : "border border-transparent text-slate-500 hover:border-blue-100 hover:bg-blue-50 hover:text-blue-600"
+                  }`}
+                >
+                  <span className="w-4 shrink-0 text-center text-sm sm:w-5 sm:text-lg">
+                    {item.icon}
+                  </span>
+                  {item.name}
+                </button>
+              );
+            })}
+          </div>
+        </nav>
 
+        {/* TPO information */}
+        <div className="mt-5 shrink-0 rounded-xl border border-blue-100 bg-gradient-to-br from-blue-50 to-indigo-50 p-2.5 sm:mt-7 sm:rounded-2xl sm:p-4">
+          <p className="mb-1 text-[9px] font-extrabold tracking-wider text-blue-700 sm:text-[10px]">
+            TPO PORTAL
+          </p>
 
-        {/* College card */}
-        <div className="mt-auto px-5 pb-5">
+          <p className="text-[11px] font-bold text-slate-800 sm:text-sm">
+            Placement Coordinator
+          </p>
 
-          <div className="p-4 rounded-2xl bg-gray-50 border border-gray-100 mb-4">
-            <div className="flex items-center gap-2 mb-2">
-              <Building2 size={16} className="text-purple-600" />
-              <span className="text-xs font-bold text-gray-500">
+          <p className="mt-1 text-[9px] leading-3 text-slate-500 sm:text-xs sm:leading-5">
+            Manage your institution's placement activities.
+          </p>
+        </div>
+
+        {/* Bottom section */}
+        <div className="mt-auto shrink-0 pt-2">
+          <div className="mb-2 rounded-xl border border-slate-100 bg-slate-50 p-2.5 sm:mb-4 sm:rounded-2xl sm:p-4">
+            <div className="mb-1.5 flex items-center gap-2">
+              <Building2
+                size={13}
+                className="shrink-0 text-purple-600"
+              />
+              <span className="text-[9px] font-bold text-slate-500 sm:text-[10px]">
                 YOUR INSTITUTION
               </span>
             </div>
 
-            <p className="text-sm font-bold text-gray-800 leading-5">
+            <p className="truncate text-[10px] font-bold text-slate-800 sm:text-sm">
               {college}
             </p>
           </div>
 
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-gray-500 hover:text-red-600 hover:bg-red-50 transition font-semibold text-sm"
+            className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-[11px] font-semibold text-slate-500 transition hover:bg-red-50 hover:text-red-600 sm:gap-3 sm:rounded-xl sm:px-4 sm:py-3 sm:text-sm"
           >
-            <LogOut size={19} />
-            Logout
+            <LogOut size={16} className="shrink-0" />
+            Sign out
           </button>
-
         </div>
       </aside>
 
-      {/* Main content */}
-      <main className="md:ml-72 min-h-screen">
+      {/* MAIN CONTENT */}
+      <main className="min-h-screen md:ml-64">
 
         {/* Topbar */}
-        <header className="sticky top-0 z-30 bg-white/85 backdrop-blur-xl border-b border-gray-100 px-5 sm:px-8 lg:px-10 py-4">
+      {/* Topbar */}
+<header className="sticky top-0 z-30 flex h-[54px] items-center justify-between border-b border-slate-100 bg-white/95 px-4 backdrop-blur sm:h-[68px] sm:px-8 lg:px-10">
+  <div className="min-w-0">
+    <p className="hidden text-xs font-medium text-slate-400 sm:block">
+      Placement Management / Overview
+    </p>
 
-          <div className="flex items-center justify-between">
+    <h2 className="truncate text-base font-extrabold text-slate-900 sm:mt-0.5 sm:text-xl">
+      Coordinator Dashboard
+    </h2>
+  </div>
 
-            <div className="flex items-center gap-4">
+  <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+    <button
+      onClick={fetchDashboard}
+      disabled={loading}
+      className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-100 bg-white text-slate-500 transition hover:bg-blue-50 hover:text-blue-600 sm:h-10 sm:w-10"
+      title="Refresh dashboard"
+    >
+      <RefreshCw
+        size={17}
+        className={loading ? "animate-spin" : ""}
+      />
+    </button>
 
-              <button
-                onClick={() => setMobileMenu(true)}
-                className="md:hidden p-2 rounded-lg hover:bg-gray-100"
-              >
-                <Menu size={22} />
-              </button>
+    <div className="hidden items-center gap-3 border-l border-slate-100 pl-4 sm:flex">
+      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 text-xs font-bold text-white shadow-sm">
+        {getInitials(user.name)}
+      </div>
 
-              <div>
-                <p className="text-xs text-gray-400 font-medium">
-                  Placement Management / Overview
-                </p>
+      <div>
+        <p className="text-sm font-bold text-slate-800">
+          {user.name || "Coordinator"}
+        </p>
+        <p className="text-xs text-slate-400">
+          Placement Coordinator
+        </p>
+      </div>
+    </div>
 
-                <h2 className="text-lg sm:text-xl font-extrabold text-gray-900">
-                  Coordinator Dashboard
-                </h2>
-              </div>
+    {/* Menu icon on the RIGHT */}
+    <button
+      onClick={() => setMobileMenu(!mobileMenu)}
+      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-100 md:hidden"
+      aria-label="Toggle navigation"
+    >
+      {mobileMenu ? <X size={21} /> : <Menu size={21} />}
+    </button>
+  </div>
+</header>
 
+        <div className="mx-auto max-w-[1600px] px-3 py-5 sm:px-8 sm:py-8 lg:px-10">
+
+          {/* Welcome Section */}
+          <section className="mb-5 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm sm:mb-7 sm:rounded-3xl sm:p-7 lg:p-9">
+            <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-2.5 py-1 text-[9px] font-bold text-blue-700 sm:px-3 sm:py-1.5 sm:text-xs">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              INSTITUTION OVERVIEW
             </div>
 
-            <div className="flex items-center gap-3">
+            <h1 className="mt-3 text-2xl font-extrabold leading-tight tracking-tight text-slate-900 sm:mt-4 sm:text-4xl lg:text-5xl">
+              Welcome back,{" "}
+              <span className="bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-600 bg-clip-text text-transparent">
+                {user.name?.split(" ")[0] || "Coordinator"}.
+              </span>
+            </h1>
 
-              <button
-                onClick={fetchDashboard}
-                disabled={loading}
-                className="p-2.5 rounded-xl border border-gray-100 bg-white hover:bg-gray-50 text-gray-500 transition"
-                title="Refresh dashboard"
-              >
-                <RefreshCw
-                  size={18}
-                  className={loading ? "animate-spin" : ""}
-                />
-              </button>
+            <p className="mt-2 max-w-2xl text-xs leading-5 text-slate-500 sm:mt-3 sm:text-sm sm:leading-7">
+              Here's an overview of placement activities, student
+              applications, recruiter engagement and upcoming interviews
+              at your institution.
+            </p>
 
-              <div className="hidden sm:flex items-center gap-3 pl-3 border-l border-gray-100">
-
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 text-white flex items-center justify-center font-bold text-sm shadow-md shadow-blue-100">
-                  {getInitials(user.name)}
-                </div>
-
-                <div>
-                  <p className="text-sm font-bold text-gray-800">
-                    {user.name || "Coordinator"}
-                  </p>
-                  <p className="text-xs text-gray-400">
-                    Placement Coordinator
-                  </p>
-                </div>
-
-              </div>
-
+            <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-slate-600 sm:mt-5 sm:text-sm">
+              <Building2 size={16} className="text-purple-500" />
+              <span className="truncate">{college}</span>
             </div>
-
-          </div>
-        </header>
-
-        <div className="px-5 sm:px-8 lg:px-10 py-8 max-w-[1600px] mx-auto">
-
-          {/* Hero */}
-          <section className="relative overflow-hidden rounded-[28px] bg-white border border-gray-100 shadow-sm p-7 sm:p-10 mb-8">
-
-            <div className="absolute -right-20 -top-28 w-80 h-80 bg-purple-100/70 rounded-full blur-3xl" />
-            <div className="absolute right-48 bottom-0 w-64 h-64 bg-cyan-100/70 rounded-full blur-3xl" />
-
-            <div className="relative z-10 max-w-3xl">
-
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs font-bold mb-5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                INSTITUTION OVERVIEW
-              </div>
-
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-gray-900">
-                Welcome back,{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-cyan-500 to-purple-600">
-                  {user.name?.split(" ")[0] || "Coordinator"}.
-                </span>
-              </h1>
-
-              <p className="text-gray-500 mt-4 text-sm sm:text-base leading-7 max-w-2xl">
-                Here's an overview of placement activities, student
-                applications, recruiter engagement and upcoming interviews
-                at your institution.
-              </p>
-
-              <div className="flex items-center gap-2 mt-6 text-sm font-semibold text-gray-600">
-                <Building2 size={17} className="text-purple-500" />
-                {college}
-              </div>
-
-            </div>
-
           </section>
 
           {/* Error */}
           {error && (
-            <div className="mb-8 p-5 rounded-2xl bg-red-50 border border-red-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-
+            <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-red-100 bg-red-50 p-4 sm:mb-7 sm:flex-row sm:items-center sm:justify-between sm:p-5">
               <div>
-                <p className="font-bold text-red-700">
+                <p className="text-sm font-bold text-red-700">
                   Unable to load dashboard
                 </p>
-                <p className="text-sm text-red-600 mt-1">
+                <p className="mt-1 text-xs text-red-600">
                   {error}
                 </p>
               </div>
 
               <button
                 onClick={fetchDashboard}
-                className="px-5 py-2.5 rounded-xl bg-red-600 text-white text-sm font-bold hover:bg-red-700"
+                className="rounded-xl bg-red-600 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-red-700 sm:text-sm"
               >
                 Try again
               </button>
-
             </div>
           )}
 
           {/* Loading */}
           {loading && !dashboard ? (
-            <div className="flex flex-col items-center justify-center py-24">
-              <LoaderCircle size={38} className="animate-spin text-blue-500" />
-              <p className="text-gray-500 mt-4 font-medium">
+            <div className="flex min-h-[45vh] flex-col items-center justify-center">
+              <LoaderCircle
+                size={34}
+                className="animate-spin text-blue-500"
+              />
+              <p className="mt-4 text-xs font-medium text-slate-500 sm:text-sm">
                 Loading your placement dashboard...
               </p>
             </div>
           ) : (
             <>
-
-              {/* Stats */}
-              <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
-
+              {/* Statistics */}
+              <section className="mb-5 grid grid-cols-2 gap-3 sm:mb-7 sm:gap-5 xl:grid-cols-4">
                 {statCards.map((card) => {
                   const Icon = card.icon;
 
@@ -494,65 +474,65 @@ function Dashboard() {
                     blue: "bg-blue-50 text-blue-600",
                     purple: "bg-purple-50 text-purple-600",
                     cyan: "bg-cyan-50 text-cyan-600",
-                    orange: "bg-orange-50 text-orange-600"
+                    orange: "bg-orange-50 text-orange-600",
                   };
 
                   return (
                     <div
                       key={card.title}
-                      className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm hover:shadow-lg hover:shadow-blue-100/40 transition duration-300"
+                      className="rounded-2xl border border-slate-100 bg-white p-3.5 shadow-sm transition hover:shadow-md sm:p-5 lg:p-6"
                     >
-
-                      <div className="flex items-start justify-between">
-                        <div>
-                          <p className="text-sm font-semibold text-gray-500">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="text-[10px] font-semibold text-slate-500 sm:text-sm">
                             {card.title}
                           </p>
 
-                          <h3 className="text-3xl font-extrabold text-gray-900 mt-4">
+                          <h3 className="mt-2 text-2xl font-extrabold text-slate-900 sm:mt-4 sm:text-3xl">
                             {card.value}
                           </h3>
                         </div>
 
-                        <div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${colorStyles[card.color]}`}>
-                          <Icon size={23} />
+                        <div
+                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl sm:h-11 sm:w-11 ${colorStyles[card.color]}`}
+                        >
+                          <Icon size={17} />
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2 mt-5 text-xs text-gray-400">
-                        <TrendingUp size={14} className="text-emerald-500" />
-                        {card.subtitle}
+                      <div className="mt-3 flex items-center gap-1.5 text-[9px] text-slate-400 sm:mt-5 sm:text-xs">
+                        <TrendingUp
+                          size={13}
+                          className="shrink-0 text-emerald-500"
+                        />
+                        <span>{card.subtitle}</span>
                       </div>
-
                     </div>
                   );
                 })}
-
               </section>
 
-              {/* Pipeline + Monthly chart */}
-              <section className="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-8">
+              {/* Pipeline and Monthly Activity */}
+              <section className="mb-5 grid grid-cols-1 gap-4 xl:mb-7 xl:grid-cols-2 xl:gap-5">
 
-                {/* Application pipeline */}
-                <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-7">
-
-                  <div className="flex items-center justify-between mb-7">
+                {/* Application Pipeline */}
+                <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
+                  <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-4 sm:px-6 sm:py-5">
                     <div>
-                      <h3 className="text-lg font-extrabold text-gray-900">
+                      <h3 className="text-sm font-extrabold text-slate-800 sm:text-lg">
                         Application Pipeline
                       </h3>
-                      <p className="text-sm text-gray-400 mt-1">
+                      <p className="mt-1 text-[10px] text-slate-400 sm:text-xs">
                         Student application progress
                       </p>
                     </div>
 
-                    <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
-                      <FileText size={20} />
+                    <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-50 text-blue-600 sm:h-10 sm:w-10">
+                      <FileText size={17} />
                     </div>
                   </div>
 
-                  <div className="space-y-6">
-
+                  <div className="space-y-5 p-4 sm:p-6">
                     {pipelineItems.map((item) => {
                       const total = stats.totalApplications || 0;
 
@@ -562,55 +542,49 @@ function Dashboard() {
 
                       return (
                         <div key={item.label}>
-
-                          <div className="flex justify-between items-center mb-2">
-                            <span className="text-sm font-semibold text-gray-600">
+                          <div className="mb-2 flex items-center justify-between">
+                            <span className="text-xs font-semibold text-slate-600 sm:text-sm">
                               {item.label}
                             </span>
 
-                            <span className="text-sm font-bold text-gray-800">
+                            <span className="text-xs font-bold text-slate-800 sm:text-sm">
                               {item.value}
-                              <span className="text-gray-400 font-medium ml-2">
+                              <span className="ml-2 font-medium text-slate-400">
                                 {percentage}%
                               </span>
                             </span>
                           </div>
 
-                          <div className="w-full h-2.5 rounded-full bg-gray-100 overflow-hidden">
+                          <div className="h-2 overflow-hidden rounded-full bg-slate-100">
                             <div
                               className={`h-full rounded-full ${item.color} transition-all duration-500`}
                               style={{ width: `${percentage}%` }}
                             />
                           </div>
-
                         </div>
                       );
                     })}
-
                   </div>
-
                 </div>
 
-                {/* Monthly applications */}
-                <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-7">
-
-                  <div className="flex items-center justify-between mb-7">
+                {/* Monthly Applications */}
+                <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
+                  <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-4 sm:px-6 sm:py-5">
                     <div>
-                      <h3 className="text-lg font-extrabold text-gray-900">
+                      <h3 className="text-sm font-extrabold text-slate-800 sm:text-lg">
                         Application Activity
                       </h3>
-                      <p className="text-sm text-gray-400 mt-1">
+                      <p className="mt-1 text-[10px] text-slate-400 sm:text-xs">
                         Applications over the last six months
                       </p>
                     </div>
 
-                    <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
-                      <TrendingUp size={20} />
+                    <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-50 text-blue-600 sm:h-10 sm:w-10">
+                      <TrendingUp size={17} />
                     </div>
                   </div>
 
-                  <div className="h-52 flex items-end justify-around gap-3 px-2 pt-5">
-
+                  <div className="flex h-52 items-end justify-around gap-2 px-3 pb-4 pt-5 sm:h-60 sm:gap-3 sm:px-6">
                     {monthlyData.map((item) => {
                       const height = item.count
                         ? Math.max(
@@ -622,355 +596,366 @@ function Dashboard() {
                       return (
                         <div
                           key={item.label}
-                          className="flex-1 h-full flex flex-col justify-end items-center gap-3"
+                          className="flex h-full flex-1 flex-col items-center justify-end gap-2"
                         >
-
-                          <span className="text-xs font-bold text-gray-600">
+                          <span className="text-[10px] font-bold text-slate-600 sm:text-xs">
                             {item.count}
                           </span>
 
-                          <div className="w-full flex justify-center items-end flex-1">
+                          <div className="flex w-full flex-1 items-end justify-center">
                             <div
-                              className="w-full max-w-12 rounded-t-xl bg-gradient-to-t from-blue-600 via-cyan-500 to-purple-500 transition-all duration-500"
+                              className="w-full max-w-12 rounded-t-lg bg-gradient-to-t from-blue-600 via-cyan-500 to-purple-500 transition-all duration-500"
                               style={{ height: `${height}%` }}
                             />
                           </div>
 
-                          <span className="text-xs font-semibold text-gray-400">
+                          <span className="text-[10px] font-semibold text-slate-400 sm:text-xs">
                             {item.label}
                           </span>
-
                         </div>
                       );
                     })}
-
                   </div>
-
                 </div>
-
               </section>
 
-              {/* Interview overview */}
-              <section className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8">
-
+              {/* Interview Statistics */}
+              <section className="mb-5 grid grid-cols-1 gap-3 sm:mb-7 sm:grid-cols-3 sm:gap-5">
                 {[
                   {
                     title: "Total Interviews",
-                    value: interviewStats.total ?? stats.totalInterviews ?? 0,
+                    value:
+                      interviewStats.total ??
+                      stats.totalInterviews ??
+                      0,
                     icon: CalendarDays,
-                    color: "blue"
+                    color: "blue",
                   },
                   {
                     title: "Upcoming Interviews",
                     value: stats.upcomingInterviews ?? 0,
                     icon: Clock,
-                    color: "purple"
+                    color: "purple",
                   },
                   {
                     title: "Completed Interviews",
-                    value: interviewStats.completed ?? stats.completedInterviews ?? 0,
+                    value:
+                      interviewStats.completed ??
+                      stats.completedInterviews ??
+                      0,
                     icon: CheckCircle2,
-                    color: "emerald"
-                  }
+                    color: "emerald",
+                  },
                 ].map((item) => {
                   const Icon = item.icon;
 
                   const colors = {
                     blue: "bg-blue-50 text-blue-600",
                     purple: "bg-purple-50 text-purple-600",
-                    emerald: "bg-emerald-50 text-emerald-600"
+                    emerald: "bg-emerald-50 text-emerald-600",
                   };
 
                   return (
                     <div
                       key={item.title}
-                      className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm flex items-center gap-4"
+                      className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm sm:gap-4 sm:p-5"
                     >
-
-                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${colors[item.color]}`}>
-                        <Icon size={22} />
+                      <div
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:h-12 sm:w-12 ${colors[item.color]}`}
+                      >
+                        <Icon size={19} />
                       </div>
 
-                      <div>
-                        <p className="text-xs font-semibold text-gray-400">
+                      <div className="min-w-0">
+                        <p className="text-[10px] font-semibold text-slate-400 sm:text-xs">
                           {item.title}
                         </p>
-                        <h3 className="text-2xl font-extrabold text-gray-900 mt-1">
+                        <h3 className="mt-1 text-xl font-extrabold text-slate-900 sm:text-2xl">
                           {item.value}
                         </h3>
                       </div>
-
                     </div>
                   );
                 })}
-
               </section>
 
-              {/* Recent jobs */}
-              <section className="bg-white rounded-2xl border border-gray-100 shadow-sm mb-8 overflow-hidden">
-
-                <div className="p-6 sm:p-7 flex items-center justify-between border-b border-gray-100">
+              {/* Recent Jobs */}
+              <section className="mb-5 overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm sm:mb-7">
+                <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-4 sm:px-6 sm:py-5">
                   <div>
-                    <h3 className="text-lg font-extrabold text-gray-900">
+                    <h3 className="text-sm font-extrabold text-slate-800 sm:text-lg">
                       Recent Job Postings
                     </h3>
-                    <p className="text-sm text-gray-400 mt-1">
+                    <p className="mt-1 text-[10px] text-slate-400 sm:text-xs">
                       Latest opportunities added by recruiters
                     </p>
                   </div>
 
-                  <BriefcaseBusiness size={22} className="text-purple-500" />
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 sm:h-10 sm:w-10">
+                    <BriefcaseBusiness size={17} />
+                  </div>
                 </div>
 
                 <div className="overflow-x-auto">
-
-                  <table className="w-full text-left min-w-[650px]">
-
+                  <table className="w-full min-w-[600px] text-left">
                     <thead>
-                      <tr className="bg-gray-50 text-xs uppercase tracking-wider text-gray-400">
-                        <th className="px-7 py-4 font-bold">Job</th>
-                        <th className="px-7 py-4 font-bold">Recruiter</th>
-                        <th className="px-7 py-4 font-bold">Posted</th>
-                        <th className="px-7 py-4 font-bold">Status</th>
+                      <tr className="bg-slate-50 text-[10px] uppercase tracking-wider text-slate-400">
+                        <th className="px-5 py-3.5 font-bold sm:px-6">
+                          Job
+                        </th>
+                        <th className="px-5 py-3.5 font-bold sm:px-6">
+                          Recruiter
+                        </th>
+                        <th className="px-5 py-3.5 font-bold sm:px-6">
+                          Posted
+                        </th>
+                        <th className="px-5 py-3.5 font-bold sm:px-6">
+                          Status
+                        </th>
                       </tr>
                     </thead>
 
-                    <tbody className="divide-y divide-gray-50">
-
+                    <tbody className="divide-y divide-slate-50">
                       {(dashboard?.recentJobs || []).length > 0 ? (
                         dashboard.recentJobs.map((job) => (
-                          <tr key={job._id} className="hover:bg-gray-50/70">
-
-                            <td className="px-7 py-5">
-                              <p className="font-bold text-sm text-gray-800">
+                          <tr
+                            key={job._id}
+                            className="transition hover:bg-slate-50/70"
+                          >
+                            <td className="px-5 py-4 sm:px-6">
+                              <p className="text-xs font-bold text-slate-800 sm:text-sm">
                                 {job.title}
                               </p>
-                              <p className="text-xs text-gray-400 mt-1">
+                              <p className="mt-1 text-[10px] text-slate-400 sm:text-xs">
                                 {job.company}
                               </p>
                             </td>
 
-                            <td className="px-7 py-5 text-sm text-gray-600">
+                            <td className="px-5 py-4 text-xs text-slate-600 sm:px-6 sm:text-sm">
                               {job.recruiter?.name || "Recruiter"}
                             </td>
 
-                            <td className="px-7 py-5 text-sm text-gray-500">
+                            <td className="px-5 py-4 text-xs text-slate-500 sm:px-6 sm:text-sm">
                               {formatDate(job.createdAt)}
                             </td>
 
-                            <td className="px-7 py-5">
-                              <span className={`px-3 py-1.5 rounded-full text-xs font-bold ${getStatusStyle(job.status)}`}>
+                            <td className="px-5 py-4 sm:px-6">
+                              <span
+                                className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-bold sm:text-xs ${getStatusStyle(
+                                  job.status
+                                )}`}
+                              >
                                 {job.status || "Open"}
                               </span>
                             </td>
-
                           </tr>
                         ))
                       ) : (
                         <tr>
-                          <td colSpan="4" className="text-center py-10 text-sm text-gray-400">
+                          <td
+                            colSpan="4"
+                            className="py-10 text-center text-xs text-slate-400"
+                          >
                             No job postings available yet.
                           </td>
                         </tr>
                       )}
-
                     </tbody>
                   </table>
-
                 </div>
-
               </section>
 
-              {/* Recent applications */}
-              <section className="bg-white rounded-2xl border border-gray-100 shadow-sm mb-8 overflow-hidden">
-
-                <div className="p-6 sm:p-7 flex items-center justify-between border-b border-gray-100">
+              {/* Recent Applications */}
+              <section className="mb-5 overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm sm:mb-7">
+                <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-4 sm:px-6 sm:py-5">
                   <div>
-                    <h3 className="text-lg font-extrabold text-gray-900">
+                    <h3 className="text-sm font-extrabold text-slate-800 sm:text-lg">
                       Recent Applications
                     </h3>
-                    <p className="text-sm text-gray-400 mt-1">
+                    <p className="mt-1 text-[10px] text-slate-400 sm:text-xs">
                       Latest student applications
                     </p>
                   </div>
 
-                  <Users size={22} className="text-blue-500" />
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 sm:h-10 sm:w-10">
+                    <Users size={17} />
+                  </div>
                 </div>
 
                 <div className="overflow-x-auto">
-
-                  <table className="w-full text-left min-w-[650px]">
-
+                  <table className="w-full min-w-[650px] text-left">
                     <thead>
-                      <tr className="bg-gray-50 text-xs uppercase tracking-wider text-gray-400">
-                        <th className="px-7 py-4 font-bold">Student</th>
-                        <th className="px-7 py-4 font-bold">Job Applied</th>
-                        <th className="px-7 py-4 font-bold">Applied On</th>
-                        <th className="px-7 py-4 font-bold">Status</th>
+                      <tr className="bg-slate-50 text-[10px] uppercase tracking-wider text-slate-400">
+                        <th className="px-5 py-3.5 font-bold sm:px-6">
+                          Student
+                        </th>
+                        <th className="px-5 py-3.5 font-bold sm:px-6">
+                          Job Applied
+                        </th>
+                        <th className="px-5 py-3.5 font-bold sm:px-6">
+                          Applied On
+                        </th>
+                        <th className="px-5 py-3.5 font-bold sm:px-6">
+                          Status
+                        </th>
                       </tr>
                     </thead>
 
-                    <tbody className="divide-y divide-gray-50">
-
+                    <tbody className="divide-y divide-slate-50">
                       {(dashboard?.recentApplications || []).length > 0 ? (
                         dashboard.recentApplications.map((application) => (
-                          <tr key={application._id} className="hover:bg-gray-50/70">
-
-                            <td className="px-7 py-5">
+                          <tr
+                            key={application._id}
+                            className="transition hover:bg-slate-50/70"
+                          >
+                            <td className="px-5 py-4 sm:px-6">
                               <div className="flex items-center gap-3">
-
-                                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-100 to-purple-100 text-blue-700 flex items-center justify-center text-xs font-extrabold">
+                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-100 to-purple-100 text-xs font-extrabold text-blue-700">
                                   {getInitials(application.student?.name)}
                                 </div>
 
                                 <div>
-                                  <p className="font-bold text-sm text-gray-800">
+                                  <p className="text-xs font-bold text-slate-800 sm:text-sm">
                                     {application.student?.name || "Student"}
                                   </p>
-                                  <p className="text-xs text-gray-400 mt-1">
+                                  <p className="mt-1 text-[10px] text-slate-400 sm:text-xs">
                                     {application.student?.email || ""}
                                   </p>
                                 </div>
-
                               </div>
                             </td>
 
-                            <td className="px-7 py-5">
-                              <p className="text-sm font-semibold text-gray-700">
+                            <td className="px-5 py-4 sm:px-6">
+                              <p className="text-xs font-semibold text-slate-700 sm:text-sm">
                                 {application.job?.title || "Job unavailable"}
                               </p>
-                              <p className="text-xs text-gray-400 mt-1">
+                              <p className="mt-1 text-[10px] text-slate-400 sm:text-xs">
                                 {application.job?.company || ""}
                               </p>
                             </td>
 
-                            <td className="px-7 py-5 text-sm text-gray-500">
+                            <td className="px-5 py-4 text-xs text-slate-500 sm:px-6 sm:text-sm">
                               {formatDate(application.createdAt)}
                             </td>
 
-                            <td className="px-7 py-5">
-                              <span className={`px-3 py-1.5 rounded-full text-xs font-bold ${getStatusStyle(application.status)}`}>
+                            <td className="px-5 py-4 sm:px-6">
+                              <span
+                                className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-bold sm:text-xs ${getStatusStyle(
+                                  application.status
+                                )}`}
+                              >
                                 {application.status}
                               </span>
                             </td>
-
                           </tr>
                         ))
                       ) : (
                         <tr>
-                          <td colSpan="4" className="text-center py-10 text-sm text-gray-400">
+                          <td
+                            colSpan="4"
+                            className="py-10 text-center text-xs text-slate-400"
+                          >
                             No applications received yet.
                           </td>
                         </tr>
                       )}
-
                     </tbody>
                   </table>
-
                 </div>
-
               </section>
 
-              {/* Upcoming interviews */}
-              <section className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-
-                <div className="p-6 sm:p-7 border-b border-gray-100 flex items-center justify-between">
+              {/* Upcoming Interviews */}
+              <section className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
+                <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-4 sm:px-6 sm:py-5">
                   <div>
-                    <h3 className="text-lg font-extrabold text-gray-900">
+                    <h3 className="text-sm font-extrabold text-slate-800 sm:text-lg">
                       Upcoming Interviews
                     </h3>
-                    <p className="text-sm text-gray-400 mt-1">
+                    <p className="mt-1 text-[10px] text-slate-400 sm:text-xs">
                       Scheduled student interviews
                     </p>
                   </div>
 
-                  <CalendarDays size={22} className="text-purple-500" />
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 sm:h-10 sm:w-10">
+                    <CalendarDays size={17} />
+                  </div>
                 </div>
 
-                <div className="p-6 sm:p-7">
-
+                <div className="p-3 sm:p-6">
                   {(dashboard?.upcomingInterviewList || []).length > 0 ? (
-
-                    <div className="space-y-4">
-
+                    <div className="space-y-3">
                       {dashboard.upcomingInterviewList.map((interview) => (
                         <div
                           key={interview._id}
-                          className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-gray-50 border border-gray-100 hover:border-blue-100 transition"
+                          className="flex flex-col gap-3 rounded-xl border border-slate-100 bg-slate-50 p-3 transition hover:border-blue-100 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:rounded-2xl sm:p-4"
                         >
-
-                          <div className="flex items-center gap-4">
-
-                            <div className="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center">
-                              <CalendarDays size={22} />
+                          <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-purple-600 sm:h-12 sm:w-12">
+                              <CalendarDays size={20} />
                             </div>
 
-                            <div>
-                              <p className="font-bold text-sm text-gray-800">
-                                {interview.title || interview.job?.title || "Interview"}
+                            <div className="min-w-0">
+                              <p className="truncate text-xs font-bold text-slate-800 sm:text-sm">
+                                {interview.title ||
+                                  interview.job?.title ||
+                                  "Interview"}
                               </p>
 
-                              <p className="text-xs text-gray-500 mt-1">
+                              <p className="mt-1 truncate text-[10px] text-slate-500 sm:text-xs">
                                 {interview.student?.name || "Student"} ·{" "}
-                                {interview.company || interview.job?.company || "Company"}
+                                {interview.company ||
+                                  interview.job?.company ||
+                                  "Company"}
                               </p>
 
-                              <p className="text-xs text-gray-400 mt-1">
-                                Recruiter: {interview.recruiter?.name || "Recruiter"}
+                              <p className="mt-1 truncate text-[10px] text-slate-400 sm:text-xs">
+                                Recruiter:{" "}
+                                {interview.recruiter?.name || "Recruiter"}
                               </p>
                             </div>
-
                           </div>
 
-                          <div className="sm:text-right">
-
-                            <p className="text-sm font-bold text-gray-700">
+                          <div className="flex items-center justify-between gap-3 sm:block sm:shrink-0 sm:text-right">
+                            <p className="text-xs font-bold text-slate-700 sm:text-sm">
                               {formatDate(interview.date)}
                             </p>
 
-                            <span className={`inline-block mt-2 px-3 py-1 rounded-full text-xs font-bold ${getStatusStyle(interview.status)}`}>
+                            <span
+                              className={`inline-block rounded-full px-2.5 py-1 text-[10px] font-bold sm:mt-2 sm:text-xs ${getStatusStyle(
+                                interview.status
+                              )}`}
+                            >
                               {interview.status}
                             </span>
-
                           </div>
-
                         </div>
                       ))}
-
                     </div>
-
                   ) : (
-
-                    <div className="text-center py-10">
-                      <div className="w-14 h-14 mx-auto rounded-2xl bg-blue-50 text-blue-500 flex items-center justify-center">
-                        <CalendarDays size={25} />
+                    <div className="py-8 text-center sm:py-10">
+                      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-500 sm:h-14 sm:w-14">
+                        <CalendarDays size={23} />
                       </div>
 
-                      <p className="font-bold text-gray-700 mt-4">
+                      <p className="mt-3 text-sm font-bold text-slate-700">
                         No upcoming interviews
                       </p>
 
-                      <p className="text-sm text-gray-400 mt-1">
+                      <p className="mt-1 text-xs text-slate-400">
                         Scheduled interviews will appear here.
                       </p>
                     </div>
-
                   )}
-
                 </div>
-
               </section>
-
             </>
           )}
 
-          <footer className="text-center text-xs text-gray-400 py-10">
+          <footer className="py-7 text-center text-[10px] text-slate-400 sm:py-10 sm:text-xs">
             © 2026 PlaceSync · Placement Management System
           </footer>
-
         </div>
       </main>
-
     </div>
   );
 }

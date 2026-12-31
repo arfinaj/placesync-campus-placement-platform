@@ -11,9 +11,7 @@ function Landing() {
     <>
       <Navbar />
        <Hero />
-       <Features/>
-       <Companies/>
-       <About/>
+       
     </>
   );
 }

@@ -1,11 +1,10 @@
+
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
-  ArrowUpRight,
   GraduationCap,
   BrainCircuit,
-  FileSearch,
   Target,
   BriefcaseBusiness,
   Users,
@@ -23,13 +22,13 @@ import {
   Sparkles,
   Layers3,
   GitBranch,
-  BellRing,
   BadgeCheck,
+  Puzzle,
 } from "lucide-react";
 import Navbar from "../../layouts/Navbar";
 
 const reveal = {
-  hidden: { opacity: 0, y: 35 },
+  hidden: { opacity: 0, y: 25 },
   visible: { opacity: 1, y: 0 },
 };
 
@@ -254,10 +253,16 @@ function Features() {
     },
   ];
 
-  const FeatureGroup = ({ label, heading, description, items, reverse }) => (
-    <section className="px-6 py-20 lg:px-10">
+  const FeatureGroup = ({
+    label,
+    heading,
+    description,
+    items,
+    reverse,
+  }) => (
+    <section className="px-4 py-14 sm:px-6 sm:py-16 lg:px-10 lg:py-20">
       <div
-        className={`mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-2 lg:gap-20 ${
+        className={`mx-auto grid max-w-7xl items-start gap-9 lg:grid-cols-2 lg:gap-20 ${
           reverse ? "lg:[&>*:first-child]:order-2" : ""
         }`}
       >
@@ -269,20 +274,20 @@ function Features() {
           transition={{ duration: 0.7 }}
           className="lg:sticky lg:top-28"
         >
-          <span className="inline-flex rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-blue-700">
+          <span className="inline-flex rounded-full border border-blue-100 bg-blue-50 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-blue-700 sm:px-4 sm:text-xs">
             {label}
           </span>
 
-          <h2 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl">
+          <h2 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:mt-6 sm:text-4xl lg:text-5xl">
             {heading}
           </h2>
 
-          <p className="mt-6 max-w-xl text-lg leading-8 text-slate-500">
+          <p className="mt-4 max-w-xl text-sm leading-7 text-slate-500 sm:mt-6 sm:text-base sm:leading-8">
             {description}
           </p>
 
-          <div className="mt-8 flex items-center gap-3 text-sm font-semibold text-blue-600">
-            <CheckCircle2 size={19} />
+          <div className="mt-6 flex items-center gap-3 text-xs font-semibold text-blue-600 sm:mt-8 sm:text-sm">
+            <CheckCircle2 size={18} className="shrink-0" />
             Designed around real placement workflows
           </div>
         </motion.div>
@@ -292,7 +297,7 @@ function Features() {
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
           variants={stagger}
-          className="space-y-5"
+          className="space-y-4 sm:space-y-5"
         >
           {items.map((item, index) => {
             const Icon = item.icon;
@@ -302,37 +307,38 @@ function Features() {
                 key={item.title}
                 variants={reveal}
                 transition={{ duration: 0.55 }}
-                whileHover={{ y: -5 }}
-                className="group rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm transition-all duration-300 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-100/40 sm:p-8"
+                whileHover={{ y: -4 }}
+                className="group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-300 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-100/40 sm:rounded-3xl sm:p-7 lg:p-8"
               >
-                <div className="flex items-start gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-50 to-purple-50 text-blue-600 transition duration-300 group-hover:scale-110">
-                    <Icon size={23} />
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-50 to-purple-50 text-blue-600 transition duration-300 group-hover:scale-110 sm:h-12 sm:w-12 sm:rounded-2xl">
+                    <Icon size={21} />
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <div className="mb-2 flex items-center justify-between gap-3">
-                      <h3 className="text-lg font-bold text-slate-800">
+                    <div className="mb-2 flex items-start justify-between gap-2 sm:gap-3">
+                      <h3 className="text-base font-bold leading-6 text-slate-800 sm:text-lg">
                         {item.title}
                       </h3>
-                      <span className="text-xs font-bold text-slate-300">
+
+                      <span className="shrink-0 text-[10px] font-bold text-slate-300 sm:text-xs">
                         0{index + 1}
                       </span>
                     </div>
 
-                    <p className="text-sm leading-7 text-slate-500">
+                    <p className="text-xs leading-6 text-slate-500 sm:text-sm sm:leading-7">
                       {item.description}
                     </p>
 
-                    <ul className="mt-5 space-y-3">
+                    <ul className="mt-4 space-y-2.5 sm:mt-5 sm:space-y-3">
                       {item.points.map((point) => (
                         <li
                           key={point}
-                          className="flex items-start gap-2.5 text-sm text-slate-600"
+                          className="flex items-start gap-2.5 text-xs leading-5 text-slate-600 sm:text-sm"
                         >
                           <CheckCircle2
-                            size={16}
-                            className="mt-0.5 shrink-0 text-green-500"
+                            size={15}
+                            className="mt-0.5 shrink-0 text-green-500 sm:h-4 sm:w-4"
                           />
                           {point}
                         </li>
@@ -351,23 +357,24 @@ function Features() {
   return (
     <div className="min-h-screen overflow-hidden bg-[#F8F9FF] text-slate-800">
       <header className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/85 backdrop-blur-xl">
-        <Navbar/>
+        <Navbar />
       </header>
 
       <main>
-        <section className="relative overflow-hidden px-6 pb-24 pt-24 lg:px-10 lg:pb-32 lg:pt-32">
+        {/* Hero Section */}
+        <section className="relative overflow-hidden px-4 pb-16 pt-16 sm:px-6 sm:pb-20 sm:pt-20 lg:px-10 lg:pb-32 lg:pt-32">
           <motion.div
             initial={{ opacity: 0, scale: 0.7 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.2 }}
-            className="pointer-events-none absolute -left-40 top-0 h-[450px] w-[450px] rounded-full bg-blue-200/40 blur-[120px]"
+            className="pointer-events-none absolute -left-40 top-0 h-[350px] w-[350px] rounded-full bg-blue-200/40 blur-[110px] sm:h-[450px] sm:w-[450px]"
           />
 
           <motion.div
             initial={{ opacity: 0, scale: 0.7 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.2, delay: 0.2 }}
-            className="pointer-events-none absolute -right-32 bottom-0 h-[450px] w-[450px] rounded-full bg-purple-200/40 blur-[120px]"
+            className="pointer-events-none absolute -right-32 bottom-0 h-[350px] w-[350px] rounded-full bg-purple-200/40 blur-[110px] sm:h-[450px] sm:w-[450px]"
           />
 
           <div className="relative mx-auto max-w-5xl text-center">
@@ -375,9 +382,9 @@ function Features() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="mx-auto inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2 text-sm font-semibold text-blue-700 shadow-sm"
+              className="mx-auto inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-3 py-2 text-[11px] font-semibold text-blue-700 shadow-sm sm:px-4 sm:text-sm"
             >
-              <Sparkles size={16} />
+              <Sparkles size={15} />
               Explore the PlaceSync Ecosystem
             </motion.div>
 
@@ -385,10 +392,10 @@ function Features() {
               initial={{ opacity: 0, y: 35 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.15 }}
-              className="mt-8 text-5xl font-extrabold leading-[1.12] tracking-tight text-slate-900 sm:text-6xl lg:text-7xl"
+              className="mt-6 text-4xl font-extrabold leading-[1.13] tracking-tight text-slate-900 sm:mt-8 sm:text-5xl lg:text-6xl xl:text-7xl"
             >
               More Than a Placement Portal.
-              <span className="mt-3 block bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
+              <span className="mt-2 block bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent sm:mt-3">
                 A Complete Hiring Ecosystem.
               </span>
             </motion.h1>
@@ -397,7 +404,7 @@ function Features() {
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="mx-auto mt-8 max-w-3xl text-lg leading-8 text-slate-500"
+              className="mx-auto mt-5 max-w-3xl text-sm leading-7 text-slate-500 sm:mt-7 sm:text-base sm:leading-8 lg:text-lg"
             >
               From preparing a student's resume to coordinating interviews
               and managing recruitment activities, discover how PlaceSync
@@ -409,29 +416,30 @@ function Features() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.45 }}
-              className="mt-10 flex flex-wrap justify-center gap-4"
+              className="mt-7 flex flex-col justify-center gap-3 sm:mt-10 sm:flex-row sm:gap-4"
             >
               <a
                 href="#student-tools"
-                className="rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-7 py-4 text-sm font-bold text-white shadow-lg shadow-blue-200 transition hover:-translate-y-1 hover:shadow-xl"
+                className="rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-200 transition hover:-translate-y-1 hover:shadow-xl sm:px-7 sm:py-4"
               >
                 Explore Capabilities
-                <ArrowRight size={17} className="ml-2 inline" />
+                <ArrowRight size={16} className="ml-2 inline" />
               </a>
 
               <a
                 href="#workflow"
-                className="rounded-xl border border-slate-200 bg-white px-7 py-4 text-sm font-bold text-slate-700 transition hover:-translate-y-1 hover:border-blue-200 hover:text-blue-600"
+                className="rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-bold text-slate-700 transition hover:-translate-y-1 hover:border-blue-200 hover:text-blue-600 sm:px-7 sm:py-4"
               >
                 See How It Works
               </a>
             </motion.div>
 
+            {/* Workspace Overview */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
-              className="mx-auto mt-16 grid max-w-3xl grid-cols-3 divide-x divide-slate-200 rounded-3xl border border-white bg-white/80 p-6 shadow-xl shadow-indigo-100/40 backdrop-blur-sm"
+              className="mx-auto mt-10 grid max-w-3xl grid-cols-3 divide-x divide-slate-200 rounded-2xl border border-white bg-white/80 p-3 shadow-xl shadow-indigo-100/40 backdrop-blur-sm sm:mt-16 sm:rounded-3xl sm:p-6"
             >
               {[
                 { icon: GraduationCap, label: "Student Workspace" },
@@ -443,12 +451,13 @@ function Features() {
                 return (
                   <div
                     key={item.label}
-                    className="flex flex-col items-center gap-3 px-2 text-center"
+                    className="flex flex-col items-center gap-2 px-1 text-center sm:gap-3 sm:px-2"
                   >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                      <Icon size={22} />
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 sm:h-11 sm:w-11">
+                      <Icon size={19} />
                     </div>
-                    <p className="text-xs font-bold leading-5 text-slate-600 sm:text-sm">
+
+                    <p className="text-[10px] font-bold leading-4 text-slate-600 sm:text-sm sm:leading-5">
                       {item.label}
                     </p>
                   </div>
@@ -458,6 +467,7 @@ function Features() {
           </div>
         </section>
 
+        {/* Student Features */}
         <div id="student-tools" className="scroll-mt-24">
           <FeatureGroup
             label="01 / Student Experience"
@@ -467,7 +477,8 @@ function Features() {
           />
         </div>
 
-        <div className="border-y border-slate-100 bg-white scroll-mt-24">
+        {/* Recruiter Features */}
+        <div className="scroll-mt-24 border-y border-slate-100 bg-white">
           <FeatureGroup
             label="02 / Recruiter Experience"
             heading="Make every hiring decision more organised."
@@ -477,6 +488,7 @@ function Features() {
           />
         </div>
 
+        {/* TPO Features */}
         <section className="scroll-mt-24" id="tpo-tools">
           <FeatureGroup
             label="03 / Placement Officer Experience"
@@ -486,9 +498,10 @@ function Features() {
           />
         </section>
 
+        {/* Workflow */}
         <section
           id="workflow"
-          className="scroll-mt-20 bg-white px-6 py-24 lg:px-10"
+          className="scroll-mt-20 bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24"
         >
           <div className="mx-auto max-w-7xl">
             <motion.div
@@ -497,21 +510,21 @@ function Features() {
               viewport={{ once: true }}
               variants={reveal}
               transition={{ duration: 0.7 }}
-              className="mx-auto mb-16 max-w-3xl text-center"
+              className="mx-auto mb-10 max-w-3xl text-center sm:mb-16"
             >
-              <span className="inline-flex items-center gap-2 rounded-full bg-purple-50 px-4 py-2 text-xs font-bold uppercase tracking-widest text-purple-700">
-                <Workflow size={15} />
+              <span className="inline-flex items-center gap-2 rounded-full bg-purple-50 px-3 py-2 text-[10px] font-bold uppercase tracking-widest text-purple-700 sm:px-4 sm:text-xs">
+                <Workflow size={14} />
                 The recruitment lifecycle
               </span>
 
-              <h2 className="mt-6 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+              <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:mt-6 sm:text-4xl lg:text-5xl">
                 From First Application
                 <span className="mt-2 block bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                   To Final Selection.
                 </span>
               </h2>
 
-              <p className="mt-5 text-lg leading-8 text-slate-500">
+              <p className="mt-4 text-sm leading-7 text-slate-500 sm:mt-5 sm:text-base sm:leading-8 lg:text-lg">
                 A structured journey that connects recruiters and students
                 through the important stages of campus recruitment.
               </p>
@@ -522,7 +535,7 @@ function Features() {
               whileInView="visible"
               viewport={{ once: true, amount: 0.15 }}
               variants={stagger}
-              className="grid gap-5 md:grid-cols-5"
+              className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5"
             >
               {workflow.map((step, index) => {
                 const Icon = step.icon;
@@ -532,29 +545,32 @@ function Features() {
                     key={step.number}
                     variants={reveal}
                     transition={{ duration: 0.6 }}
-                    className="relative rounded-3xl border border-slate-100 bg-[#FAFBFF] p-6 transition-all duration-300 hover:-translate-y-2 hover:border-blue-100 hover:bg-white hover:shadow-xl hover:shadow-blue-100/40"
+                    className="relative rounded-2xl border border-slate-100 bg-[#FAFBFF] p-5 transition-all duration-300 hover:-translate-y-2 hover:border-blue-100 hover:bg-white hover:shadow-xl hover:shadow-blue-100/40 sm:rounded-3xl sm:p-6"
                   >
-                    <div className="mb-6 flex items-center justify-between">
-                      <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${step.color}`}>
-                        <Icon size={23} />
+                    <div className="mb-5 flex items-center justify-between sm:mb-6">
+                      <div
+                        className={`flex h-10 w-10 items-center justify-center rounded-xl sm:h-12 sm:w-12 sm:rounded-2xl ${step.color}`}
+                      >
+                        <Icon size={21} />
                       </div>
-                      <span className="text-2xl font-black text-slate-200">
+
+                      <span className="text-xl font-black text-slate-200 sm:text-2xl">
                         {step.number}
                       </span>
                     </div>
 
-                    <h3 className="text-base font-bold text-slate-800">
+                    <h3 className="text-sm font-bold text-slate-800 sm:text-base">
                       {step.title}
                     </h3>
 
-                    <p className="mt-3 text-sm leading-6 text-slate-500">
+                    <p className="mt-2 text-xs leading-6 text-slate-500 sm:mt-3 sm:text-sm">
                       {step.description}
                     </p>
 
                     {index !== workflow.length - 1 && (
                       <ArrowRight
                         size={18}
-                        className="absolute -right-3 top-10 z-10 hidden text-blue-300 md:block"
+                        className="absolute -right-3 top-10 z-10 hidden text-blue-300 lg:block"
                       />
                     )}
                   </motion.div>
@@ -564,7 +580,8 @@ function Features() {
           </div>
         </section>
 
-        <section className="px-6 py-24 lg:px-10">
+        {/* Benefits */}
+        <section className="px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
           <div className="mx-auto max-w-7xl">
             <motion.div
               initial="hidden"
@@ -572,13 +589,13 @@ function Features() {
               viewport={{ once: true }}
               variants={reveal}
               transition={{ duration: 0.7 }}
-              className="mx-auto mb-14 max-w-3xl text-center"
+              className="mx-auto mb-10 max-w-3xl text-center sm:mb-14"
             >
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-600 sm:text-sm">
                 Why PlaceSync
               </p>
 
-              <h2 className="mt-4 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
                 Built Around the Real
                 <span className="mt-2 block bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                   Challenges of Campus Hiring.
@@ -591,7 +608,7 @@ function Features() {
               whileInView="visible"
               viewport={{ once: true, amount: 0.15 }}
               variants={stagger}
-              className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+              className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4"
             >
               {benefits.map((benefit) => {
                 const Icon = benefit.icon;
@@ -601,18 +618,18 @@ function Features() {
                     key={benefit.title}
                     variants={reveal}
                     transition={{ duration: 0.55 }}
-                    whileHover={{ y: -7 }}
-                    className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm transition-shadow hover:shadow-xl hover:shadow-indigo-100/40"
+                    whileHover={{ y: -5 }}
+                    className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-shadow hover:shadow-xl hover:shadow-indigo-100/40 sm:rounded-3xl sm:p-7"
                   >
-                    <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-50 to-purple-50 text-blue-600">
-                      <Icon size={24} />
+                    <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-50 to-purple-50 text-blue-600 sm:mb-6 sm:h-12 sm:w-12 sm:rounded-2xl">
+                      <Icon size={22} />
                     </div>
 
-                    <h3 className="text-lg font-bold text-slate-800">
+                    <h3 className="text-base font-bold text-slate-800 sm:text-lg">
                       {benefit.title}
                     </h3>
 
-                    <p className="mt-3 text-sm leading-7 text-slate-500">
+                    <p className="mt-2 text-xs leading-6 text-slate-500 sm:mt-3 sm:text-sm sm:leading-7">
                       {benefit.description}
                     </p>
                   </motion.div>
@@ -622,41 +639,43 @@ function Features() {
           </div>
         </section>
 
-        <section className="px-6 pb-24 lg:px-10">
+        {/* CTA */}
+        <section className="px-4 pb-16 sm:px-6 sm:pb-20 lg:px-10 lg:pb-24">
           <motion.div
-            initial={{ opacity: 0, y: 35 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-8 py-16 text-center shadow-2xl shadow-indigo-200 sm:px-16"
+            className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-5 py-12 text-center shadow-2xl shadow-indigo-200 sm:rounded-[32px] sm:px-10 sm:py-16 lg:px-16"
           >
             <div className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
+
             <div className="pointer-events-none absolute -bottom-24 -right-20 h-72 w-72 rounded-full bg-cyan-300/20 blur-3xl" />
 
             <div className="relative z-10">
-              <Sparkles className="mx-auto mb-6 text-cyan-200" size={36} />
+              <Puzzle className="mx-auto mb-5 text-cyan-200 sm:mb-6" size={32} />
 
-              <h2 className="text-3xl font-extrabold text-white sm:text-5xl">
+              <h2 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">
                 Ready to Experience Smarter Placements?
               </h2>
 
-              <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-blue-100">
+              <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-blue-100 sm:mt-5 sm:text-base sm:leading-8 lg:text-lg">
                 Join a connected placement ecosystem built to bring
                 students, recruiters and placement officers together.
               </p>
 
-              <div className="mt-9 flex flex-wrap justify-center gap-4">
+              <div className="mt-7 flex flex-col justify-center gap-3 sm:mt-9 sm:flex-row sm:gap-4">
                 <Link
                   to="/register"
-                  className="inline-flex items-center gap-3 rounded-xl bg-white px-8 py-4 font-bold text-blue-700 shadow-lg transition hover:-translate-y-1 hover:bg-blue-50"
+                  className="inline-flex items-center justify-center gap-3 rounded-xl bg-white px-7 py-3.5 text-sm font-bold text-blue-700 shadow-lg transition hover:-translate-y-1 hover:bg-blue-50 sm:px-8 sm:py-4"
                 >
                   Get Started
-                  <ArrowRight size={18} />
+                  <ArrowRight size={17} />
                 </Link>
 
                 <Link
                   to="/"
-                  className="rounded-xl border border-white/40 px-8 py-4 font-semibold text-white transition hover:bg-white/10"
+                  className="rounded-xl border border-white/40 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10 sm:px-8 sm:py-4"
                 >
                   Back to Home
                 </Link>
@@ -666,18 +685,20 @@ function Features() {
         </section>
       </main>
 
-      <footer className="border-t border-slate-200 bg-white px-6 py-8">
+      {/* Footer */}
+      <footer className="border-t border-slate-200 bg-white px-4 py-7 sm:px-6 sm:py-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
           <Link to="/" className="flex items-center gap-2">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 text-white">
               <BriefcaseBusiness size={18} />
             </div>
+
             <span className="text-lg font-extrabold text-slate-800">
               PlaceSync
             </span>
           </Link>
 
-          <p className="text-center text-sm text-slate-400">
+          <p className="text-center text-xs text-slate-400 sm:text-sm">
             Connecting talent with opportunity. © {new Date().getFullYear()} PlaceSync.
           </p>
         </div>
