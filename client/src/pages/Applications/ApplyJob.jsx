@@ -108,7 +108,7 @@ function ApplyJob() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          `${API_URL}/api/applications`,
+          `${API_URL}/api/jobs/${jobId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -166,7 +166,7 @@ function ApplyJob() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-       `${API_URL}/api/jobs/${jobId}`,
+      `${API_URL}/api/applications`,
         {
           method: "POST",
           headers: {
