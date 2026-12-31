@@ -102,38 +102,68 @@ function ApplyJob() {
   ];
 
   // Fetch job details
-  useEffect(() => {
-    const fetchJob = async () => {
-      try {
-        const token = localStorage.getItem("token");
+ useEffect(() => {
+  const fetchJob = async () => {
+    try {
+      const token = localStorage.getItem("token");
 
-        const response = await fetch(
-          `${API_URL}/api/jobs/${jobId}`,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
+      console.log("Fetching job ID:", jobId);
+      console.log("API URL:", API_URL);
 
-        const data = await response.json();
-
-        if (!response.ok) {
-          setError(data.message || "Failed to load job");
-          return;
-        }
-
-        setJob(data.job);
-      } catch (error) {
-        console.error(error);
-        setError("Something went wrong");
-      } finally {
-        setLoading(false);
+      if (!jobId) {
+        setError("Job ID is missing. Please go back and select a job.");
+        return;
       }
-    };
 
-    fetchJob();
-  }, [jobId]);
+      const response = await fetch(
+        `${API_URL}/api/jobs/${jobId}`,
+        {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      console.log("Job response status:", response.status);
+
+      const contentType = response.headers.get("content-type") || "";
+
+      if (!contentType.includes("application/json")) {
+        const text = await response.text();
+
+        console.error("Unexpected server response:", text);
+
+        setError(`Server error while loading job (${response.status}).`);
+        return;
+      }
+
+      const data = await response.json();
+
+      console.log("Job response data:", data);
+
+      if (!response.ok) {
+        setError(data.message || "Failed to load job details.");
+        return;
+      }
+
+      if (!data.job) {
+        setError("Job details were not found in the server response.");
+        return;
+      }
+
+      setJob(data.job);
+
+    } catch (error) {
+      console.error("Fetch job error:", error);
+      setError("Unable to connect to the server. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  fetchJob();
+}, [jobId]);
 
   const handleLogout = () => {
     localStorage.removeItem("token");
