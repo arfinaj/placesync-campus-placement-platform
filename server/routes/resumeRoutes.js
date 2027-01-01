@@ -54,13 +54,19 @@ router.post("/analyze", upload.single("resume"), async (req, res) => {
 
     console.log("2. Sending request to Python API");
 
-    const response = await fetch(
-      "http://127.0.0.1:8000/analyze",
-      {
-        method: "POST",
-        body: formData,
-      }
-    );
+   const RESUME_ENGINE_URL = process.env.RESUME_ENGINE_URL;
+
+if (!RESUME_ENGINE_URL) {
+  throw new Error("RESUME_ENGINE_URL is not configured.");
+}
+
+const response = await fetch(
+  `${RESUME_ENGINE_URL}/analyze`,
+  {
+    method: "POST",
+    body: formData,
+  }
+);
 
     console.log("3. Python responded with status:", response.status);
 
