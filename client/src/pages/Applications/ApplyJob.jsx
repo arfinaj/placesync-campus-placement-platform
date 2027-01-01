@@ -103,7 +103,14 @@ function ApplyJob() {
 
   // Fetch job details
  
+
 useEffect(() => {
+  if (!jobId) {
+    setError("Job ID is missing. Please return to the jobs page.");
+    setLoading(false);
+    return;
+  }
+
   const controller = new AbortController();
 
   const fetchJob = async () => {
@@ -111,48 +118,74 @@ useEffect(() => {
     setError("");
     setJob(null);
 
+    const baseURL = (API_URL || "").replace(/\/+$/, "");
+
+    if (!baseURL) {
+      setError("Backend URL is not configured.");
+      setLoading(false);
+      return;
+    }
+
+    const url = `${baseURL}/api/jobs/${encodeURIComponent(jobId)}`;
+
     try {
-      if (!jobId) {
-        throw new Error("Job ID is missing.");
+      console.log("Fetching job:", url);
+
+      const response = await fetch(url, {
+        method: "GET",
+        headers: {
+          Accept: "application/json",
+        },
+        signal: controller.signal,
+        cache: "no-store",
+      });
+
+      // Read response as text first to avoid JSON parsing crashes.
+      const responseText = await response.text();
+
+      let data;
+
+      try {
+        data = JSON.parse(responseText);
+      } catch {
+        throw new Error(
+          `Server returned an invalid response (${response.status}). Please try again.`
+        );
       }
 
-      const baseURL = (API_URL || "").replace(/\/+$/, "");
-
-      if (!baseURL) {
-        throw new Error("API URL is not configured.");
-      }
-
-      console.log("Fetching job:", `${baseURL}/api/jobs/${jobId}`);
-
-      const response = await fetch(
-        `${baseURL}/api/jobs/${jobId}`,
-        {
-          method: "GET",
-          headers: {
-            Accept: "application/json",
-          },
-          signal: controller.signal,
-        }
-      );
-
-      const data = await response.json();
-
-      console.log("Job API response:", response.status, data);
+      console.log("Job API response:", data);
 
       if (!response.ok) {
-        throw new Error(data.message || `Server error: ${response.status}`);
+        throw new Error(
+          data.message || `Unable to fetch job (${response.status}).`
+        );
       }
 
-      if (!data.success || !data.job) {
-        throw new Error("Job details were not returned by the server.");
+      if (data.success !== true || !data.job) {
+        throw new Error(
+          data.message || "The requested job could not be found."
+        );
+      }
+
+      // Validate the important job properties.
+      if (!data.job._id || !data.job.title) {
+        throw new Error("The job information returned by the server is incomplete.");
       }
 
       setJob(data.job);
+      setError("");
     } catch (err) {
-      if (err.name === "AbortError") return;
+      if (err.name === "AbortError") {
+        return;
+      }
 
-      console.error("Fetch job error:", err);
-      setError(err.message || "Unable to load job details.");
+      console.error("Job fetching failed:", err);
+
+      setError(
+        err instanceof TypeError
+          ? "Unable to connect to the server. Please check your internet connection and try again."
+          : err.message || "Unable to load job details."
+      );
     } finally {
       if (!controller.signal.aborted) {
         setLoading(false);
@@ -162,8 +195,11 @@ useEffect(() => {
 
   fetchJob();
 
-  return () => controller.abort();
+  return () => {
+    controller.abort();
+  };
 }, [jobId]);
+
 
 
   const handleLogout = () => {
