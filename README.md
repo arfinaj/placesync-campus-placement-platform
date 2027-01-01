@@ -1,4 +1,6 @@
-## Engineering Smarter Campus Recruitment
+## Engineering smarter recruitment through full-stack architecture, machine learning, and unified hiring workflows.
+
+**[🌐 Live Demo](https://placesync-connect.vercel.app/) | [💻 Source Code](https://github.com/arfinaj/placesync-campus-placement-platform)**
 
 PlaceSync connects students, recruiters, and Training and Placement Officers (TPOs) through a centralized platform for managing campus recruitment.
 
