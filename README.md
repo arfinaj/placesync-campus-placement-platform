@@ -1,4 +1,4 @@
-## Engineering smarter recruitment through full-stack architecture, machine learning, and unified hiring workflows.
+## Engineering an end-to-end recruitment system through full-stack architecture and integrated machine learning services.
 
 **[🌐 Live Demo](https://placesync-connect.vercel.app/) | [💻 Source Code](https://github.com/arfinaj/placesync-campus-placement-platform)**
 
