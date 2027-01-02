@@ -3,14 +3,10 @@ import { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import {
   BriefcaseBusiness,
-  LayoutDashboard,
-  Search,
-  FileText,
-  UserRound,
-  Sparkles,
   Menu,
   X,
   LogOut,
+  Sparkles,
   GraduationCap,
   Code2,
   ArrowUpRight,
@@ -68,33 +64,22 @@ function MyProfile() {
     navigate("/login");
   };
 
-  const navItems = [
+  const navigationItems = [
+    { name: "Dashboard", icon: "⌂", path: "/student/dashboard" },
+    { name: "Explore Jobs", icon: "⌕", path: "/student/jobs" },
+    { name: "Applications", icon: "▤", path: "/student/my-applications" },
+    { name: "My Profile", icon: "◉", path: "/student/me" },
     {
-      label: "Dashboard",
-      path: "/student/dashboard",
-      icon: LayoutDashboard,
-    },
-    {
-      label: "Explore Jobs",
-      path: "/student/jobs",
-      icon: Search,
-    },
-    {
-      label: "Applications",
-      path: "/student/my-applications",
-      icon: FileText,
-    },
-    {
-      label: "My Profile",
-      path: "/student/me",
-      icon: UserRound,
-    },
-    {
-      label: "Resume Intelligence",
+      name: "Resume Intelligence",
+      icon: "✦",
       path: "/student/analyze-resume",
-      icon: Sparkles,
     },
   ];
+
+  const handleNavigation = (path) => {
+    setIsSidebarOpen(false);
+    navigate(path);
+  };
 
   const skills = Array.isArray(profile?.skills)
     ? profile.skills
@@ -115,93 +100,87 @@ function MyProfile() {
 
   const Sidebar = () => (
     <aside
-      className={`fixed left-0 top-0 z-50 flex h-[100dvh] w-[210px] shrink-0 flex-col overflow-hidden border-r border-[#E9EDF7] bg-white px-3 py-2 shadow-[4px_0_25px_rgba(31,54,100,0.08)] transition-transform duration-300 min-[380px]:w-[230px] sm:w-64 sm:p-5 md:translate-x-0 md:w-64 ${
+      className={`fixed inset-y-0 left-0 z-50 flex h-[100dvh] w-[210px] flex-col overflow-hidden border-r border-[#E9EDF7] bg-white px-3 py-2 shadow-[4px_0_25px_rgba(31,54,100,0.08)] transition-transform duration-300 ease-in-out min-[380px]:w-[230px] sm:w-64 sm:px-5 sm:py-4 md:z-30 md:translate-x-0 md:shadow-[4px_0_25px_rgba(31,54,100,0.03)] ${
         isSidebarOpen ? "translate-x-0" : "-translate-x-full"
       }`}
     >
       {/* Branding */}
-      <div className="mb-5 shrink-0 sm:mb-9">
-        <div className="flex items-center justify-between">
-          <div className="flex min-w-0 items-center gap-2">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-500 text-white shadow-md shadow-indigo-200 sm:h-10 sm:w-10">
-              <BriefcaseBusiness size={19} />
+      <div className="mb-3 flex shrink-0 items-center justify-between min-[380px]:mb-4 sm:mb-7">
+        <div>
+          <div className="flex items-center gap-2">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-500 text-white shadow-sm min-[380px]:h-8 min-[380px]:w-8 sm:h-9 sm:w-9 sm:rounded-xl">
+              <BriefcaseBusiness size={15} />
             </div>
-
-            <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+            <h1 className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">
               Place
               <span className="bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-600 bg-clip-text text-transparent">
                 Sync
               </span>
             </h1>
           </div>
-
-          <button
-            onClick={() => setIsSidebarOpen(false)}
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 md:hidden"
-            aria-label="Close sidebar"
-          >
-            <X size={19} />
-          </button>
+          <p className="mt-1 pl-1 text-[8px] uppercase tracking-[0.13em] text-slate-400 sm:text-[10px] sm:tracking-[0.16em]">
+            Student workspace
+          </p>
         </div>
-
-        <p className="mt-1.5 pl-1 text-[9px] uppercase tracking-[0.16em] text-slate-400 sm:mt-2 sm:text-xs">
-          Student workspace
-        </p>
+        <button
+          type="button"
+          onClick={() => setIsSidebarOpen(false)}
+          className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 md:hidden"
+          aria-label="Close sidebar"
+        >
+          <X size={17} />
+        </button>
       </div>
 
-      <p className="mb-2 shrink-0 pl-2 text-[9px] font-bold uppercase tracking-[0.18em] text-slate-400 sm:mb-3 sm:text-[10px]">
-        Workspace
-      </p>
-
       {/* Navigation */}
-      <nav className="flex shrink-0 flex-col gap-1 sm:gap-2">
-        {navItems.map((item) => {
-          const isActive = location.pathname === item.path;
-          const Icon = item.icon;
+      <div className="shrink-0">
+        <p className="mb-1.5 px-2 text-[9px] font-bold uppercase tracking-[0.15em] text-slate-400 sm:mb-3 sm:text-[10px]">
+          Workspace
+        </p>
+        <nav className="space-y-1 sm:space-y-1.5">
+          {navigationItems.map((item) => {
+            const isActive = item.path === location.pathname;
+            return (
+              <button
+                key={item.name}
+                type="button"
+                onClick={() => handleNavigation(item.path)}
+                className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[11px] transition min-[380px]:py-2.5 min-[380px]:text-xs sm:gap-3 sm:rounded-xl sm:px-3 sm:py-2.5 sm:text-[13px] ${
+                  isActive
+                    ? "border border-blue-100 bg-gradient-to-r from-blue-50 to-purple-50 font-semibold text-blue-700 shadow-sm"
+                    : "text-slate-500 hover:bg-blue-50 hover:text-blue-700"
+                }`}
+              >
+                <span className="w-4 text-center text-sm sm:w-5 sm:text-lg">
+                  {item.icon}
+                </span>
+                <span className="flex-1">{item.name}</span>
+                {isActive && (
+                  <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
+                )}
+              </button>
+            );
+          })}
+        </nav>
+      </div>
 
-          return (
-            <button
-              key={item.path}
-              onClick={() => {
-                navigate(item.path);
-                setIsSidebarOpen(false);
-              }}
-              className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[11px] transition sm:gap-3 sm:px-3 sm:py-3 sm:text-sm ${
-                isActive
-                  ? "border border-blue-100 bg-gradient-to-r from-blue-50 to-purple-50 font-semibold text-blue-700 shadow-sm"
-                  : "text-slate-500 hover:bg-blue-50 hover:text-blue-700"
-              }`}
-            >
-              <Icon size={16} className="shrink-0 sm:h-[18px] sm:w-[18px]" />
-              <span className="min-w-0 text-left leading-tight">
-                {item.label}
-              </span>
-
-              {isActive && (
-                <span className="ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" />
-              )}
-            </button>
-          );
-        })}
-      </nav>
-
-      {/* Bottom section */}
-      <div className="mt-auto shrink-0 rounded-xl border border-blue-100 bg-gradient-to-br from-blue-50 to-purple-50 p-2.5 sm:rounded-2xl sm:p-4">
-        <div className="mb-1.5 flex h-7 w-7 items-center justify-center rounded-lg bg-white text-blue-600 shadow-sm sm:mb-3 sm:h-9 sm:w-9">
-          <Sparkles size={15} />
+      {/* Bottom Section */}
+      <div className="mt-auto shrink-0 pt-2 sm:pt-4">
+        <div className="rounded-lg border border-blue-100 bg-gradient-to-br from-blue-50 to-purple-50 p-2 min-[380px]:p-2.5 sm:rounded-xl sm:p-3">
+          <div className="mb-1 flex h-6 w-6 items-center justify-center rounded-md bg-white text-blue-600 shadow-sm sm:mb-2 sm:h-8 sm:w-8 sm:rounded-lg">
+            <Sparkles size={14} />
+          </div>
+          <p className="text-[10px] font-bold text-[#263858] min-[380px]:text-[11px] sm:text-xs">
+            Career growth starts here
+          </p>
+          <p className="mt-0.5 text-[9px] leading-3 text-slate-500 sm:mt-1 sm:text-[11px] sm:leading-4">
+            Understand your strengths and improve your job readiness.
+          </p>
         </div>
-
-        <p className="text-[11px] font-semibold leading-tight text-[#263858] sm:text-sm">
-          Career growth starts here
-        </p>
-
-        <p className="mt-1 text-[9px] leading-4 text-slate-500 sm:mt-2 sm:text-xs sm:leading-5">
-          Understand your strengths and improve your job readiness.
-        </p>
-
         <button
+          type="button"
           onClick={handleLogout}
-          className="mt-2.5 flex w-full items-center gap-2 rounded-lg border border-white bg-white/80 px-2.5 py-2 text-[11px] font-semibold text-slate-500 shadow-sm transition hover:border-red-100 hover:bg-red-50 hover:text-red-600 sm:mt-4 sm:gap-3 sm:rounded-xl sm:px-4 sm:py-3 sm:text-sm"
+          className="mt-2 flex w-full items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-[11px] font-semibold text-slate-600 transition hover:border-red-100 hover:bg-red-50 hover:text-red-600 min-[380px]:text-xs sm:mt-3 sm:gap-3 sm:rounded-xl sm:px-3 sm:py-2.5 sm:text-[13px]"
         >
           <LogOut size={15} />
           Logout
@@ -245,10 +224,10 @@ function MyProfile() {
   return (
     <div className="min-h-screen bg-[#F6F8FF] text-slate-800">
       {/* Mobile Header */}
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-slate-100 bg-white/95 px-4 shadow-sm backdrop-blur md:hidden">
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#E9EDF7] bg-white/95 px-4 py-3 backdrop-blur-xl md:hidden">
         <div className="flex items-center gap-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-500 text-white">
-            <BriefcaseBusiness size={17} />
+            <BriefcaseBusiness size={16} />
           </div>
           <h1 className="text-lg font-extrabold tracking-tight text-slate-900">
             Place
@@ -260,7 +239,7 @@ function MyProfile() {
 
         <button
           onClick={() => setIsSidebarOpen(true)}
-          className="rounded-xl border border-slate-200 p-2 text-slate-600 transition hover:bg-slate-50"
+          className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:bg-blue-50 hover:text-blue-600"
           aria-label="Open sidebar"
         >
           <Menu size={19} />
@@ -279,8 +258,8 @@ function MyProfile() {
       <Sidebar />
 
       {/* Main Content */}
-      <main className="px-4 py-6 sm:px-6 sm:py-8 md:ml-64 md:px-8 lg:px-10">
-        <div className="mx-auto max-w-7xl">
+      <main className="min-h-screen md:ml-64">
+        <div className="mx-auto max-w-7xl px-4 py-5 sm:px-8 sm:py-8 lg:px-10">
           {/* Header */}
           <div className="mb-6 sm:mb-9">
             <p className="text-xs font-medium text-slate-400 sm:text-sm">
